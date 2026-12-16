@@ -25,8 +25,11 @@ export function BrandLockup({ size = "md" }: { size?: "md" | "sm" }) {
   );
 }
 
-/** 全站導覽列。首頁以外的頁面也用同一份，所以連結一律寫成 /#section。 */
-export function SiteNav({ minimal = false }: { minimal?: boolean }) {
+/**
+ * 全站導覽列。首頁以外的頁面也用同一份，所以連結一律寫成 /#section。
+ * solid：一開始就顯示深色底（部落格、案例頁沒有深色首屏可以墊在透明導覽列下面）。
+ */
+export function SiteNav({ minimal = false, solid = false }: { minimal?: boolean; solid?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -38,7 +41,7 @@ export function SiteNav({ minimal = false }: { minimal?: boolean }) {
   }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "border-b border-[#1F1F23] bg-[rgba(11,11,12,0.88)] backdrop-blur-md" : "bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${solid || scrolled || open ? "border-b border-[#1F1F23] bg-[rgba(11,11,12,0.88)] backdrop-blur-md" : "bg-transparent"}`}>
       <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-6 px-6 md:px-8">
         <Link href="/" aria-label="DCParty 首頁" className="shrink-0">
           <BrandLockup />

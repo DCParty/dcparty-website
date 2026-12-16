@@ -19,12 +19,22 @@ function mediaOf(w: WorkItem): Media[] {
   return list;
 }
 
+function hostOf(url?: string) {
+  if (!url) return "";
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
 function CaseCard({ work, featured }: { work: WorkItem; featured: boolean }) {
   const media = mediaOf(work);
   const [tab, setTab] = useState(0);
   const cur = media[Math.min(tab, media.length - 1)];
   const demo = work.caseType === "概念示範 Demo";
   const industry = work.industry || work.category;
+  const host = hostOf(work.url);
 
   return (
     <article className="flex flex-col gap-4 rounded-[22px] border bg-[#111113] p-5" style={{ borderColor: featured ? "#5A2A22" : "#26262A" }}>
@@ -44,16 +54,32 @@ function CaseCard({ work, featured }: { work: WorkItem; featured: boolean }) {
           ))}
         </div>
       )}
-      <div className="flex h-[300px] items-center justify-center overflow-hidden rounded-2xl bg-[#18181B] p-3">
+      {/* 4:3 舞台：網站截圖放進瀏覽器框、以首屏（頂部）對齊、不左右裁切；直式樣片與方形視覺置中、保留原比例 */}
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#26262A] bg-[#18181B]">
         {cur ? (
-          cur.kind === "video" ? (
-            <video key={cur.src} src={cur.src} muted loop autoPlay playsInline className="h-full max-w-full rounded-xl object-cover" style={{ aspectRatio: cur.ratio }} />
+          cur.ratio === "16 / 10" ? (
+            <div className="flex h-full flex-col bg-[#0E0E10]">
+              <div className="flex h-8 shrink-0 items-center gap-1.5 border-b border-[#26262A] px-3" aria-hidden>
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3A3A3F]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3A3A3F]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#3A3A3F]" />
+                {host && <span className="ml-2 truncate rounded-full bg-[#1C1C1F] px-2.5 py-0.5 text-[11px] text-[#8E8E93]">{host}</span>}
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img key={cur.src} src={cur.src} alt={`${work.title} ${cur.tab}`} loading="lazy" referrerPolicy="no-referrer" className="min-h-0 w-full flex-1 object-cover object-top" />
+            </div>
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={cur.src} src={cur.src} alt={`${work.title} ${cur.tab}`} loading="lazy" referrerPolicy="no-referrer" className="h-full max-w-full rounded-xl object-cover object-top" style={{ aspectRatio: cur.ratio }} />
+            <div className="flex h-full items-center justify-center p-4">
+              {cur.kind === "video" ? (
+                <video key={cur.src} src={cur.src} muted loop autoPlay playsInline className="h-full max-w-full rounded-xl object-cover" style={{ aspectRatio: cur.ratio }} />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={cur.src} src={cur.src} alt={`${work.title} ${cur.tab}`} loading="lazy" referrerPolicy="no-referrer" className="h-full max-w-full rounded-xl object-cover" style={{ aspectRatio: cur.ratio }} />
+              )}
+            </div>
           )
         ) : (
-          <span className="text-sm text-[#8E8E93]">{work.title}</span>
+          <span className="absolute inset-0 flex items-center justify-center text-sm text-[#8E8E93]">{work.title}</span>
         )}
       </div>
       <div className="flex flex-wrap gap-1.5">
