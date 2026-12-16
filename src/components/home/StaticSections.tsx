@@ -89,19 +89,15 @@ export function TrustSection({ logos }: { logos: PartnerLogo[] }) {
           <h2 className="m-0 text-[clamp(20px,2.2vw,26px)] font-black">{TRUST_TITLE}</h2>
           <p className="m-0 max-w-[720px] text-[15px] leading-[1.75] text-[#A1A1A6]">{TRUST_BACKING}</p>
         </div>
+        {/* 合作品牌一律用文字呈現（不放 Logo 圖檔），名單來源見 lib/cases.ts pickLogoWall() */}
         {logos.length > 0 && (
-          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-            {logos.map((l) =>
-              l.logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={l.id} src={l.logo} alt={l.name} loading="lazy" referrerPolicy="no-referrer" className="h-9 w-auto max-w-[160px] object-contain opacity-80 grayscale" />
-              ) : (
-                <span key={l.id} className="text-lg font-medium text-[#A1A1A6]">
-                  {l.name}
-                </span>
-              ),
-            )}
-          </div>
+          <ul aria-label="合作品牌" className="m-0 flex list-none flex-wrap items-center justify-center gap-x-10 gap-y-4 p-0">
+            {logos.map((l) => (
+              <li key={l.id} className="text-lg font-semibold tracking-[0.02em] text-[#A1A1A6]">
+                {l.name}
+              </li>
+            ))}
+          </ul>
         )}
         <div className="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-5">
           {METRICS.map((m) => (

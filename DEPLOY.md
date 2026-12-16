@@ -65,7 +65,7 @@ git push -u origin main
 | `NOTION_DATABASE_ID_CONTACT` | 聯絡表單（G），表單送出寫入此資料庫 |
 | `NOTION_DATABASE_ID_H` | 部落格（H) DCParty_Blog），/blog 列表與文章內文來源，選用 |
 | `NOTION_DATABASE_ID_I` | 客戶見證（I) 客戶評價），首頁輪播好評，選用 |
-| `NOTION_DATABASE_ID_J` | 合作品牌（J) 合作品牌），Hero 下方 Logo 跑馬燈，選用 |
+| `NOTION_DATABASE_ID_J` | 合作品牌（J) 合作品牌），信任區的合作品牌名單（只顯示文字），選用 |
 | `NOTION_DATABASE_ID_K` | 常見問題（K) FAQ），合作方案下方摺疊面板，選用 |
 
 ### 2026 改版新增（/assess 評估表單、追蹤碼）
@@ -121,7 +121,7 @@ URL 預選：`?type=website`、`?type=pilot`、`?type=project` → `tier_D`；`?
 
 > 廣告樣片與視覺建議填外部網址（Cloudinary、YouTube 等）。直接上傳到 Notion 的檔案連結約 1 小時失效，可能在頁面快取期間破圖。
 
-首頁 Logo 牆只顯示合作品牌資料庫（J）的 Logo；沒有時才用標為「真實專案」的作品名稱代替。**只放已取得授權可公開的品牌。**
+首頁信任區的合作品牌牆**只顯示品牌名稱文字**（不放 Logo 圖檔）。名單優先用合作品牌資料庫（J）；沒有資料時，才用作品庫中「案例標籤」**明確填了**`真實專案`的作品名稱（沒填標籤的作品不會上牆，自家品牌影製所／DC Film School 也排除）。**只放確認合作過、可公開的真實客戶；練習作與概念示範一律不放。**
 
 ---
 

@@ -7,6 +7,7 @@ const MENU = [
   { name: "三大引擎", href: "/#engines" },
   { name: "整合案例", href: "/#work" },
   { name: "訂閱方案", href: "/#pricing" },
+  { name: "部落格", href: "/blog" },
   { name: "預約評估", href: "/assess" },
   { name: "隱私權政策", href: "/privacy" },
 ] as const;
