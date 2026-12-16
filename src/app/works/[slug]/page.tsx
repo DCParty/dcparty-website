@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site/SiteNav";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { notFound } from "next/navigation";
 import { getWorkBySlug, getAllWorkSlugs } from "@/lib/notion";
 import { redirectToCanonicalSlug } from "@/lib/canonical-slug";
@@ -81,7 +82,7 @@ export default async function WorkCasePage({ params }: Props) {
 
         <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-[104px] sm:pb-16 sm:pt-[112px]">
           <Link
-            href="/#cases"
+            href="/#work"
             className="mb-8 inline-flex min-h-11 items-center gap-2 text-stone-500 dark:text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -151,6 +152,7 @@ export default async function WorkCasePage({ params }: Props) {
             <ExternalLink className="w-4 h-4" />
           </a>
         </article>
+        <SiteFooter />
       </div>
     );
   }
@@ -168,7 +170,7 @@ export default async function WorkCasePage({ params }: Props) {
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-[104px] sm:pb-16 sm:pt-[112px]">
         <Link
-          href="/#cases"
+          href="/#work"
           className="mb-8 inline-flex min-h-11 items-center gap-2 text-stone-500 dark:text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -248,6 +250,7 @@ export default async function WorkCasePage({ params }: Props) {
           </a>
         )}
       </article>
+      <SiteFooter />
     </div>
   );
 }

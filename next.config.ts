@@ -22,11 +22,11 @@ const nextConfig: NextConfig = {
       { source: "/about", destination: "/", statusCode: 301 },
       { source: "/contact", destination: "/", statusCode: 301 },
       { source: "/projects/:path*", destination: "/", statusCode: 301 },
-      // 2026-12 改版：舊的 NT$4,999 訂閱頁、服務頁、示範作品集頁導向新首頁對應區塊
+      // 2026-12 改版：舊的訂閱頁、服務頁、示範作品集頁導向新首頁對應區塊
       { source: "/subscribe", destination: "/#pricing", statusCode: 301 },
       { source: "/services", destination: "/#engines", statusCode: 301 },
       { source: "/services/:path*", destination: "/#engines", statusCode: 301 },
-      { source: "/portfolio", destination: "/#cases", statusCode: 301 },
+      { source: "/portfolio", destination: "/#work", statusCode: 301 },
     ];
   },
 };

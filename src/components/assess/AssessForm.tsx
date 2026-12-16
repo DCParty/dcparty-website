@@ -4,8 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { BUDGETS, PAINS, PLAN_LABELS, TIERS, TIMINGS, routeLead, type BudgetId, type LeadLevel, type LeadSource, type PainId, type PlanParam, type TierId, type TimingId } from "@/lib/assess";
 import { trackLead, trackSchedule } from "@/lib/analytics";
-import { ACCENT, ACCENT_TEXT, CONTACT_EMAIL, LINE_URL } from "@/lib/site-config";
+import { ACCENT, ACCENT_TEXT, CONTACT_EMAIL, LEGAL_ENTITY_NAME, LINE_URL } from "@/lib/site-config";
 import { CheckIcon } from "@/components/site/ui";
+
+const SOURCE_BANNER: Record<LeadSource, string> = {
+  website: "你正在預約「品牌形象官網建置套裝」評估（NT$48,000 起，未稅，5 頁以內）。",
+  pilot: "你正在預約「AI 效能短片首次體驗包」（單支 NT$12,800｜三支 NT$32,000，未稅，每品牌限購一次）。",
+  project: "你正在預約「獨立客製專案」諮詢（客製化 Web App、複雜電商或自動化系統）。",
+};
 
 const STEP_NAMES = ["基本資料", "品牌連結", "廣告預算", "行銷痛點", "預算門檻", "啟動時間"];
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -21,12 +27,12 @@ function Radio({ on, onClick, children, role = "radio" }: { on: boolean; onClick
       aria-checked={on}
       onClick={onClick}
       className="flex min-h-[54px] w-full items-center gap-3.5 rounded-[14px] border px-[18px] py-2.5 text-left text-base transition-colors"
-      style={{ borderColor: on ? ACCENT : "#2E2E33", background: on ? "#17110F" : "transparent" }}
+      style={{ borderColor: on ? ACCENT : "#34302F", background: on ? "#17110F" : "transparent" }}
     >
       {role === "radio" ? (
-        <span className="h-5 w-5 flex-none rounded-full border-2 shadow-[inset_0_0_0_3px_#131315]" style={{ borderColor: on ? ACCENT : "#5A5A60", background: on ? ACCENT : "transparent" }} />
+        <span className="h-5 w-5 flex-none rounded-full border-2 shadow-[inset_0_0_0_3px_#141211]" style={{ borderColor: on ? ACCENT : "#5C5654", background: on ? ACCENT : "transparent" }} />
       ) : (
-        <span className="flex h-5 w-5 flex-none items-center justify-center rounded-md border-2 text-white" style={{ borderColor: on ? ACCENT : "#5A5A60", background: on ? ACCENT : "transparent" }}>
+        <span className="flex h-5 w-5 flex-none items-center justify-center rounded-md border-2 text-white" style={{ borderColor: on ? ACCENT : "#5C5654", background: on ? ACCENT : "transparent" }}>
           {on && <CheckIcon size={12} />}
         </span>
       )}
@@ -41,7 +47,7 @@ function Field({ id, label, ...rest }: { id: string; label: string } & React.Inp
       <label htmlFor={id} className="text-sm text-[#C7C7CC]">
         {label}
       </label>
-      <input id={id} {...rest} className="min-h-[52px] rounded-xl border border-[#2E2E33] bg-[#0B0B0C] px-4 text-base text-[#F2F1EE] outline-none placeholder:text-[#5A5A60] focus:border-[#6A6A70]" />
+      <input id={id} {...rest} className="min-h-[52px] rounded-xl border border-[#34302F] bg-[#000000] px-4 text-base text-[#FFFFFF] outline-none placeholder:text-[#5C5654] focus:border-[#6A6A70]" />
     </div>
   );
 }
@@ -79,9 +85,8 @@ function CalendlyEmbed({ url, name, email, level, onBooked }: { url: string; nam
 }
 
 export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Props) {
-  const isWebsite = source === "website";
-  /** 從定價頁「預約官網建置評估」或「預約獨立專案諮詢」進入：預選 Q4 的 D */
-  const isProject = source === "project" || isWebsite;
+  /** URL 參數預選 Q4（規格書 v2.0）：type=website／pilot／project → tier_D；plan=growth／scale → tier_A；plan=flagship → tier_B */
+  const preTier: TierId | null = source ? "tier_D" : plan === "flagship" ? "tier_B" : plan ? "tier_A" : null;
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -90,7 +95,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
   const [url, setUrl] = useState("");
   const [budget, setBudget] = useState<BudgetId | null>(null);
   const [pains, setPains] = useState<PainId[]>([]);
-  const [tier, setTier] = useState<TierId | null>(isProject ? "tier_D" : null);
+  const [tier, setTier] = useState<TierId | null>(preTier);
   const [timing, setTiming] = useState<TimingId | null>(null);
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
@@ -151,11 +156,13 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
   };
 
   const meetingList =
-    isWebsite && tier === "tier_D"
-      ? ["確認網站頁數與功能範圍", "建議的頁面架構與上線時程", "報價與素材準備清單"]
-      : isProject || tier === "tier_D"
-        ? ["釐清專案範圍與優先順序", "建議的開發方式與時程", "後續報價流程說明"]
-        : ["對你目前廣告素材的初步觀察", "符合廣告規模的產線方案建議", "季約排程與預計啟動時間"];
+    tier !== "tier_D"
+      ? ["對你目前廣告素材的初步觀察", "符合廣告規模的產線方案建議", "季約排程與預計啟動時間"]
+      : source === "website"
+        ? ["確認網站頁數與功能範圍", "建議的頁面架構與上線時程", "報價與素材準備清單"]
+        : source === "pilot"
+          ? ["確認產品素材與短片投放用途", "建議的腳本切角與 Hook 方向", "體驗包排程與轉季約折抵說明"]
+          : ["釐清專案範圍與優先順序", "建議的開發方式與時程", "後續報價流程說明"];
   const calUrl = result?.level === "D" ? calendlyProjectUrl || calendlyUrl : calendlyUrl;
   const firstName = name.trim() || "你";
 
@@ -173,7 +180,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
           再開始。
         </h1>
         <p className="m-0 text-base text-[#A1A1A6]">回答 5 個簡短問題，我們會先看過你的品牌與廣告現況，在會議中建議適合的做法。</p>
-        <div className="flex flex-col gap-3 rounded-[18px] border border-[#26262A] bg-[#111113] p-6">
+        <div className="flex flex-col gap-3 rounded-[18px] border border-[#2B2827] bg-[#0E0E0E] p-6">
           <span className="text-[15px] font-bold">會議中你會得到</span>
           {meetingList.map((t) => (
             <span key={t} className="flex items-center gap-3 text-[15px] text-[#D8D8DC]">
@@ -182,11 +189,11 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
             </span>
           ))}
         </div>
-        {plan && !result && <p className="m-0 text-sm text-[#8E8E93]">你從定價頁選擇了：{PLAN_LABELS[plan]}</p>}
+        {plan && !result && <p className="m-0 text-sm text-[#8E8E93]">你從定價頁選擇了：{PLAN_LABELS[plan]}（第 4 題已預選對應選項，可再修改）</p>}
       </aside>
 
       <div className="flex min-w-0 flex-[999_1_560px] flex-col">
-        <div className="flex min-h-[560px] flex-col gap-6 rounded-[24px] border border-[#26262A] bg-[#131315] p-6 sm:p-9">
+        <div className="flex min-h-[560px] flex-col gap-6 rounded-[24px] border border-[#2B2827] bg-[#141211] p-6 sm:p-9">
           {!result && (
             <>
               <div className="flex flex-col gap-2.5">
@@ -196,16 +203,14 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                   </span>
                   <span>{STEP_NAMES[step]}</span>
                 </span>
-                <div className="h-1.5 overflow-hidden rounded-full bg-[#26262A]" role="progressbar" aria-valuemin={1} aria-valuemax={6} aria-valuenow={step + 1} aria-label="填寫進度">
+                <div className="h-1.5 overflow-hidden rounded-full bg-[#2B2827]" role="progressbar" aria-valuemin={1} aria-valuemax={6} aria-valuenow={step + 1} aria-label="填寫進度">
                   <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${((step + 1) / 6) * 100}%`, background: ACCENT }} />
                 </div>
               </div>
 
-              {isProject && step === 0 && (
+              {source && step === 0 && (
                 <p className="m-0 rounded-xl border border-[#3A2622] bg-[#1C1512] px-4 py-3 text-sm text-[#E7E5E4]">
-                  {isWebsite
-                    ? "你正在預約「品牌形象官網建置」評估（NT$48,000 起，5 頁以內）。第 4 題已為你預選選項 D，可再修改。"
-                    : "你正在預約「獨立客製專案」諮詢（形象大片、客製系統或 Web App 開發）。第 4 題已為你預選選項 D，可再修改。"}
+                  {SOURCE_BANNER[source]}第 4 題已為你預選「單次買斷方案」，可再修改。
                 </p>
               )}
 
@@ -216,7 +221,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                     <span className="text-sm text-[#8E8E93]">以下皆為必填</span>
                     <Field id="f-name" label="姓名" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
                     <Field id="f-company" label="公司／品牌名稱" type="text" autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} />
-                    <Field id="f-email" label="Email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                    <Field id="f-email" label="工作 Email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                     <Field id="f-contact" label="LINE ID 或聯絡電話" type="text" value={contact} onChange={(e) => setContact(e.target.value)} />
                     <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
                       <label htmlFor="f-hp-x9">請勿填寫此欄</label>
@@ -259,7 +264,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                 {step === 4 && (
                   <>
                     <h2 className="m-0 text-[26px] font-black">預算與季約門檻確認</h2>
-                    <p className="m-0 text-[15px] text-[#A1A1A6]">我們的 AI 行銷月訂服務為季約制（月費 NT$29,800 – NT$88,000），這是否符合您目前的預算規劃？若你想洽詢的是單次客製專案，請選 D。</p>
+                    <p className="m-0 text-[15px] text-[#A1A1A6]">我們的 AI 行銷月訂服務為季約制（月費 NT$29,800 – NT$88,000，未稅），這是否符合您目前的預算規劃？若想洽詢官網建置、AI 短片體驗包或客製專案，請選「單次買斷方案」。</p>
                     <div role="radiogroup" aria-label="預算與季約門檻" className="flex flex-col gap-2">
                       {TIERS.map((o) => (
                         <Radio key={o.id} on={tier === o.id} onClick={() => setTier(o.id)}>
@@ -282,14 +287,14 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                         </Radio>
                       ))}
                     </div>
-                    <label className="mt-2 flex cursor-pointer items-start gap-3 rounded-[14px] border px-4 py-3 text-sm leading-[1.7] text-[#D8D8DC]" style={{ borderColor: consent ? ACCENT : "#2E2E33" }}>
+                    <label className="mt-2 flex cursor-pointer items-start gap-3 rounded-[14px] border px-4 py-3 text-sm leading-[1.7] text-[#D8D8DC]" style={{ borderColor: consent ? ACCENT : "#34302F" }}>
                       <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-[18px] w-[18px] flex-none" style={{ accentColor: ACCENT }} />
                       <span>
                         我已詳閱並同意
                         <Link href="/privacy" target="_blank" className="ml-0.5 underline underline-offset-4">
                           隱私權政策
                         </Link>
-                        ，同意 DCParty × DC Films 基於服務評估與商務聯繫之目的，蒐集、處理及利用我所填寫之個人資料。
+                        ，同意 DCParty × DC Films（{LEGAL_ENTITY_NAME}）基於服務評估與商務聯繫之目的，蒐集、處理及利用我所填寫之個人資料。
                       </span>
                     </label>
                   </>
@@ -324,7 +329,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                         setErr("");
                         setStep(step - 1);
                       }}
-                      className="min-h-[52px] rounded-full border border-[#3A3A3F] px-6 text-[15px]"
+                      className="min-h-[52px] rounded-full border border-[#3E3A39] px-6 text-[15px]"
                     >
                       上一步
                     </button>
@@ -363,7 +368,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                   }}
                 />
               ) : (
-                <div className="flex flex-col gap-3 rounded-2xl border border-[#26262A] bg-[#111113] p-6 text-[15px] text-[#C7C7CC]">
+                <div className="flex flex-col gap-3 rounded-2xl border border-[#2B2827] bg-[#0E0E0E] p-6 text-[15px] text-[#C7C7CC]">
                   <span>我們會在 1 個工作天內寄送可選的會議時段到 {email.trim()}。</span>
                   <span>
                     想更快約時間，也可以直接寫信到{" "}
@@ -390,17 +395,25 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                 <h2 className="m-0 text-[28px] font-black">先從適合你現階段的方式開始</h2>
                 <p className="m-0 text-[15px] text-[#A1A1A6]">月訂產線較適合每月固定投放廣告的品牌。若 {company.trim() || "你的品牌"} 還沒有官網，或目前只需要單次製作，可以從單次買斷專案開始。</p>
               </div>
-              <div className="flex flex-col gap-3 rounded-2xl border border-[#26262A] bg-[#111113] p-6">
+              <div className="flex flex-col gap-3 rounded-2xl border border-[#2B2827] bg-[#0E0E0E] p-6">
                 <span className="text-base font-black">單次買斷專案</span>
-                <span className="text-sm text-[#A1A1A6]">不需簽季約，不含月費</span>
+                <span className="text-sm text-[#A1A1A6]">不需簽季約，不含月費；報價皆為未稅（5% 營業稅另計）</span>
                 <div className="flex flex-wrap gap-2">
-                  {["品牌形象官網 NT$48,000 起", "電影級形象大片", "客製系統與 Web App 開發"].map((t) => (
-                    <span key={t} className="rounded-full bg-[#1F1F23] px-3 py-1.5 text-[13px] text-[#E7E5E4]">
+                  {["AI 效能短片體驗包 NT$12,800 起", "品牌形象官網 NT$48,000 起", "客製系統與 Web App 開發"].map((t) => (
+                    <span key={t} className="rounded-full bg-[#221F1E] px-3 py-1.5 text-[13px] text-[#E7E5E4]">
                       {t}
                     </span>
                   ))}
                 </div>
                 <span className="text-sm text-[#C7C7CC]">在 LINE 告訴我們專案需求與預計時程，我們評估後回覆報價。官網上線後，若需要持續產出廣告素材，可再銜接月訂產線。</span>
+                <span className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  <Link href="/#work" className="font-bold text-white underline underline-offset-4">
+                    看整合案例 →
+                  </Link>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#C7C7CC] underline underline-offset-4">
+                    {CONTACT_EMAIL}
+                  </a>
+                </span>
               </div>
               <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-16 items-center justify-between gap-3 rounded-2xl px-6 py-3 font-bold text-white transition hover:opacity-90" style={{ background: "#06C755" }}>
                 <span className="flex flex-col">

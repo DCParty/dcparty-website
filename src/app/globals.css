@@ -13,6 +13,17 @@
   --foreground: #ededed;
 }
 
+/* 品牌色票（《DCPARTY 2026 品牌識別規範手冊》）：bg-brand-red、text-brand-white、border-brand-gray… */
+@theme {
+  --color-brand-black: #000000;
+  --color-brand-gray: #3e3a39;
+  --color-brand-red: #da3915;
+  --color-brand-red-hover: #b82d0e;
+  --color-brand-white: #ffffff;
+  --color-ui-card: #0e0e0e;
+  --color-ui-elevated: #141211;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -48,6 +48,7 @@ function summary(lead: Lead, route: LeadRoute): string {
     `Q5 啟動時間：${labelOf(TIMINGS, lead.timing)}（${lead.timing}）`,
     lead.plan ? `從定價頁點選：${PLAN_LABELS[lead.plan]}` : "",
     lead.source === "website" ? "入口：定價頁「預約官網建置評估」" : "",
+    lead.source === "pilot" ? "入口：定價頁「預約 AI 短片體驗」" : "",
     lead.source === "project" ? "入口：定價頁「預約獨立專案諮詢」" : "",
     `下一步：${route.showCalendar ? "已顯示 Calendly 預約" : "未顯示預約，存入名單庫培育"}`,
   ]

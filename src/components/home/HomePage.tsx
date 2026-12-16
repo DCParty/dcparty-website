@@ -6,7 +6,7 @@ import { CasesSection } from "./CasesSection";
 import { EnginesSection } from "./EnginesDemo";
 import { FaqSection } from "./FaqSection";
 import { PricingSection } from "./PricingSection";
-import { CompareSection, FinalCta, Hero, ProcessSection, TrustSection } from "./StaticSections";
+import { CompareSection, Hero, ProcessSection, TrustSection } from "./StaticSections";
 
 export function HomePage({ works, logos }: { works: WorkItem[]; logos: PartnerLogo[] }) {
   return (
@@ -21,7 +21,6 @@ export function HomePage({ works, logos }: { works: WorkItem[]; logos: PartnerLo
         <ProcessSection />
         <PricingSection />
         <FaqSection />
-        <FinalCta />
       </main>
       <SiteFooter />
     </DarkShell>

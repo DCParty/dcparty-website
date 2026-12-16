@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/notion";
 import { SiteNav } from "@/components/site/SiteNav";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { ArrowRight, Tag } from "lucide-react";
 
 export const metadata = {
@@ -20,7 +21,7 @@ export default async function BlogPage() {
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-white">
       <SiteNav solid />
-      <section className="border-b border-neutral-800/80 pt-[72px]">
+      <section className="border-b border-neutral-800/80 pt-[72px] lg:pt-[88px]">
         <div className="max-w-[1240px] mx-auto px-6 md:px-8 py-10 sm:py-12">
           <div className="flex flex-col gap-2">
             <span className="text-[#DA3915] text-xs font-bold tracking-[0.2em] uppercase">Blog</span>
@@ -85,13 +86,7 @@ export default async function BlogPage() {
         )}
       </main>
 
-      <footer className="border-t border-neutral-800/80 mt-24 py-8">
-        <div className="max-w-[1240px] mx-auto px-6 md:px-8 text-center text-neutral-500 text-sm">
-          <Link href="/" className="hover:text-[#DA3915] transition-colors">
-            DCParty 數位創意派
-          </Link>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

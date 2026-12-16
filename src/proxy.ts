@@ -16,7 +16,7 @@ export function proxy(request: NextRequest) {
       ["works", "blog"].includes(section) &&
       UUID_RE.test(param)
     ) {
-      const fallback = section === "works" ? "/#cases" : `/${section}`;
+      const fallback = section === "works" ? "/#work" : `/${section}`;
       return NextResponse.redirect(new URL(fallback, request.url), 301);
     }
   }

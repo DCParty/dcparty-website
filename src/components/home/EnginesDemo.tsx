@@ -16,7 +16,7 @@ const FMTS: [Fmt, string][] = [
 ];
 
 const pill = (on: boolean) =>
-  on ? { background: ACCENT, color: "#FFFFFF", borderColor: ACCENT, fontWeight: 700 } : { background: "transparent", color: "#D8D8DC", borderColor: "#2E2E33", fontWeight: 500 };
+  on ? { background: ACCENT, color: "#FFFFFF", borderColor: ACCENT, fontWeight: 700 } : { background: "transparent", color: "#D8D8DC", borderColor: "#34302F", fontWeight: 500 };
 
 /* ---------------- 手機畫面（Hero 也會用到） ---------------- */
 
@@ -76,7 +76,7 @@ function VisualScreen({ ind, brand, fmt, car }: { ind: Industry; brand: string; 
           {ind.offer}
         </span>
         <span className="absolute -right-[50px] bottom-[70px] h-[200px] w-[200px] rounded-full opacity-90" style={{ background: ind.light }} />
-        <span className="relative mt-auto self-center rounded-full bg-white px-[22px] py-2.5 text-sm font-bold text-[#18181B]">向上滑動 · {ind.cta}</span>
+        <span className="relative mt-auto self-center rounded-full bg-white px-[22px] py-2.5 text-sm font-bold text-[#141211]">向上滑動 · {ind.cta}</span>
       </div>
     );
   }
@@ -169,8 +169,8 @@ export function LpScreen({ ind, brand, done, onBook, onReset }: { ind: Industry;
           {brand}
         </span>
         <span className="flex flex-col gap-[3px]" aria-hidden>
-          <span className="h-0.5 w-4 bg-[#18181B]" />
-          <span className="h-0.5 w-4 bg-[#18181B]" />
+          <span className="h-0.5 w-4 bg-[#141211]" />
+          <span className="h-0.5 w-4 bg-[#141211]" />
         </span>
       </div>
       <div className="relative mx-3 flex flex-col gap-2 overflow-hidden rounded-2xl p-4" style={{ background: ind.light }}>
@@ -212,8 +212,8 @@ export function LpScreen({ ind, brand, done, onBook, onReset }: { ind: Industry;
 
 export function Phone({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`h-[580px] w-[290px] flex-none rounded-[44px] border border-[#3A3A3F] bg-[#050505] p-[11px] shadow-[0_30px_70px_rgba(0,0,0,0.5)] ${className}`}>
-      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[34px] bg-white text-[#18181B]">{children}</div>
+    <div className={`h-[580px] w-[290px] flex-none rounded-[44px] border border-[#3E3A39] bg-[#050505] p-[11px] shadow-[0_30px_70px_rgba(0,0,0,0.5)] ${className}`}>
+      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[34px] bg-white text-[#141211]">{children}</div>
     </div>
   );
 }
@@ -223,23 +223,24 @@ export function Phone({ children, className = "" }: { children: React.ReactNode;
 const ENGINES = [
   {
     n: "01",
-    title: "AI 商業廣告影片",
-    by: "by DC Films",
-    desc: "在社群動態牆精準「抓住眼球」，依商業用途分為兩個規格。",
+    title: "AI 效能廣告短片",
+    en: "Performance Ads",
+    desc: "15–30 秒直式投廣專用（Meta / TikTok / Reels）。以 AI 情境生成結合產品實拍素材混剪，搭配前 3 秒多版本 Hook 變體、人聲配音與動態字卡，專攻點擊率測試。",
+    chips: ["15–30 秒直式", "前 3 秒 Hook 變體", "人聲配音", "動態字卡"],
   },
   {
     n: "02",
     title: "高轉換廣告與社群視覺",
-    by: "by DCParty",
-    desc: "負責日常觸及與「再行銷說服」。",
+    en: "",
+    desc: "負責日常觸及與再行銷說服。",
     chips: ["靜態轉換廣告圖", "IG／FB 輪播圖", "限時動態素材", "促銷檔期主視覺延展"],
   },
   {
     n: "03",
     title: "高成交活動頁 Landing Page",
-    by: "by DCParty",
-    desc: "負責接住廣告流量並「完成預約或結帳」。",
-    chips: ["單品銷售頁", "檔期活動頁", "預約表單／LINE 官方帳號導流串接", "行動裝置優先版型"],
+    en: "",
+    desc: "負責接住廣告流量並完成預約或結帳。",
+    chips: ["單品銷售頁", "檔期活動頁", "預約表單／LINE 官方帳號導流串接", "行動端優先排版"],
   },
 ] as const;
 
@@ -285,7 +286,7 @@ export function EnginesSection() {
   };
 
   return (
-    <section id="engines" className="scroll-mt-20 border-t border-[#1F1F23]">
+    <section id="engines" className="scroll-mt-20 lg:scroll-mt-24 border-t border-[#221F1E]">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-6 py-24 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead
@@ -298,13 +299,13 @@ export function EnginesSection() {
               </>
             }
           />
-          <button type="button" onClick={playFunnel} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#3A3A3F] px-5 text-[15px] font-bold transition hover:border-[#5A5A60]">
+          <button type="button" onClick={playFunnel} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#3E3A39] px-5 text-[15px] font-bold transition hover:border-[#5C5654]">
             <Play className="h-4 w-4" aria-hidden />
             {autoplay ? "漏斗播放中…" : "自動播放整個漏斗"}
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-[#26262A] bg-[#111113] px-5 py-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-[#2B2827] bg-[#0E0E0E] px-5 py-4">
           <label htmlFor="demo-brand" className="text-sm text-[#A1A1A6]">
             換成你的品牌
           </label>
@@ -315,7 +316,7 @@ export function EnginesSection() {
             value={brandInput}
             placeholder={ind.sample}
             onChange={(e) => setBrandInput(e.target.value.slice(0, 10))}
-            className="min-h-11 w-[180px] rounded-xl border border-[#2E2E33] bg-[#0B0B0C] px-3.5 text-[15px] text-[#F2F1EE] outline-none placeholder:text-[#5A5A60] focus:border-[#5A5A60]"
+            className="min-h-11 w-[180px] rounded-xl border border-[#34302F] bg-[#000000] px-3.5 text-[15px] text-[#FFFFFF] outline-none placeholder:text-[#5C5654] focus:border-[#5C5654]"
           />
           <span className="ml-2 text-sm text-[#A1A1A6]">產業</span>
           <div role="group" aria-label="示範產業" className="flex flex-wrap gap-2">
@@ -350,38 +351,21 @@ export function EnginesSection() {
                   aria-pressed={on}
                   onClick={() => pickEngine(i)}
                   className="flex w-full flex-col gap-2 rounded-[18px] border px-6 py-[22px] text-left transition-colors"
-                  style={{ borderColor: on ? ACCENT : "#26262A", background: on ? "#17110F" : "#111113" }}
+                  style={{ borderColor: on ? ACCENT : "#2B2827", background: on ? "#17110F" : "#0E0E0E" }}
                 >
                   <span className="flex flex-wrap items-baseline gap-3">
                     <span className="text-[15px] font-bold" style={{ fontFamily: FONT_EN, color: on ? ACCENT_TEXT : "#8E8E93" }}>
                       {e.n}
                     </span>
                     <span className="text-[21px] font-black">{e.title}</span>
-                    <span className="text-[13px] text-[#A1A1A6]">{e.by}</span>
+                    {e.en && (
+                      <span className="text-[13px] text-[#A1A1A6]" style={{ fontFamily: FONT_EN }}>
+                        {e.en}
+                      </span>
+                    )}
                   </span>
                   <span className="text-[15px] text-[#C7C7CC]">{e.desc}</span>
-                  {on && i === 0 && (
-                    <span className="dc-pop flex flex-col gap-2 pt-1.5">
-                      <span className="flex flex-col gap-1 rounded-[14px] border border-[#3A2622] bg-[#1C1512] px-4 py-3.5">
-                        <span className="flex flex-wrap items-baseline gap-2">
-                          <span className="text-base font-black">效能廣告短片</span>
-                          <span className="text-xs text-[#A1A1A6]">Performance Ads · 15–30 秒直式投廣專用</span>
-                        </span>
-                        <span className="text-sm text-[#C7C7CC]">AI 情境生成結合產品實拍素材混剪，搭配前 3 秒多版本 Hook 變體、人聲配音與動態字卡，專攻點擊率（CTR）與快速測試。</span>
-                      </span>
-                      <span className="flex flex-col gap-1 rounded-[14px] border border-[#26262A] bg-[#151517] px-4 py-3.5">
-                        <span className="flex flex-wrap items-baseline gap-2">
-                          <span className="text-base font-black">品牌形象大片</span>
-                          <span className="text-xs text-[#A1A1A6]">Hero Film · 30–60 秒電影級規格</span>
-                        </span>
-                        <span className="text-sm text-[#C7C7CC]">深度商業分鏡、角色與產品一致性控制、精細調色與專屬配樂，用於官網門面、新品首發與大型檔期曝光。</span>
-                        <span className="text-xs" style={{ color: ACCENT_TEXT }}>
-                          旗艦版內含；其他方案享月訂專屬加購價
-                        </span>
-                      </span>
-                    </span>
-                  )}
-                  {on && "chips" in e && (
+                  {on && (
                     <span className="dc-pop flex flex-wrap gap-1.5 pt-1.5">
                       {e.chips.map((c) => (
                         <span key={c} className="rounded-full bg-[#241A17] px-3 py-[5px] text-[13px] text-[#E7E5E4]">
@@ -395,18 +379,18 @@ export function EnginesSection() {
             })}
           </div>
 
-          <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-[22px] rounded-[20px] border border-[#26262A] bg-[#18181B] p-5 sm:p-7">
+          <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-[22px] rounded-[20px] border border-[#2B2827] bg-[#141211] p-5 sm:p-7">
             <div className="flex flex-wrap items-center gap-2" aria-hidden>
               {["吸睛", "說服", "收單"].map((label, i) => (
                 <span key={label} className="flex items-center gap-2">
                   <span
                     className="inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-sm font-bold"
-                    style={{ background: engine === i ? ACCENT : "#1F1F23", color: engine === i ? "#FFFFFF" : engine > i ? ACCENT_TEXT : "#8E8E93" }}
+                    style={{ background: engine === i ? ACCENT : "#221F1E", color: engine === i ? "#FFFFFF" : engine > i ? ACCENT_TEXT : "#8E8E93" }}
                   >
                     <span style={{ fontFamily: FONT_EN }}>0{i + 1}</span>
                     {label}
                   </span>
-                  {i < 2 && <span className="text-[#4A4A50]">→</span>}
+                  {i < 2 && <span className="text-[#4E4947]">→</span>}
                 </span>
               ))}
             </div>
@@ -422,7 +406,7 @@ export function EnginesSection() {
                         aria-pressed={hook === i}
                         onClick={() => setHook(i)}
                         className="flex min-h-16 flex-col gap-0.5 rounded-[14px] border px-3.5 py-3 text-left"
-                        style={{ borderColor: hook === i ? ACCENT : "#2E2E33", background: hook === i ? "#17110F" : "transparent" }}
+                        style={{ borderColor: hook === i ? ACCENT : "#34302F", background: hook === i ? "#17110F" : "transparent" }}
                       >
                         <span className="text-xs font-bold" style={{ color: hook === i ? ACCENT_TEXT : "#8E8E93" }}>
                           Hook {"ABC"[i]} · {h[0]}
@@ -455,10 +439,10 @@ export function EnginesSection() {
                     </div>
                     {fmt === "car" && (
                       <div className="flex items-center gap-2">
-                        <button type="button" aria-label="上一張" onClick={() => setCar((c) => Math.max(0, c - 1))} className="h-11 w-11 rounded-full border border-[#3A3A3F] text-lg">
+                        <button type="button" aria-label="上一張" onClick={() => setCar((c) => Math.max(0, c - 1))} className="h-11 w-11 rounded-full border border-[#3E3A39] text-lg">
                           ‹
                         </button>
-                        <button type="button" aria-label="下一張" onClick={() => setCar((c) => Math.min(2, c + 1))} className="h-11 w-11 rounded-full border border-[#3A3A3F] text-lg">
+                        <button type="button" aria-label="下一張" onClick={() => setCar((c) => Math.min(2, c + 1))} className="h-11 w-11 rounded-full border border-[#3E3A39] text-lg">
                           ›
                         </button>
                         <span className="text-[13px] text-[#A1A1A6]">第 {car + 1} / 3 張</span>
