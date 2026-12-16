@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, FACEBOOK_URL, LINE_URL, NAV_LINKS } from "@/lib/site-config";
+import { CONTACT_EMAIL, FACEBOOK_URL, LINE_URL, NAV_LINKS, FONT_EN } from "@/lib/site-config";
 import { BrandLockup } from "./SiteNav";
 
 export function SiteFooter() {
@@ -46,7 +46,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="mx-auto max-w-[1240px] border-t border-[#1F1F23] px-6 py-6 text-[13px] text-[#8E8E93] md:px-8" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+      <div className="mx-auto max-w-[1240px] border-t border-[#1F1F23] px-6 py-6 text-[13px] text-[#8E8E93] md:px-8" style={{ fontFamily: FONT_EN }}>
         © {year} DCPARTY × DC FILMS. ALL RIGHTS RESERVED.
       </div>
     </footer>

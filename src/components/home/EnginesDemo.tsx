@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
-import { ACCENT, ACCENT_TEXT } from "@/lib/site-config";
+import { ACCENT, ACCENT_TEXT, FONT_EN } from "@/lib/site-config";
 import { CheckIcon, SectionHead } from "@/components/site/ui";
 import { INDUSTRIES, INDUSTRY_ORDER, type Industry } from "./data";
 
@@ -113,7 +113,7 @@ function VisualScreen({ ind, brand, fmt, car }: { ind: Industry; brand: string; 
             <div className="flex gap-2.5 transition-transform duration-[450ms] ease-out" style={{ transform: `translateX(calc(${-car} * (78% + 10px)))` }}>
               {cards.map((c) => (
                 <div key={c.k} className="flex aspect-[4/5] w-[78%] flex-none flex-col justify-between rounded-[14px] p-[18px]" style={{ background: c.bg, color: c.fg }}>
-                  <span className="text-[13px] font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                  <span className="text-[13px] font-bold" style={{ fontFamily: FONT_EN }}>
                     {c.k}
                   </span>
                   <span className="flex flex-col gap-1.5">
@@ -353,7 +353,7 @@ export function EnginesSection() {
                   style={{ borderColor: on ? ACCENT : "#26262A", background: on ? "#17110F" : "#111113" }}
                 >
                   <span className="flex flex-wrap items-baseline gap-3">
-                    <span className="text-[15px] font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif", color: on ? ACCENT_TEXT : "#8E8E93" }}>
+                    <span className="text-[15px] font-bold" style={{ fontFamily: FONT_EN, color: on ? ACCENT_TEXT : "#8E8E93" }}>
                       {e.n}
                     </span>
                     <span className="text-[21px] font-black">{e.title}</span>
@@ -403,7 +403,7 @@ export function EnginesSection() {
                     className="inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-sm font-bold"
                     style={{ background: engine === i ? ACCENT : "#1F1F23", color: engine === i ? "#FFFFFF" : engine > i ? ACCENT_TEXT : "#8E8E93" }}
                   >
-                    <span style={{ fontFamily: "'Space Grotesk', sans-serif" }}>0{i + 1}</span>
+                    <span style={{ fontFamily: FONT_EN }}>0{i + 1}</span>
                     {label}
                   </span>
                   {i < 2 && <span className="text-[#4A4A50]">→</span>}
