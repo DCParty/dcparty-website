@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/site-config";
+
 /**
  * 表單 API 共用防護：同源檢查（CSRF）與單一 instance 的簡易限流。
  * 注意：Vercel 無伺服器多實例下，限流只在單一 instance 內有效，仍能擋掉大部分連點與粗糙的灌單。
@@ -35,14 +37,12 @@ export function isAllowedOrigin(origin: string | null): boolean {
     return false;
   }
   if (host.endsWith(".vercel.app")) return true;
-  const site = process.env.NEXT_PUBLIC_SITE_URL;
-  if (site) {
-    try {
-      const siteHost = new URL(site).host.replace(/^www\./, "");
-      if (host.replace(/^www\./, "") === siteHost) return true;
-    } catch {
-      // 設定值不是合法網址就略過
-    }
+  // SITE_URL 未設定 NEXT_PUBLIC_SITE_URL 時預設為 https://www.dcparty.co，避免正式站漏設環境變數就擋掉所有表單
+  try {
+    const siteHost = new URL(SITE_URL).host.replace(/^www\./, "");
+    if (host.replace(/^www\./, "") === siteHost) return true;
+  } catch {
+    // 設定值不是合法網址就略過
   }
   return false;
 }
