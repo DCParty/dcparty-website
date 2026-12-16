@@ -44,7 +44,7 @@ git push -u origin main
    - `NOTION_DATABASE_ID_H`（部落格 H) DCParty_Blog，選用）
    - `NOTION_DATABASE_ID_I`（客戶見證 I) 客戶評價，選用）、`NOTION_DATABASE_ID_J`（合作品牌 J) 跑馬燈，選用）
    - `NOTION_DATABASE_ID_K`（常見問題 K) FAQ 摺疊面板，選用）
-   - **`NEXT_PUBLIC_SITE_URL`**（必設）：正式網址 `https://www.dcparty.co`。用於 sitemap、robots、Open Graph、JSON-LD，以及 `/api/assess` 的同源檢查（沒設定時正式站表單會被擋）。
+   - **`NEXT_PUBLIC_SITE_URL`**（建議設定）：正式網址，未設定時預設為 `https://www.dcparty.co`。用於 sitemap、robots、Open Graph、JSON-LD，以及 `/api/assess` 的同源檢查。若日後更換網域，務必改這個值，否則表單會被擋下。
 3. 存檔後到 **Deployments** → 最新一次部署右側 **⋯** → **Redeploy**，讓新變數生效。
 
 ### 4. 自訂網域（選用）
@@ -79,7 +79,7 @@ git push -u origin main
 | `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel ID（純數字），選用。**改了要重新部署** |
 | `NEXT_PUBLIC_GA_ID` | GA4 評估 ID，選用；未設定時沿用原本的 `G-21SELK56GY`。**改了要重新部署** |
 
-> `/api/assess` 只接受來自 `NEXT_PUBLIC_SITE_URL` 網域（含／不含 www）與 `*.vercel.app` 的送出，正式環境務必設定 `NEXT_PUBLIC_SITE_URL`，否則表單會被擋下。Notion 與 webhook 兩者都沒設定時，表單會回覆「暫時無法送出」。
+> `/api/assess` 只接受來自正式網址（`NEXT_PUBLIC_SITE_URL`，未設定時為 `https://www.dcparty.co`，含／不含 www）與 `*.vercel.app` 的送出。Notion 與 webhook 兩者都沒設定時，表單會回覆「暫時無法送出」。
 
 ### 名單分級規則（與規格 v2.1 一致）
 
