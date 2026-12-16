@@ -19,11 +19,12 @@ export const PAINS = [
   { id: "pain_4", label: "內部沒有專職設計與剪輯，想用固定月費取代自建團隊成本" },
 ] as const;
 
+/** 顯示順序依規格書 v2.0：A → B → D → C（tag 是畫面上的選項代號） */
 export const TIERS = [
-  { id: "tier_A", tag: "A", label: "符合，預計評估 NT$29,800 – NT$49,800 方案" },
-  { id: "tier_B", tag: "B", label: "預算充足，想了解 NT$88,000 旗艦產線或客製合作" },
-  { id: "tier_C", tag: "C", label: "目前預算低於 NT$29,800／月，僅想了解單次專案" },
-  { id: "tier_D", tag: "D", label: "我想洽詢「品牌形象官網建置（NT$48,000 起）」或其他獨立客製專案" },
+  { id: "tier_A", tag: "A", label: "符合月訂預算，預計評估 Growth（29.8k）或 Scale（49.8k）季約方案" },
+  { id: "tier_B", tag: "B", label: "預算充足，想了解 Flagship（88k）旗艦產線或大規模合作" },
+  { id: "tier_D", tag: "C", label: "我想洽詢單次買斷方案：品牌官網建置（48k 起）、AI 短片體驗包（12.8k 起），或客製專案" },
+  { id: "tier_C", tag: "D", label: "目前預算低於上述門檻，僅想先了解案例或小額合作" },
 ] as const;
 
 export const TIMINGS = [
@@ -40,14 +41,14 @@ export type TimingId = (typeof TIMINGS)[number]["id"];
 
 export type LeadLevel = "S" | "A" | "B" | "C" | "D";
 
-/** 從定價頁哪個按鈕進入：官網建置套裝（website）或獨立專案（project） */
-export const LEAD_SOURCES = ["website", "project"] as const;
+/** 從定價頁哪個按鈕進入：官網建置套裝（website）、AI 短片體驗包（pilot）或獨立專案（project） */
+export const LEAD_SOURCES = ["website", "pilot", "project"] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
 export type LeadRoute = {
   level: LeadLevel;
   /** 後端名單標記，寫進 Notion 與通知 */
-  tag: "[S級熱單]" | "[A級合格名單]" | "[B級待評估名單]" | "[低預算分流]" | "[官網建置詢價]" | "[獨立專案詢價]";
+  tag: "[S級熱單]" | "[A級合格名單]" | "[B級待評估名單]" | "[低預算分流]" | "[官網建置詢價]" | "[AI體驗包詢價]" | "[獨立專案詢價]";
   /** 是否顯示 Calendly 預約 */
   showCalendar: boolean;
   /** 是否立即推播業務（24 小時內優先聯繫） */
@@ -59,8 +60,9 @@ const LOW_BUDGETS: readonly BudgetId[] = ["opt_1", "opt_2"];
 const SOON: readonly TimingId[] = ["time_1", "time_2"];
 
 /**
- * 分流規則（v2.2）：
+ * 分流規則（規格書 v2.0）：
  * - tier_D ＋ 從 ?type=website 進入 → [官網建置詢價]，顯示預約
+ * - tier_D ＋ 從 ?type=pilot 進入 → [AI體驗包詢價]，顯示預約
  * - 其他 tier_D → [獨立專案詢價]，顯示預約
  * - tier_C → [低預算分流]，不顯示預約
  * - tier_A／B ＋ opt_1／opt_2 → [B級待評估名單]，仍顯示預約
@@ -69,7 +71,8 @@ const SOON: readonly TimingId[] = ["time_1", "time_2"];
  */
 export function routeLead(input: { tier: TierId; budget: BudgetId; timing: TimingId; source?: LeadSource }): LeadRoute {
   if (input.tier === "tier_D") {
-    return { level: "D", tag: input.source === "website" ? "[官網建置詢價]" : "[獨立專案詢價]", showCalendar: true, priority: false };
+    const tag = input.source === "website" ? "[官網建置詢價]" : input.source === "pilot" ? "[AI體驗包詢價]" : "[獨立專案詢價]";
+    return { level: "D", tag, showCalendar: true, priority: false };
   }
   if (input.tier === "tier_C") return { level: "C", tag: "[低預算分流]", showCalendar: false, priority: false };
   if (LOW_BUDGETS.includes(input.budget)) return { level: "B", tag: "[B級待評估名單]", showCalendar: true, priority: false };

@@ -8,7 +8,7 @@ import { FAQS } from "./data";
 export function FaqSection() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="faq" className="scroll-mt-20">
+    <section id="faq" className="scroll-mt-20 lg:scroll-mt-24">
       <div className="mx-auto flex max-w-[900px] flex-col gap-8 px-6 py-24 md:px-8">
         <div className="flex flex-col gap-3">
           <Eyebrow>常見問題</Eyebrow>
@@ -18,7 +18,7 @@ export function FaqSection() {
           {FAQS.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className="border-t border-[#26262A] last:border-b">
+              <div key={f.q} className="border-t border-[#2B2827] last:border-b">
                 <h3 className="m-0">
                   <button
                     type="button"

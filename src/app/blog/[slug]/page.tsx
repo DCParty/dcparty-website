@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site/SiteNav";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { notFound } from "next/navigation";
 import { getBlogPostBySlug, getAllBlogSlugs } from "@/lib/notion";
 import { redirectToCanonicalSlug } from "@/lib/canonical-slug";
@@ -102,7 +103,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </article>
 
-      <footer className="border-t border-neutral-800/80 mt-20 py-10">
+      <div className="border-t border-neutral-800/80 mt-20 py-10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/blog"
@@ -112,7 +113,8 @@ export default async function BlogPostPage({ params }: Props) {
             回部落格列表
           </Link>
         </div>
-      </footer>
+      </div>
+      <SiteFooter />
     </div>
   );
 }

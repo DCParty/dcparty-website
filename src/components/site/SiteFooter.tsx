@@ -1,53 +1,76 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, FACEBOOK_URL, LINE_URL, NAV_LINKS, FONT_EN } from "@/lib/site-config";
-import { BrandLockup } from "./SiteNav";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
+import { COMPANY_ADDRESS, CONTACT_EMAIL, DCFILMS_URL, DCFILMSCHOOL_URL, FACEBOOK_URL, FONT_EN_TC, INSTAGRAM_URL, LEGAL_ENTITY_NAME, LINKEDIN_URL } from "@/lib/site-config";
+import { DcpartyLogoVertical } from "./Logo";
 
+const MENU = [
+  { name: "三大引擎", href: "/#engines" },
+  { name: "整合案例", href: "/#work" },
+  { name: "訂閱方案", href: "/#pricing" },
+  { name: "部落格", href: "/blog" },
+  { name: "預約評估", href: "/assess" },
+  { name: "隱私權政策", href: "/privacy" },
+] as const;
+
+/** 網址留空的社群不顯示 */
+const SOCIALS = [
+  { name: "Instagram", href: INSTAGRAM_URL, Icon: Instagram },
+  { name: "LinkedIn", href: LINKEDIN_URL, Icon: Linkedin },
+  { name: "Facebook", href: FACEBOOK_URL, Icon: Facebook },
+].filter((s) => s.href);
+
+const link = "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+/** 滿版品牌橘紅頁尾（品牌手冊 p.30）：白字對 #DA3915 對比 4.58:1，符合 AA */
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-[#1F1F23]">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-12 px-6 py-16 md:px-8">
-        <div className="flex max-w-[380px] flex-col gap-4">
-          <BrandLockup size="sm" />
-          <p className="m-0 text-[15px] text-[#A1A1A6]">品牌專屬 AI 成長創意團隊。AI 廣告影片、轉換視覺與高成交活動頁，每月固定節奏交付。</p>
+    <footer className="bg-brand-red text-white" style={{ fontFamily: FONT_EN_TC }}>
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-start gap-x-14 gap-y-10 px-6 pb-10 pt-14 md:px-8">
+        <Link href="/" aria-label="DCParty 首頁" className={`shrink-0 ${link}`}>
+          <DcpartyLogoVertical className="h-[120px] w-auto md:h-[140px]" />
+        </Link>
+
+        <nav aria-label="頁尾選單" className="flex flex-col gap-1 text-base font-semibold">
+          {MENU.map((m) => (
+            <Link key={m.href} href={m.href} className={`inline-flex min-h-9 items-center self-start ${link}`}>
+              {m.name}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex max-w-[420px] flex-col gap-2 border-l border-white/80 pl-6 text-[15px] leading-[1.7]">
+          <span className="font-semibold">{LEGAL_ENTITY_NAME}</span>
+          <span>{COMPANY_ADDRESS}</span>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={`self-start font-semibold ${link}`}>
+            {CONTACT_EMAIL}
+          </a>
+          <span className="mt-2">
+            集團連結：
+            <a href={DCFILMS_URL} target="_blank" rel="noopener noreferrer" className={link}>
+              DC Films (dcfilms.tv)
+            </a>
+            <span aria-hidden className="mx-2">
+              ｜
+            </span>
+            <a href={DCFILMSCHOOL_URL} target="_blank" rel="noopener noreferrer" className={link}>
+              DC Film School
+            </a>
+          </span>
         </div>
-        <div className="flex flex-wrap gap-16">
-          <div className="flex flex-col gap-1">
-            <span className="mb-2 text-[13px] tracking-[0.1em] text-[#8E8E93]">月訂產線</span>
-            {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="inline-flex min-h-9 items-center text-sm text-[#D8D8DC] hover:text-white">
-                {l.name}
+
+        {SOCIALS.length > 0 && (
+          <div className="flex items-center gap-4 md:ml-auto">
+            {SOCIALS.map(({ name, href, Icon }) => (
+              <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} className={`inline-flex h-11 w-11 items-center justify-center ${link}`}>
+                <Icon className="h-[27px] w-[27px]" aria-hidden />
               </a>
             ))}
           </div>
-          <div className="flex flex-col gap-1">
-            <span className="mb-2 text-[13px] tracking-[0.1em] text-[#8E8E93]">更多</span>
-            <Link href="/assess" className="inline-flex min-h-9 items-center text-sm text-[#D8D8DC] hover:text-white">
-              預約 15 分鐘評估
-            </Link>
-            <Link href="/blog" className="inline-flex min-h-9 items-center text-sm text-[#D8D8DC] hover:text-white">
-              部落格
-            </Link>
-            <Link href="/privacy" className="inline-flex min-h-9 items-center text-sm text-[#D8D8DC] hover:text-white">
-              隱私權政策
-            </Link>
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="mb-2 text-[13px] tracking-[0.1em] text-[#8E8E93]">聯絡</span>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-9 items-center text-sm text-[#D8D8DC] hover:text-white">
-              {CONTACT_EMAIL}
-            </a>
-            <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center text-sm text-[#D8D8DC] hover:text-white">
-              LINE 官方帳號
-            </a>
-            <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center text-sm text-[#D8D8DC] hover:text-white">
-              Facebook
-            </a>
-          </div>
-        </div>
+        )}
       </div>
-      <div className="mx-auto max-w-[1240px] border-t border-[#1F1F23] px-6 py-6 text-[13px] text-[#8E8E93] md:px-8" style={{ fontFamily: FONT_EN }}>
-        © {year} DCPARTY × DC FILMS. ALL RIGHTS RESERVED.
+      <div className="mx-auto max-w-[1240px] border-t border-white/40 px-6 py-5 text-xs font-extralight tracking-[0.06em] md:px-8">
+        © {year} DCPARTY. All rights reserved.
       </div>
     </footer>
   );
