@@ -16,7 +16,7 @@ const FMTS: [Fmt, string][] = [
 ];
 
 const pill = (on: boolean) =>
-  on ? { background: ACCENT, color: "#0B0B0C", borderColor: ACCENT, fontWeight: 700 } : { background: "transparent", color: "#D8D8DC", borderColor: "#2E2E33", fontWeight: 500 };
+  on ? { background: ACCENT, color: "#FFFFFF", borderColor: ACCENT, fontWeight: 700 } : { background: "transparent", color: "#D8D8DC", borderColor: "#2E2E33", fontWeight: 500 };
 
 /* ---------------- 手機畫面（Hero 也會用到） ---------------- */
 
@@ -401,7 +401,7 @@ export function EnginesSection() {
                 <span key={label} className="flex items-center gap-2">
                   <span
                     className="inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-sm font-bold"
-                    style={{ background: engine === i ? ACCENT : "#1F1F23", color: engine === i ? "#0B0B0C" : engine > i ? ACCENT_TEXT : "#8E8E93" }}
+                    style={{ background: engine === i ? ACCENT : "#1F1F23", color: engine === i ? "#FFFFFF" : engine > i ? ACCENT_TEXT : "#8E8E93" }}
                   >
                     <span style={{ fontFamily: "'Space Grotesk', sans-serif" }}>0{i + 1}</span>
                     {label}

@@ -26,7 +26,7 @@ export function Hero() {
         </h1>
         <p className="m-0 max-w-[560px] text-lg text-[#C7C7CC]">整合 AI 廣告影片、轉換視覺設計與高成交活動頁。告別素材疲乏與漫長外包報價，每月固定節奏交付，讓你的廣告預算花在刀口上。</p>
         <div className="flex flex-wrap items-center gap-3">
-          <Link href="/assess" className="group inline-flex min-h-14 items-center gap-2.5 rounded-full px-7 text-base font-bold text-[#0B0B0C] transition hover:opacity-90" style={{ background: ACCENT }}>
+          <Link href="/assess" className="group inline-flex min-h-14 items-center gap-2.5 rounded-full px-7 text-base font-bold text-white transition hover:opacity-90" style={{ background: ACCENT }}>
             預約 15 分鐘免費評估
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </Link>
@@ -37,7 +37,7 @@ export function Hero() {
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#A1A1A6]">
           {["季約制專屬產線", "每月固定配額交付", "服務涵蓋電商、美業、診所與空間品牌"].map((t) => (
             <span key={t} className="inline-flex items-center gap-1.5">
-              <CheckIcon size={14} className="text-[#E9796B]" />
+              <CheckIcon size={14} className="text-[#E47057]" />
               {t}
             </span>
           ))}
@@ -114,7 +114,7 @@ export function CompareSection() {
             <thead>
               <tr className="bg-[#131315]">
                 {COMPARE_HEAD.map((h, i) => (
-                  <th key={h} scope="col" className={`px-6 py-[18px] text-sm font-bold ${i === 3 ? "" : "text-[#A1A1A6]"}`} style={i === 3 ? { color: "#E9796B", background: "#1A1210" } : undefined}>
+                  <th key={h} scope="col" className={`px-6 py-[18px] text-sm font-bold ${i === 3 ? "" : "text-[#A1A1A6]"}`} style={i === 3 ? { color: "#E47057", background: "#1A1210" } : undefined}>
                     {h}
                   </th>
                 ))}
@@ -148,7 +148,7 @@ export function ProcessSection() {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5">
           {PROCESS.map((p) => (
             <div key={p.week} className="flex flex-col gap-3 rounded-[18px] border border-[#26262A] bg-[#111113] p-6">
-              <span className="text-[13px] font-bold tracking-[0.08em] text-[#E9796B]" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              <span className="text-[13px] font-bold tracking-[0.08em] text-[#E47057]" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
                 {p.week}
               </span>
               <h3 className="m-0 text-xl font-black">{p.title}</h3>
@@ -175,7 +175,7 @@ export function ProcessSection() {
 export function FinalCta() {
   return (
     <section className="mx-auto max-w-[1240px] px-6 py-24 md:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-8 rounded-[28px] p-10 text-[#0B0B0C] md:p-14" style={{ background: ACCENT }}>
+      <div className="flex flex-wrap items-center justify-between gap-8 rounded-[28px] p-10 text-white md:p-14" style={{ background: ACCENT }}>
         <div className="flex max-w-[640px] flex-col gap-3">
           <h2 className="m-0 text-[clamp(28px,3.2vw,42px)] font-black leading-[1.25]">
             先花 15 分鐘，

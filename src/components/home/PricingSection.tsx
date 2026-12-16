@@ -9,7 +9,7 @@ import { FINDER, ONE_TIME, ONE_TIME_HEAD, PLANS, SWAP_NOTE, UNIT_NOTE } from "./
 type FinderKey = (typeof FINDER)[number]["key"];
 
 const pill = (on: boolean) =>
-  on ? { background: ACCENT, color: "#0B0B0C", borderColor: ACCENT, fontWeight: 700 } : { background: "transparent", color: "#D8D8DC", borderColor: "#2E2E33", fontWeight: 500 };
+  on ? { background: ACCENT, color: "#FFFFFF", borderColor: ACCENT, fontWeight: 700 } : { background: "transparent", color: "#D8D8DC", borderColor: "#2E2E33", fontWeight: 500 };
 
 export function PricingSection() {
   const [billing, setBilling] = useState<"month" | "quarter">("month");
@@ -99,7 +99,7 @@ export function PricingSection() {
                 style={{ border: `${match ? 2 : 1}px solid ${match ? ACCENT : p.recommended ? "#5A2A22" : "#26262A"}`, background: p.recommended ? "#1A1210" : "#111113" }}
               >
                 {p.recommended && (
-                  <span className="absolute -top-3.5 left-7 rounded-full px-3 py-1 text-xs font-bold text-[#0B0B0C]" style={{ background: ACCENT }}>
+                  <span className="absolute -top-3.5 left-7 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: ACCENT }}>
                     推薦
                   </span>
                 )}
@@ -134,7 +134,7 @@ export function PricingSection() {
                 <Link
                   href={`/assess?plan=${p.key}`}
                   className="mt-auto flex min-h-[52px] items-center justify-center rounded-full font-bold transition hover:opacity-90"
-                  style={p.recommended ? { background: ACCENT, color: "#0B0B0C" } : { border: "1px solid #3A3A3F", color: "#F2F1EE" }}
+                  style={p.recommended ? { background: ACCENT, color: "#FFFFFF" } : { border: "1px solid #3A3A3F", color: "#F2F1EE" }}
                 >
                   {p.cta}
                 </Link>
@@ -180,7 +180,7 @@ export function PricingSection() {
                 <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] leading-[1.65] text-[#D8D8DC]">
                   {c.items.map((it) => (
                     <li key={it.text} className="flex gap-2.5">
-                      <CheckIcon size={15} className="mt-[5px] flex-none text-[#E9796B]" />
+                      <CheckIcon size={15} className="mt-[5px] flex-none text-[#E47057]" />
                       <span>
                         {it.title && <b className="font-bold text-[#F2F1EE]">{it.title}：</b>}
                         {it.text}

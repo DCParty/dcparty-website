@@ -26,7 +26,7 @@ function Radio({ on, onClick, children, role = "radio" }: { on: boolean; onClick
       {role === "radio" ? (
         <span className="h-5 w-5 flex-none rounded-full border-2 shadow-[inset_0_0_0_3px_#131315]" style={{ borderColor: on ? ACCENT : "#5A5A60", background: on ? ACCENT : "transparent" }} />
       ) : (
-        <span className="flex h-5 w-5 flex-none items-center justify-center rounded-md border-2 text-[#0B0B0C]" style={{ borderColor: on ? ACCENT : "#5A5A60", background: on ? ACCENT : "transparent" }}>
+        <span className="flex h-5 w-5 flex-none items-center justify-center rounded-md border-2 text-white" style={{ borderColor: on ? ACCENT : "#5A5A60", background: on ? ACCENT : "transparent" }}>
           {on && <CheckIcon size={12} />}
         </span>
       )}
@@ -177,7 +177,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
           <span className="text-[15px] font-bold">會議中你會得到</span>
           {meetingList.map((t) => (
             <span key={t} className="flex items-center gap-3 text-[15px] text-[#D8D8DC]">
-              <CheckIcon size={16} className="text-[#E9796B]" />
+              <CheckIcon size={16} className="text-[#E47057]" />
               {t}
             </span>
           ))}
@@ -331,7 +331,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                   ) : (
                     <span />
                   )}
-                  <button type="button" onClick={next} disabled={sending} className="min-h-[52px] rounded-full px-8 text-base font-bold text-[#0B0B0C] transition hover:opacity-90 disabled:opacity-60" style={{ background: ACCENT }}>
+                  <button type="button" onClick={next} disabled={sending} className="min-h-[52px] rounded-full px-8 text-base font-bold text-white transition hover:opacity-90 disabled:opacity-60" style={{ background: ACCENT }}>
                     {step === 5 ? (sending ? "送出中…" : "送出評估") : "下一步"}
                   </button>
                 </div>

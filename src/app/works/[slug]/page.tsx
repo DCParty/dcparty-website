@@ -80,7 +80,7 @@ export default async function WorkCasePage({ params }: Props) {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <Link
               href="/#cases"
-              className="inline-flex items-center gap-2 text-stone-400 dark:text-neutral-400 hover:text-[#E23D28] transition-colors text-sm font-medium"
+              className="inline-flex items-center gap-2 text-stone-400 dark:text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
             >
               <ArrowLeft className="w-4 h-4" />
               返回精選案例
@@ -90,7 +90,7 @@ export default async function WorkCasePage({ params }: Props) {
 
         <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div className="mb-8">
-            <span className="text-xs font-bold text-[#E23D28] uppercase tracking-widest">
+            <span className="text-xs font-bold text-[#DA3915] uppercase tracking-widest">
               {repo.language || "開源"}
             </span>
             <h1 className="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight mt-2">
@@ -147,7 +147,7 @@ export default async function WorkCasePage({ params }: Props) {
             href={repo.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#E23D28] hover:bg-[#c93623] text-white font-bold px-6 py-3 rounded-full transition-colors shadow-lg shadow-[#E23D28]/25"
+            className="inline-flex items-center gap-2 bg-[#DA3915] hover:bg-[#c93623] text-white font-bold px-6 py-3 rounded-full transition-colors shadow-lg shadow-[#DA3915]/25"
           >
             在 GitHub 上查看
             <ExternalLink className="w-4 h-4" />
@@ -170,7 +170,7 @@ export default async function WorkCasePage({ params }: Props) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <Link
             href="/#cases"
-            className="inline-flex items-center gap-2 text-stone-400 dark:text-neutral-400 hover:text-[#E23D28] transition-colors text-sm font-medium"
+            className="inline-flex items-center gap-2 text-stone-400 dark:text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
           >
             <ArrowLeft className="w-4 h-4" />
             返回精選案例
@@ -180,7 +180,7 @@ export default async function WorkCasePage({ params }: Props) {
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="mb-8">
-          <span className="text-xs font-bold text-[#E23D28] uppercase tracking-widest">
+          <span className="text-xs font-bold text-[#DA3915] uppercase tracking-widest">
             {work.category || "案例"}
           </span>
           <h1 className="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight mt-2">
@@ -202,7 +202,7 @@ export default async function WorkCasePage({ params }: Props) {
             {work.challenge && (
               <section>
                 <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900 dark:text-white mb-4">
-                  <Target className="w-5 h-5 text-[#E23D28]" />
+                  <Target className="w-5 h-5 text-[#DA3915]" />
                   客戶痛點 (Challenge)
                 </h2>
                 <p className="text-stone-600 dark:text-neutral-300 font-light leading-relaxed whitespace-pre-line">
@@ -213,7 +213,7 @@ export default async function WorkCasePage({ params }: Props) {
             {work.solution && (
               <section>
                 <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900 dark:text-white mb-4">
-                  <Lightbulb className="w-5 h-5 text-[#E23D28]" />
+                  <Lightbulb className="w-5 h-5 text-[#DA3915]" />
                   創意解法 (Solution)
                 </h2>
                 <p className="text-stone-600 dark:text-neutral-300 font-light leading-relaxed whitespace-pre-line">
@@ -224,7 +224,7 @@ export default async function WorkCasePage({ params }: Props) {
             {work.result && (
               <section>
                 <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900 dark:text-white mb-4">
-                  <TrendingUp className="w-5 h-5 text-[#E23D28]" />
+                  <TrendingUp className="w-5 h-5 text-[#DA3915]" />
                   最終成效 (Result)
                 </h2>
                 <p className="text-stone-600 dark:text-neutral-300 font-light leading-relaxed whitespace-pre-line">
@@ -246,7 +246,7 @@ export default async function WorkCasePage({ params }: Props) {
             href={work.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#E23D28] hover:bg-[#c93623] text-white font-bold px-6 py-3 rounded-full transition-colors shadow-lg shadow-[#E23D28]/25"
+            className="inline-flex items-center gap-2 bg-[#DA3915] hover:bg-[#c93623] text-white font-bold px-6 py-3 rounded-full transition-colors shadow-lg shadow-[#DA3915]/25"
           >
             前往觀看完整作品
             <ExternalLink className="w-4 h-4" />

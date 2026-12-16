@@ -37,7 +37,7 @@ function CaseCard({ work, featured }: { work: WorkItem; featured: boolean }) {
               aria-pressed={tab === i}
               onClick={() => setTab(i)}
               className="min-h-10 flex-1 rounded-full px-2 text-[13px] transition"
-              style={tab === i ? { background: ACCENT, color: "#0B0B0C", fontWeight: 700 } : { color: "#D8D8DC" }}
+              style={tab === i ? { background: ACCENT, color: "#FFFFFF", fontWeight: 700 } : { color: "#D8D8DC" }}
             >
               {m.tab}
             </button>

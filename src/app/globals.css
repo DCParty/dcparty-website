@@ -131,7 +131,7 @@ body.cursor-none *::after {
   bottom: -2px;
   height: 2px;
   width: 0;
-  background: linear-gradient(90deg, #E23D28, #E23D2880);
+  background: linear-gradient(90deg, #DA3915, #DA391580);
   transition: width 0.3s ease;
   box-shadow: 0 0 8px rgba(226, 61, 40, 0.5);
 }
@@ -186,7 +186,7 @@ body.cursor-none *::after {
   top: 0;
   bottom: 0;
   width: 0;
-  background: #E23D28;
+  background: #DA3915;
   opacity: 0.2;
   transition: width 0.25s ease;
 }

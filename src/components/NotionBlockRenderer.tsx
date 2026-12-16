@@ -38,7 +38,7 @@ function getRichText(block: NotionBlock): RichTextItem[] {
 function renderRichText(items: RichTextItem[]) {
   return items.map((item, i) => {
     let el: React.ReactNode = item.plain_text;
-    if (item.href) el = <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-[#E23D28] underline hover:no-underline">{el}</a>;
+    if (item.href) el = <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-[#DA3915] underline hover:no-underline">{el}</a>;
     if (item.annotations?.code) el = <code className="rounded bg-neutral-800 px-1.5 py-0.5 text-sm font-mono">{el}</code>;
     if (item.annotations?.bold) el = <strong>{el}</strong>;
     if (item.annotations?.italic) el = <em>{el}</em>;
@@ -107,7 +107,7 @@ export function NotionBlockRenderer({ blocks }: { blocks: NotionBlock[] }) {
           const checked = content?.checked ?? false;
           return (
             <label key={block.id} className="flex items-start gap-3 cursor-pointer group">
-              <input type="checkbox" checked={checked} readOnly className="mt-1.5 rounded border-neutral-600 bg-neutral-800 text-[#E23D28]" />
+              <input type="checkbox" checked={checked} readOnly className="mt-1.5 rounded border-neutral-600 bg-neutral-800 text-[#DA3915]" />
               <span className={`text-neutral-300 leading-relaxed ${checked ? "line-through text-neutral-500" : ""}`}>
                 {renderRichText(text)}
               </span>
@@ -141,7 +141,7 @@ export function NotionBlockRenderer({ blocks }: { blocks: NotionBlock[] }) {
         if (block.type === "quote") {
           const text = getRichText(block);
           return (
-            <blockquote key={block.id} className="border-l-4 border-[#E23D28] pl-6 py-2 my-6 text-neutral-400 italic">
+            <blockquote key={block.id} className="border-l-4 border-[#DA3915] pl-6 py-2 my-6 text-neutral-400 italic">
               {renderRichText(text)}
             </blockquote>
           );
@@ -153,7 +153,7 @@ export function NotionBlockRenderer({ blocks }: { blocks: NotionBlock[] }) {
           const content = block.callout;
           const text = content?.rich_text ?? [];
           return (
-            <div key={block.id} className="rounded-2xl border border-[#E23D28]/30 bg-[#E23D28]/5 p-6 my-6">
+            <div key={block.id} className="rounded-2xl border border-[#DA3915]/30 bg-[#DA3915]/5 p-6 my-6">
               <div className="text-neutral-200 leading-relaxed">{renderRichText(text)}</div>
             </div>
           );

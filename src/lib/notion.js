@@ -59,7 +59,7 @@ export async function getSiteSettings() {
     return {
       brandName: titleText(p["品牌名稱"]) || "DCPARTY",
       logoUrl: fileUrl(p["品牌Logo"] ?? p["Logo"]) || "",
-      brandColor: rt(p["品牌主色"]) || "#E23D28",
+      brandColor: rt(p["品牌主色"]) || "#DA3915",
       backgroundColor: rt(p["背景色"]) || "#0A0A0A",
       navServices: rt(p["Nav_服務文字"]) || "我們的服務",
       navWork: rt(p["Nav_作品文字"]) || "精選案例",

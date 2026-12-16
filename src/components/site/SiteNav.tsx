@@ -47,7 +47,7 @@ export function SiteNav({ minimal = false }: { minimal?: boolean }) {
                   {l.name}
                 </a>
               ))}
-              <Link href="/assess" className="inline-flex min-h-11 items-center rounded-full px-5 text-sm font-bold text-[#0B0B0C] transition hover:opacity-90" style={{ background: ACCENT }}>
+              <Link href="/assess" className="inline-flex min-h-11 items-center rounded-full px-5 text-sm font-bold text-white transition hover:opacity-90" style={{ background: ACCENT }}>
                 預約 15 分鐘評估
               </Link>
             </nav>
@@ -64,7 +64,7 @@ export function SiteNav({ minimal = false }: { minimal?: boolean }) {
               {l.name}
             </a>
           ))}
-          <Link href="/assess" onClick={() => setOpen(false)} className="mt-3 inline-flex min-h-12 items-center justify-center rounded-full font-bold text-[#0B0B0C]" style={{ background: ACCENT }}>
+          <Link href="/assess" onClick={() => setOpen(false)} className="mt-3 inline-flex min-h-12 items-center justify-center rounded-full font-bold text-white" style={{ background: ACCENT }}>
             預約 15 分鐘評估
           </Link>
         </nav>
