@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
+import { MetaPixel } from "@/components/MetaPixel";
 
-const GA_ID = "G-21SELK56GY";
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-21SELK56GY";
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 
 const siteName = "DCParty";
-const siteTitle = `${siteName} — AI 訂閱制數位服務`;
+const siteTitle = `${siteName} × DC Films — AI 廣告與轉換產線月訂服務`;
 const siteDesc =
-  "一個月費，無限數位需求。網頁、軟體、設計、音樂——訂閱制，做完換下一個。無限修改直到滿意。";
+  "不用自建三人團隊，用單一月費啟動 AI 廣告與轉換產線：AI 廣告影片、轉換視覺設計與高成交活動頁，每月固定節奏交付。季約制，月費 NT$29,800 起。";
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
@@ -18,16 +20,15 @@ export const metadata: Metadata = {
   title: { default: siteTitle, template: `%s | ${siteName}` },
   description: siteDesc,
   keywords: [
-    "訂閱制",
-    "數位服務",
-    "網頁設計",
-    "軟體開發",
-    "UI/UX",
-    "品牌設計",
-    "音樂製作",
-    "AI",
+    "AI 廣告影片",
+    "廣告素材",
+    "效能廣告短片",
+    "廣告視覺設計",
+    "活動頁",
+    "Landing Page",
+    "月訂服務",
     "DCParty",
-    "無限需求",
+    "DC Films",
   ],
   openGraph: {
     type: "website",
@@ -112,6 +113,7 @@ export default function RootLayout({
             gtag('config', '${GA_ID}');
           `}
         </Script>
+        {META_PIXEL_ID && <MetaPixel pixelId={META_PIXEL_ID} />}
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

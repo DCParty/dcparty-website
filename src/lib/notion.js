@@ -72,7 +72,7 @@ export async function getSiteSettings() {
       heroDesc: rt(p["Hero_內文"]) || "我們是 DCParty，專注於廣告影音、視覺設計與軟體開發。拒絕模板化生產，我們結合最新 AI 技術，為您打造細膩且具備影響力的數位資產。",
       heroCtaPrimary: rt(p["Hero_CTA_主按鈕文字"]) || "開始創意合作",
       heroCtaSecondary: rt(p["Hero_CTA_副按鈕文字"]) || "瀏覽精選作品",
-      contactEmail: p["聯絡_Email"]?.email || rt(p["聯絡_Email"]) || "jeremy@dcparty.co",
+      contactEmail: p["聯絡_Email"]?.email || rt(p["聯絡_Email"]) || "hello@dcparty.co",
       contactPhone: p["聯絡_電話"]?.phone_number || rt(p["聯絡_電話"]) || "0935503966",
       contactModalLabel: rt(p["聯絡_Modal小標"]) || "Let's Talk",
       contactModalTitle: rt(p["聯絡_Modal標題"]) || "開啟您的專屬創意對話",
@@ -176,6 +176,14 @@ export async function getPublishedWorks() {
         image: fileUrl(p["封面圖片"]) || autoScreenshot(p["作品連結"]?.url) || undefined,
         description: rt(p["簡介"]) || undefined,
         lastEdited: page.last_edited_time,
+        // 以下為首頁案例卡的選填欄位，資料庫沒有這些欄位時一律是 undefined
+        caseType: p["案例標籤"]?.select?.name || undefined,
+        industry: p["產業"]?.select?.name || rt(p["產業"]) || undefined,
+        deliverables: rt(p["交付套組"]) || undefined,
+        highlight: rt(p["交付亮點"]) || undefined,
+        adSample: fileUrl(p["廣告樣片"]) || undefined,
+        adVisual: fileUrl(p["廣告視覺"]) || undefined,
+        featured: p["首頁精選"]?.checkbox === true,
       };
     });
   } catch (err) {

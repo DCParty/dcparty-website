@@ -1,4 +1,4 @@
-import type { WorkItem } from "@/components/HomeClient";
+import type { WorkItem } from "@/lib/types";
 
 interface GitHubRepo {
   id: number;
