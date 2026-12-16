@@ -33,13 +33,13 @@ export default async function Image({ params }: Props) {
             gap: 12,
             marginBottom: 24,
             fontSize: 18,
-            color: "#E23D28",
+            color: "#DA3915",
             fontWeight: 700,
             letterSpacing: "0.1em",
             textTransform: "uppercase",
           }}
         >
-          <span style={{ width: 32, height: 2, backgroundColor: "#E23D28" }} />
+          <span style={{ width: 32, height: 2, backgroundColor: "#DA3915" }} />
           {category || "DCParty 部落格"}
         </div>
         <div

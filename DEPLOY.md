@@ -81,17 +81,18 @@ git push -u origin main
 
 > `/api/assess` 只接受來自正式網址（`NEXT_PUBLIC_SITE_URL`，未設定時為 `https://www.dcparty.co`，含／不含 www）與 `*.vercel.app` 的送出。Notion 與 webhook 兩者都沒設定時，表單會回覆「暫時無法送出」。
 
-### 名單分級規則（與規格 v2.1 一致）
+### 名單分級規則（規格 v2.2）
 
 | 條件 | 標記 | 結果頁 |
 |------|------|--------|
-| Q4 選 D（獨立客製專案） | `[獨立專案詢價]` | 顯示 Calendly |
+| Q4 選 D，且從 `/assess?type=website` 進入 | `[官網建置詢價]` | 顯示 Calendly |
+| 其他 Q4 選 D（官網建置或獨立客製專案） | `[獨立專案詢價]` | 顯示 Calendly |
 | Q4 選 C | `[低預算分流]` | 不顯示 Calendly，改導 LINE |
 | Q4 選 A／B，且 Q2 選 opt_1 或 opt_2 | `[B級待評估名單]` | 顯示 Calendly |
 | Q4 選 A／B，Q2 選 opt_4～opt_6，且 Q5 選 time_1／time_2 | `[S級熱單]` | 顯示 Calendly＋優先通知 |
 | 其餘 Q4 選 A／B | `[A級合格名單]` | 顯示 Calendly |
 
-定價頁「預約獨立專案諮詢」連到 `/assess?type=project`，會預選 Q4 的 D；方案卡片連到 `/assess?plan=growth|scale|flagship`，方案會寫進名單備註。
+定價頁「預約官網建置評估」連到 `/assess?type=website`、「預約獨立專案諮詢」連到 `/assess?type=project`，兩者都會預選 Q4 的 D；方案卡片連到 `/assess?plan=growth|scale|flagship`，方案會寫進名單備註。
 
 ### 追蹤事件
 
@@ -101,7 +102,7 @@ git push -u origin main
 
 ### Notion 欄位（全部選用，沒有也不會壞）
 
-**名單資料庫**（`NOTION_DATABASE_ID_LEADS` 或聯絡表單資料庫）必備：`姓名`（標題）、`Email`、`電話`、`需求說明`、`處理狀態`（選項含「待處理」）。可加 `名單分級`（單選：S級熱單、A級合格名單、B級待評估名單、低預算分流、獨立專案詢價）方便篩選。
+**名單資料庫**（`NOTION_DATABASE_ID_LEADS` 或聯絡表單資料庫）必備：`姓名`（標題）、`Email`、`電話`、`需求說明`、`處理狀態`（選項含「待處理」）。可加 `名單分級`（單選：S級熱單、A級合格名單、B級待評估名單、低預算分流、官網建置詢價、獨立專案詢價）方便篩選。
 
 **作品集資料庫**（`NOTION_DATABASE_ID`）可新增以下欄位，首頁「整合型實戰案例」會自動使用：
 
@@ -139,7 +140,7 @@ git push -u origin main
 
 1. 首頁各區塊正常顯示：Hero、三大引擎互動示範、整合案例、比較表、合作流程、定價（含方案配對與交付單位說明）、FAQ。
 2. 到 `/assess` 走完一次（可用自己的資料），確認：Notion 名單庫新增一筆、標題帶分級標記；webhook 收到通知；結果頁出現 Calendly。
-3. 到 `/assess?type=project`，確認第 4 題已預選 D，送出後標記為 `[獨立專案詢價]`。
+3. 到 `/assess?type=website` 與 `/assess?type=project`，確認第 4 題都已預選 D，送出後分別標記為 `[官網建置詢價]`、`[獨立專案詢價]`。
 4. 不勾同意框時無法送出；`/privacy` 可正常開啟。
 5. 舊網址回 301：`/subscribe` → `/#pricing`、`/services`（含子頁）→ `/#engines`、`/portfolio` → `/#cases`、`/about`、`/contact`、`/projects/*` → `/`。
 6. GA4 即時報表與 Meta 事件管理工具可看到 `Lead`；完成一次 Calendly 預約後可看到 `Schedule`。

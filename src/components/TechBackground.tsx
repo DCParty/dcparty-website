@@ -67,7 +67,7 @@ export function TechBackground() {
         {particles.map((p) => (
           <div
             key={p.id}
-            className="absolute rounded-full bg-[#E23D28] opacity-[0.12]"
+            className="absolute rounded-full bg-[#DA3915] opacity-[0.12]"
             style={{
               left: p.left,
               top: p.top,

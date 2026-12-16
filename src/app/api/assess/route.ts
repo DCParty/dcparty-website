@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { Client } from "@notionhq/client";
 import {
   BUDGETS,
+  LEAD_SOURCES,
   PAINS,
   PLAN_LABELS,
   PLAN_PARAMS,
@@ -14,6 +15,7 @@ import {
   labelOf,
   routeLead,
   type LeadRoute,
+  type LeadSource,
   type PlanParam,
 } from "@/lib/assess";
 import { EMAIL_REGEX, clientIp, isAllowedOrigin, isRateLimited } from "@/lib/request-guard";
@@ -29,7 +31,7 @@ type Lead = {
   tier: string;
   timing: string;
   plan?: PlanParam;
-  source?: "project";
+  source?: LeadSource;
 };
 
 const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
@@ -45,6 +47,7 @@ function summary(lead: Lead, route: LeadRoute): string {
     `Q4 預算門檻：${labelOf(TIERS, lead.tier)}（${lead.tier}）`,
     `Q5 啟動時間：${labelOf(TIMINGS, lead.timing)}（${lead.timing}）`,
     lead.plan ? `從定價頁點選：${PLAN_LABELS[lead.plan]}` : "",
+    lead.source === "website" ? "入口：定價頁「預約官網建置評估」" : "",
     lead.source === "project" ? "入口：定價頁「預約獨立專案諮詢」" : "",
     `下一步：${route.showCalendar ? "已顯示 Calendly 預約" : "未顯示預約，存入名單庫培育"}`,
   ]
@@ -144,7 +147,7 @@ export async function POST(request: Request) {
     tier: String(body.tier ?? ""),
     timing: String(body.timing ?? ""),
     plan,
-    source: body.source === "project" ? "project" : undefined,
+    source: LEAD_SOURCES.find((s) => s === body.source),
   };
 
   if (!lead.name || !lead.company || !lead.contact || !lead.url) {
@@ -160,7 +163,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "請先勾選同意隱私權政策" }, { status: 400 });
   }
 
-  const route = routeLead({ tier: lead.tier, budget: lead.budget, timing: lead.timing });
+  const route = routeLead({ tier: lead.tier, budget: lead.budget, timing: lead.timing, source: lead.source });
   const [saved, notified] = await Promise.all([saveToNotion(lead, route), notify(lead, route)]);
 
   if (!saved && !notified) {

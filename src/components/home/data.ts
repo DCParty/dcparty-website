@@ -120,6 +120,58 @@ export const FINDER = [
 export const UNIT_NOTE =
   "1 項交付單位＝1 支核心腳本短片（含其 Hook 變體）、1 批同主題靜態視覺（4–8 張）、或 1 頁轉換活動頁。每項修正以 2 輪為限（旗艦版 3 輪），細節依正式合約約定。";
 
+/** 定價頁下方「單次買斷／加購專案」兩張卡片 */
+export type OneTimeCard = {
+  key: "website" | "project";
+  badge: string;
+  name: string;
+  price: string;
+  priceNote?: string;
+  lead: string;
+  items: { title?: string; text: string }[];
+  note?: string;
+  cta: string;
+  href: string;
+  primary: boolean;
+};
+
+export const ONE_TIME_HEAD = "還不需要月訂產線？我們也提供單次買斷專案";
+
+export const ONE_TIME: OneTimeCard[] = [
+  {
+    key: "website",
+    badge: "單次買斷",
+    name: "品牌形象官網建置套裝",
+    price: "NT$48,000 起",
+    priceNote: "單次買斷，不含月費",
+    lead: "適合剛起步、或需要全面翻新品牌門面與預約體驗的商家與診所。",
+    items: [
+      { text: "最多 5 頁響應式品牌官網（首頁、品牌介紹、服務／產品、案例展示、聯絡與預約頁）" },
+      { text: "行動裝置優先排版、基礎 SEO 設定、GA4 與 Meta Pixel 埋設" },
+      { text: "預約表單或 LINE 官方帳號導流串接" },
+      { text: "企劃與素材定案後 14 個工作天內交付初版，含 2 輪結構化修正" },
+    ],
+    note: "不含購物車金流、會員後台或客製化系統開發；網域與主機費用由客戶自有帳號負擔，團隊協助開通上線。",
+    cta: "預約官網建置評估",
+    href: "/assess?type=website",
+    primary: true,
+  },
+  {
+    key: "project",
+    badge: "專案報價",
+    name: "電影級形象大片加購／客製系統開發",
+    price: "依規格專案報價",
+    lead: "適合大檔期影音曝光，或有複雜功能開發需求的企業。",
+    items: [
+      { title: "品牌形象大片（Hero Film）", text: "30–60 秒電影級 AI 商業廣告（月訂客戶享專屬加購價 NT$35,000 – 60,000／支）" },
+      { title: "客製化開發", text: "複雜電商系統、Web App、自動化流程串接與品牌視覺識別系統（CIS）" },
+    ],
+    cta: "預約獨立專案諮詢",
+    href: "/assess?type=project",
+    primary: false,
+  },
+];
+
 export const SWAP_NOTE =
   "每月 1 支品牌形象大片若當月無需求，可於第 1 週 Kick-off 時申請折抵為 4 支效能廣告短片或 1 頁轉換活動頁（仍採當月用畢、不跨月遞延）。";
 
@@ -148,6 +200,10 @@ export const FAQS = [
     q: "當月沒用完的額度可以累計嗎？版權歸誰？",
     a: "為維持所有合作客戶的交付品質與產線排程，每月配額採「當月使用完畢（不遞延）」原則，團隊會在每月初主動與你排定檔期。旗艦版的品牌形象大片若當月無需求，可於第 1 週 Kick-off 時申請折抵為 4 支效能廣告短片或 1 頁轉換活動頁。結清費用後，客戶取得最終交付成品於商業行銷用途之使用權（依各授權素材與 AI 工具之商用條款規範），細部智慧財產權歸屬以正式合約為準。",
   },
+  {
+    q: "我們還沒有官網，可以直接找你們做網站嗎？",
+    a: "可以。我們提供單次買斷的「品牌形象官網建置套裝（NT$48,000 起，含 5 頁以內響應式設計、預約導流與追蹤碼埋設）」，企劃與素材定案後 14 個工作天內交付初版。待官網上線後，若需要持續投放廣告與產出短影音素材，可隨時無縫銜接我們的 AI 行銷月訂產線。",
+  },
 ] as const;
 
 /** 三大引擎互動示範的產業範例（示範用品牌名，非客戶） */
@@ -169,7 +225,7 @@ export type Industry = {
 export const INDUSTRIES: Record<"ecom" | "clinic" | "beauty" | "space", Industry> = {
   ecom: {
     label: "電商 D2C",
-    sample: "小日子選物",
+    sample: "拾栗衣著",
     color: "#B4572E",
     light: "#F6EDE6",
     deep: "#2B1B14",
@@ -187,7 +243,7 @@ export const INDUSTRIES: Record<"ecom" | "clinic" | "beauty" | "space", Industry
   },
   clinic: {
     label: "診所",
-    sample: "安和牙醫診所",
+    sample: "霽和牙醫診所",
     color: "#1F6F8B",
     light: "#E8F3F7",
     deep: "#0F2A35",
@@ -200,12 +256,12 @@ export const INDUSTRIES: Record<"ecom" | "clinic" | "beauty" | "space", Industry
     hooks: [
       ["資訊型", "這週末有門診嗎？一頁看清楚"],
       ["流程型", "線上預約 3 步驟，不用再打電話"],
-      ["品牌型", "認識安和：診所環境與團隊"],
+      ["品牌型", "認識霽和：診所環境與團隊"],
     ],
   },
   beauty: {
     label: "連鎖美業",
-    sample: "光妍美學",
+    sample: "棠栩美學",
     color: "#B0476B",
     light: "#F8E9EF",
     deep: "#2E141F",
@@ -223,7 +279,7 @@ export const INDUSTRIES: Record<"ecom" | "clinic" | "beauty" | "space", Industry
   },
   space: {
     label: "空間設計",
-    sample: "白屋設計",
+    sample: "朔白設計",
     color: "#3F6B52",
     light: "#EAF1EC",
     deep: "#16241B",

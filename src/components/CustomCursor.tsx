@@ -94,11 +94,11 @@ export function CustomCursor() {
           s.opacity = label ? "1" : "0.85";
           s.transform = `translate(-50%, -50%) scale(${label ? 1 : scale})`;
           s.borderColor = label
-            ? "#E23D28"
+            ? "#DA3915"
             : magnet
             ? "rgba(255,255,255,0.4)"
             : "rgba(255,255,255,0.3)";
-          s.backgroundColor = label ? "#E23D28" : "rgba(255,255,255,0.1)";
+          s.backgroundColor = label ? "#DA3915" : "rgba(255,255,255,0.1)";
         }
         // span label 文字
         if (spanRef.current) {
@@ -132,7 +132,7 @@ export function CustomCursor() {
     >
       <div
         ref={dotRef}
-        className="flex items-center justify-center rounded-full border-2 text-white shadow-lg shadow-[#E23D28]/40 transition-[width,height,background-color,border-color,opacity] duration-150 ease-out"
+        className="flex items-center justify-center rounded-full border-2 text-white shadow-lg shadow-[#DA3915]/40 transition-[width,height,background-color,border-color,opacity] duration-150 ease-out"
         style={{
           width: 10,
           height: 10,

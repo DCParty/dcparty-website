@@ -20,12 +20,12 @@ export default async function BlogPage() {
     <div className="min-h-screen bg-[#0A0A0A] text-white">
       <header className="border-b border-neutral-800/80 bg-[#0A0A0A]/95 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-neutral-400 hover:text-[#E23D28] transition-colors text-sm font-medium mb-6">
+          <Link href="/" className="inline-flex items-center gap-2 text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium mb-6">
             <ArrowRight className="w-4 h-4 rotate-180" />
             返回首頁
           </Link>
           <div className="flex flex-col gap-2">
-            <span className="text-[#E23D28] text-xs font-bold tracking-[0.2em] uppercase">Blog</span>
+            <span className="text-[#DA3915] text-xs font-bold tracking-[0.2em] uppercase">Blog</span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
               觀點與洞察
             </h1>
@@ -50,7 +50,7 @@ export default async function BlogPage() {
               <li key={post.id}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group block rounded-3xl border border-neutral-800 bg-neutral-950/80 overflow-hidden transition-all duration-300 hover:border-[#E23D28]/40 hover:shadow-xl hover:shadow-[#E23D28]/5"
+                  className="group block rounded-3xl border border-neutral-800 bg-neutral-950/80 overflow-hidden transition-all duration-300 hover:border-[#DA3915]/40 hover:shadow-xl hover:shadow-[#DA3915]/5"
                 >
                   <div className="relative aspect-16/10 overflow-hidden bg-neutral-900">
                     <img
@@ -60,14 +60,14 @@ export default async function BlogPage() {
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-[#0A0A0A] via-[#0A0A0A]/20 to-transparent opacity-90" />
                     {post.category && (
-                      <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#E23D28]/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
+                      <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#DA3915]/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
                         <Tag className="w-3 h-3" />
                         {post.category}
                       </span>
                     )}
                   </div>
                   <div className="p-6 sm:p-8">
-                    <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#E23D28] transition-colors line-clamp-2 mb-3">
+                    <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#DA3915] transition-colors line-clamp-2 mb-3">
                       {post.title}
                     </h2>
                     {post.excerpt && (
@@ -75,7 +75,7 @@ export default async function BlogPage() {
                         {post.excerpt}
                       </p>
                     )}
-                    <span className="inline-flex items-center gap-2 text-xs font-medium text-[#E23D28]">
+                    <span className="inline-flex items-center gap-2 text-xs font-medium text-[#DA3915]">
                       閱讀全文
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </span>
@@ -89,7 +89,7 @@ export default async function BlogPage() {
 
       <footer className="border-t border-neutral-800/80 mt-24 py-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-          <Link href="/" className="hover:text-[#E23D28] transition-colors">
+          <Link href="/" className="hover:text-[#DA3915] transition-colors">
             DCParty 數位創意派
           </Link>
         </div>

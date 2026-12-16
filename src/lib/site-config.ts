@@ -10,9 +10,10 @@ export const BRAND_LOCKUP = "DCPARTY × DC FILMS";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.dcparty.co").replace(/\/$/, "");
 
-export const ACCENT = "#E23D28";
-/** 深色底上的強調文字色（ACCENT 往白色混 28%），對比度足夠做小字 */
-export const ACCENT_TEXT = "#E9796B";
+/** 品牌橘紅 PANTONE 7626 C（品牌手冊）。底色用這個時，上面的字用白色（對比 4.58:1）；深色字只有 4.28:1，不足 AA */
+export const ACCENT = "#DA3915";
+/** 深色底上的強調文字色（ACCENT 往白色混 28%），在 #0B0B0C 上對比約 6.3:1，可做小字 */
+export const ACCENT_TEXT = "#E47057";
 
 export const NAV_LINKS = [
   { name: "三大引擎", href: "/#engines" },

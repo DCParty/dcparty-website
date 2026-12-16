@@ -57,7 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-neutral-400 hover:text-[#E23D28] transition-colors text-sm font-medium"
+            className="inline-flex items-center gap-2 text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
           >
             <ArrowLeft className="w-4 h-4" />
             返回部落格
@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: Props) {
         )}
 
         {post.category && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E23D28]/20 text-[#E23D28] px-3 py-1 text-xs font-bold tracking-wide mb-6">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DA3915]/20 text-[#DA3915] px-3 py-1 text-xs font-bold tracking-wide mb-6">
             <Tag className="w-3 h-3" />
             {post.category}
           </span>
@@ -93,7 +93,7 @@ export default async function BlogPostPage({ params }: Props) {
         </h1>
 
         {post.excerpt && (
-          <p className="text-lg text-neutral-400 leading-relaxed mb-10 border-l-4 border-[#E23D28]/50 pl-6">
+          <p className="text-lg text-neutral-400 leading-relaxed mb-10 border-l-4 border-[#DA3915]/50 pl-6">
             {post.excerpt}
           </p>
         )}
@@ -107,7 +107,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-[#E23D28] hover:underline font-medium text-sm"
+            className="inline-flex items-center gap-2 text-[#DA3915] hover:underline font-medium text-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             回部落格列表
