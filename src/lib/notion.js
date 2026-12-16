@@ -27,10 +27,24 @@ function titleText(prop) {
   if (!prop?.title?.length) return "";
   return prop.title.map((t) => t.plain_text).join("");
 }
-/** 沒有封面圖時，用 microlink.io embed URL 自動截圖（返回 PNG，比 thum.io 品質好） */
+/**
+ * Notion 沒放「封面圖片」時，用 Microlink 自動截圖作品網站（備援，品質不穩）。
+ * - viewport 1440×900（16:10），與首頁案例卡的瀏覽器框比例一致
+ * - 等 4 秒再截圖，避開開場動畫／載入畫面（例如整頁純色＋Logo 的 preloader）
+ * 最穩定的做法仍是在 Notion「封面圖片」上傳一張手動截好的首屏畫面。
+ */
 function autoScreenshot(siteUrl) {
   if (!siteUrl) return "";
-  return `https://api.microlink.io/?url=${encodeURIComponent(siteUrl)}&screenshot=true&meta=false&embed=screenshot.url`;
+  const q = new URLSearchParams({
+    url: siteUrl,
+    screenshot: "true",
+    meta: "false",
+    embed: "screenshot.url",
+    "viewport.width": "1440",
+    "viewport.height": "900",
+    waitForTimeout: "4000",
+  });
+  return `https://api.microlink.io/?${q.toString()}`;
 }
 
 function fileUrl(prop) {

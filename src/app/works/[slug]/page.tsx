@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteNav } from "@/components/site/SiteNav";
 import { notFound } from "next/navigation";
 import { getWorkBySlug, getAllWorkSlugs } from "@/lib/notion";
 import { redirectToCanonicalSlug } from "@/lib/canonical-slug";
@@ -76,19 +77,16 @@ export default async function WorkCasePage({ params }: Props) {
 
     return (
       <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0A0A0A] text-stone-900 dark:text-white">
-        <header className="border-b border-stone-200 dark:border-neutral-800/80 bg-[#F5F0E8]/95 dark:bg-[#0A0A0A]/95 backdrop-blur-sm sticky top-0 z-10">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <Link
-              href="/#cases"
-              className="inline-flex items-center gap-2 text-stone-400 dark:text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              返回精選案例
-            </Link>
-          </div>
-        </header>
+        <SiteNav solid />
 
-        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-[104px] sm:pb-16 sm:pt-[112px]">
+          <Link
+            href="/#cases"
+            className="mb-8 inline-flex min-h-11 items-center gap-2 text-stone-500 dark:text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            返回精選案例
+          </Link>
           <div className="mb-8">
             <span className="text-xs font-bold text-[#DA3915] uppercase tracking-widest">
               {repo.language || "開源"}
@@ -166,19 +164,16 @@ export default async function WorkCasePage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0A0A0A] text-stone-900 dark:text-white">
-      <header className="border-b border-stone-200 dark:border-neutral-800/80 bg-[#F5F0E8]/95 dark:bg-[#0A0A0A]/95 backdrop-blur-sm sticky top-0 z-10">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Link
-            href="/#cases"
-            className="inline-flex items-center gap-2 text-stone-400 dark:text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            返回精選案例
-          </Link>
-        </div>
-      </header>
+      <SiteNav solid />
 
-      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-[104px] sm:pb-16 sm:pt-[112px]">
+        <Link
+          href="/#cases"
+          className="mb-8 inline-flex min-h-11 items-center gap-2 text-stone-500 dark:text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          返回精選案例
+        </Link>
         <div className="mb-8">
           <span className="text-xs font-bold text-[#DA3915] uppercase tracking-widest">
             {work.category || "案例"}

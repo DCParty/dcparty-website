@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteNav } from "@/components/site/SiteNav";
 import { notFound } from "next/navigation";
 import { getBlogPostBySlug, getAllBlogSlugs } from "@/lib/notion";
 import { redirectToCanonicalSlug } from "@/lib/canonical-slug";
@@ -53,19 +54,17 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-white">
-      <header className="border-b border-neutral-800/80 bg-[#0A0A0A]/95 backdrop-blur-sm sticky top-0 z-10">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            返回部落格
-          </Link>
-        </div>
-      </header>
+      <SiteNav solid />
 
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-[104px] sm:pb-14 sm:pt-[112px]">
+        <Link
+          href="/blog"
+          className="mb-8 inline-flex min-h-11 items-center gap-2 text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          返回部落格
+        </Link>
         {post.coverImage && (
           <div className="rounded-3xl overflow-hidden border border-neutral-800 mb-10 aspect-2/1 bg-neutral-900">
             <img
