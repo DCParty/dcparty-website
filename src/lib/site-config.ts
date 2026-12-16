@@ -4,8 +4,8 @@ export const LINE_URL = "https://line.me/ti/p/@936qaahz";
 export const FACEBOOK_URL = "https://www.facebook.com/DCFILMS.TV/";
 
 export const BRAND_NAME = "DCParty";
-/** 隱私權政策中的營運單位全銜。上線前請改成實際登記名稱（公司全銜或商號名稱）。 */
-export const LEGAL_ENTITY_NAME = "[請填入公司全銜或商號名稱]";
+/** 隱私權政策中的營運單位全銜（公司登記名稱） */
+export const LEGAL_ENTITY_NAME = "迪斯夢想股份有限公司";
 export const BRAND_LOCKUP = "DCPARTY × DC FILMS";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.dcparty.co").replace(/\/$/, "");
