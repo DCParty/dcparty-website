@@ -157,7 +157,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "請完成所有題目" }, { status: 400 });
   }
   if (body.consent !== true) {
-    return NextResponse.json({ error: "請勾選同意個資蒐集與聯繫" }, { status: 400 });
+    return NextResponse.json({ error: "請先勾選同意隱私權政策" }, { status: 400 });
   }
 
   const route = routeLead({ tier: lead.tier, budget: lead.budget, timing: lead.timing });

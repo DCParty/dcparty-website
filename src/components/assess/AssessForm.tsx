@@ -105,7 +105,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
     if (step === 3 && pains.length === 0) return "請至少選擇一個痛點";
     if (step === 4 && !tier) return "請先完成這一題再繼續";
     if (step === 5 && !timing) return "請先完成這一題再繼續";
-    if (step === 5 && !consent) return "請勾選同意個資蒐集與聯繫，才能送出";
+    if (step === 5 && !consent) return "請先勾選同意隱私權政策，才能送出";
     return "";
   };
 
@@ -274,11 +274,11 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                     <label className="mt-2 flex cursor-pointer items-start gap-3 rounded-[14px] border px-4 py-3 text-sm leading-[1.7] text-[#D8D8DC]" style={{ borderColor: consent ? ACCENT : "#2E2E33" }}>
                       <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-[18px] w-[18px] flex-none" style={{ accentColor: ACCENT }} />
                       <span>
-                        我同意 DCParty 依
-                        <Link href="/privacy" target="_blank" className="mx-0.5 underline underline-offset-4">
+                        我已詳閱並同意
+                        <Link href="/privacy" target="_blank" className="ml-0.5 underline underline-offset-4">
                           隱私權政策
                         </Link>
-                        蒐集上述資料，並以 Email、電話或 LINE 與我聯繫本次評估。（必填）
+                        ，同意 DCParty × DC Films 基於服務評估與商務聯繫之目的，蒐集、處理及利用我所填寫之個人資料。
                       </span>
                     </label>
                   </>
