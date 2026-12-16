@@ -1,4 +1,4 @@
-import { ACCENT_TEXT } from "@/lib/site-config";
+import { ACCENT_TEXT, FONT_EN_TC } from "@/lib/site-config";
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -29,7 +29,7 @@ export function CheckIcon({ size = 14, className = "" }: { size?: number; classN
 /** 深色頁面的外框（字體、底色），首頁、評估頁、隱私權頁共用 */
 export function DarkShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#0B0B0C] text-[#F2F1EE] selection:bg-[#F2F1EE] selection:text-[#0B0B0C]" style={{ fontFamily: "'Space Grotesk', 'Noto Sans TC', sans-serif", lineHeight: 1.6 }}>
+    <div className="min-h-screen bg-[#0B0B0C] text-[#F2F1EE] selection:bg-[#F2F1EE] selection:text-[#0B0B0C]" style={{ fontFamily: FONT_EN_TC, lineHeight: 1.6 }}>
       {children}
     </div>
   );

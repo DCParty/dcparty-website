@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ACCENT, ACCENT_TEXT } from "@/lib/site-config";
+import { ACCENT, ACCENT_TEXT, FONT_EN } from "@/lib/site-config";
 import { CheckIcon, SectionHead } from "@/components/site/ui";
 import { FINDER, ONE_TIME, ONE_TIME_HEAD, PLANS, SWAP_NOTE, UNIT_NOTE } from "./data";
 
@@ -115,7 +115,7 @@ export function PricingSection() {
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="flex items-baseline gap-1.5">
-                    <span className="text-[44px] font-bold leading-none" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                    <span className="text-[44px] font-bold leading-none" style={{ fontFamily: FONT_EN }}>
                       {quarter ? p.quarter : p.month}
                     </span>
                     <span className="text-[15px] text-[#A1A1A6]">{quarter ? "/ 季" : "/ 月"}</span>

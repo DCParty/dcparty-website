@@ -3,16 +3,24 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { ACCENT, NAV_LINKS } from "@/lib/site-config";
+import { ACCENT, FONT_EN, NAV_LINKS } from "@/lib/site-config";
+import { DcpartyLogo } from "./Logo";
 
+/**
+ * 官方 Logo＋「× DC FILMS」聯名標示。
+ * 聯名文字放在 Logo 淨空區（一個「C」高度 ≈ Logo 高度的 0.44 倍）之外，Logo 本身不做任何改動。
+ */
 export function BrandLockup({ size = "md" }: { size?: "md" | "sm" }) {
+  const md = size === "md";
   return (
-    <span className={`inline-flex items-baseline gap-2.5 font-bold ${size === "md" ? "text-xl" : "text-base"}`} style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-      <span className="tracking-[0.08em]">DCPARTY</span>
-      <span style={{ color: ACCENT }} aria-hidden>
-        ×
+    <span className={`inline-flex items-center ${md ? "gap-3.5 md:gap-4" : "gap-3"}`}>
+      <DcpartyLogo className={`w-auto text-white ${md ? "h-[26px] md:h-[30px]" : "h-[26px]"}`} />
+      <span className={`inline-flex items-center gap-1.5 font-semibold tracking-[0.12em] text-[#C7C7CC] ${md ? "text-[11px] md:text-xs" : "text-[11px]"}`} style={{ fontFamily: FONT_EN }}>
+        <span style={{ color: ACCENT }} aria-hidden>
+          ×
+        </span>
+        DC FILMS
       </span>
-      <span className={`tracking-[0.12em] text-[#C7C7CC] ${size === "md" ? "text-sm" : "text-xs"}`}>DC FILMS</span>
     </span>
   );
 }

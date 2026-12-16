@@ -15,6 +15,13 @@ export const ACCENT = "#DA3915";
 /** 深色底上的強調文字色（ACCENT 往白色混 28%），在 #0B0B0C 上對比約 6.3:1，可做小字 */
 export const ACCENT_TEXT = "#E47057";
 
+/**
+ * 品牌手冊指定英文字體為 Mont（商用授權字體），網站以最接近的免費幾何無襯線 Montserrat 替代；
+ * 中文為思源黑體，即 Noto Sans TC（同一套字）。
+ */
+export const FONT_EN = "'Montserrat', sans-serif";
+export const FONT_EN_TC = "'Montserrat', 'Noto Sans TC', sans-serif";
+
 export const NAV_LINKS = [
   { name: "三大引擎", href: "/#engines" },
   { name: "整合案例", href: "/#cases" },

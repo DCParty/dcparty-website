@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ACCENT } from "@/lib/site-config";
+import { ACCENT, FONT_EN_TC, FONT_EN } from "@/lib/site-config";
 import { CheckIcon, SectionHead } from "@/components/site/ui";
 import type { PartnerLogo } from "@/lib/types";
 import { AdVideoScreen, LpScreen, Phone } from "./EnginesDemo";
@@ -22,7 +22,13 @@ export function Hero() {
           <br />
           直接啟動專屬你的
           <br />
-          <span style={{ color: ACCENT }}>「AI 廣告與轉換產線」</span>。
+          {/* 兩段 inline-block：放得下就同一行，放不下只在「與」之後斷行，避免「線」」。」單獨落到下一行 */}
+          <span style={{ color: ACCENT }}>
+            <span className="inline-block">「AI 廣告與</span>
+            <span className="inline-block">
+              轉換產線」<span className="text-[#F2F1EE]">。</span>
+            </span>
+          </span>
         </h1>
         <p className="m-0 max-w-[560px] text-lg text-[#C7C7CC]">整合 AI 廣告影片、轉換視覺設計與高成交活動頁。告別素材疲乏與漫長外包報價，每月固定節奏交付，讓你的廣告預算花在刀口上。</p>
         <div className="flex flex-wrap items-center gap-3">
@@ -82,7 +88,7 @@ export function TrustSection({ logos }: { logos: PartnerLogo[] }) {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-5">
           {METRICS.map((m) => (
             <div key={m.num} className="flex flex-col gap-2 rounded-[18px] border border-[#26262A] bg-[#111113] p-6">
-              <span className={`font-black leading-none ${m.unit ? "text-[48px]" : "text-[40px]"}`} style={{ fontFamily: m.unit ? "'Space Grotesk', 'Noto Sans TC', sans-serif" : undefined }}>
+              <span className={`font-black leading-none ${m.unit ? "text-[48px]" : "text-[40px]"}`} style={{ fontFamily: m.unit ? FONT_EN_TC : undefined }}>
                 {m.num}
                 {m.unit && <span className="text-xl font-bold">{m.unit}</span>}
               </span>
@@ -148,7 +154,7 @@ export function ProcessSection() {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5">
           {PROCESS.map((p) => (
             <div key={p.week} className="flex flex-col gap-3 rounded-[18px] border border-[#26262A] bg-[#111113] p-6">
-              <span className="text-[13px] font-bold tracking-[0.08em] text-[#E47057]" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              <span className="text-[13px] font-bold tracking-[0.08em] text-[#E47057]" style={{ fontFamily: FONT_EN }}>
                 {p.week}
               </span>
               <h3 className="m-0 text-xl font-black">{p.title}</h3>
