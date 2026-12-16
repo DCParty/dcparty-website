@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BUDGETS, PAINS, PLAN_LABELS, TIERS, TIMINGS, routeLead, type BudgetId, type LeadLevel, type PainId, type PlanParam, type TierId, type TimingId } from "@/lib/assess";
+import { BUDGETS, PAINS, PLAN_LABELS, TIERS, TIMINGS, routeLead, type BudgetId, type LeadLevel, type LeadSource, type PainId, type PlanParam, type TierId, type TimingId } from "@/lib/assess";
 import { trackLead, trackSchedule } from "@/lib/analytics";
 import { ACCENT, ACCENT_TEXT, CONTACT_EMAIL, LINE_URL } from "@/lib/site-config";
 import { CheckIcon } from "@/components/site/ui";
@@ -10,7 +10,7 @@ import { CheckIcon } from "@/components/site/ui";
 const STEP_NAMES = ["基本資料", "品牌連結", "廣告預算", "行銷痛點", "預算門檻", "啟動時間"];
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-type Props = { source?: "project"; plan?: PlanParam; calendlyUrl: string; calendlyProjectUrl: string };
+type Props = { source?: LeadSource; plan?: PlanParam; calendlyUrl: string; calendlyProjectUrl: string };
 type Result = { level: LeadLevel; showCalendar: boolean };
 
 function Radio({ on, onClick, children, role = "radio" }: { on: boolean; onClick: () => void; children: React.ReactNode; role?: "radio" | "checkbox" }) {
@@ -79,7 +79,9 @@ function CalendlyEmbed({ url, name, email, level, onBooked }: { url: string; nam
 }
 
 export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Props) {
-  const isProject = source === "project";
+  const isWebsite = source === "website";
+  /** 從定價頁「預約官網建置評估」或「預約獨立專案諮詢」進入：預選 Q4 的 D */
+  const isProject = source === "project" || isWebsite;
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -125,7 +127,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
         return;
       }
       // 以伺服器判斷為準；前端規則相同，僅作保險
-      const local = routeLead({ tier, budget, timing });
+      const local = routeLead({ tier, budget, timing, source });
       const r: Result = { level: data.level, showCalendar: data.showCalendar ?? local.showCalendar };
       setResult(r);
       trackLead(r.level);
@@ -148,7 +150,12 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
     else setStep(step + 1);
   };
 
-  const meetingList = isProject || tier === "tier_D" ? ["釐清專案範圍與優先順序", "建議的開發方式與時程", "後續報價流程說明"] : ["對你目前廣告素材的初步觀察", "符合廣告規模的產線方案建議", "季約排程與預計啟動時間"];
+  const meetingList =
+    isWebsite && tier === "tier_D"
+      ? ["確認網站頁數與功能範圍", "建議的頁面架構與上線時程", "報價與素材準備清單"]
+      : isProject || tier === "tier_D"
+        ? ["釐清專案範圍與優先順序", "建議的開發方式與時程", "後續報價流程說明"]
+        : ["對你目前廣告素材的初步觀察", "符合廣告規模的產線方案建議", "季約排程與預計啟動時間"];
   const calUrl = result?.level === "D" ? calendlyProjectUrl || calendlyUrl : calendlyUrl;
   const firstName = name.trim() || "你";
 
@@ -195,7 +202,11 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
               </div>
 
               {isProject && step === 0 && (
-                <p className="m-0 rounded-xl border border-[#3A2622] bg-[#1C1512] px-4 py-3 text-sm text-[#E7E5E4]">你正在預約「獨立客製專案」諮詢（品牌官網重建、Web App 或軟體開發）。第 4 題已為你預選選項 D，可再修改。</p>
+                <p className="m-0 rounded-xl border border-[#3A2622] bg-[#1C1512] px-4 py-3 text-sm text-[#E7E5E4]">
+                  {isWebsite
+                    ? "你正在預約「品牌形象官網建置」評估（NT$48,000 起，5 頁以內）。第 4 題已為你預選選項 D，可再修改。"
+                    : "你正在預約「獨立客製專案」諮詢（形象大片、客製系統或 Web App 開發）。第 4 題已為你預選選項 D，可再修改。"}
+                </p>
               )}
 
               <div key={step} className="dc-pop flex flex-col gap-4">
@@ -377,19 +388,19 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                   感謝填寫，{firstName}
                 </span>
                 <h2 className="m-0 text-[28px] font-black">先從適合你現階段的方式開始</h2>
-                <p className="m-0 text-[15px] text-[#A1A1A6]">月訂產線較適合每月固定投放廣告的品牌。若 {company.trim() || "你的品牌"} 目前只需要單次製作，可以透過獨立專案窗口另行報價。</p>
+                <p className="m-0 text-[15px] text-[#A1A1A6]">月訂產線較適合每月固定投放廣告的品牌。若 {company.trim() || "你的品牌"} 還沒有官網，或目前只需要單次製作，可以從單次買斷專案開始。</p>
               </div>
               <div className="flex flex-col gap-3 rounded-2xl border border-[#26262A] bg-[#111113] p-6">
-                <span className="text-base font-black">單次專案說明</span>
-                <span className="text-sm text-[#A1A1A6]">不需簽季約，依專案規格單次報價</span>
+                <span className="text-base font-black">單次買斷專案</span>
+                <span className="text-sm text-[#A1A1A6]">不需簽季約，不含月費</span>
                 <div className="flex flex-wrap gap-2">
-                  {["品牌官網重建", "客製化 Web App", "軟體開發", "音樂製作"].map((t) => (
+                  {["品牌形象官網 NT$48,000 起", "電影級形象大片", "客製系統與 Web App 開發"].map((t) => (
                     <span key={t} className="rounded-full bg-[#1F1F23] px-3 py-1.5 text-[13px] text-[#E7E5E4]">
                       {t}
                     </span>
                   ))}
                 </div>
-                <span className="text-sm text-[#C7C7CC]">在 LINE 告訴我們專案需求與預計時程，由獨立專案窗口評估後回覆報價。</span>
+                <span className="text-sm text-[#C7C7CC]">在 LINE 告訴我們專案需求與預計時程，我們評估後回覆報價。官網上線後，若需要持續產出廣告素材，可再銜接月訂產線。</span>
               </div>
               <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-16 items-center justify-between gap-3 rounded-2xl px-6 py-3 font-bold text-white transition hover:opacity-90" style={{ background: "#06C755" }}>
                 <span className="flex flex-col">

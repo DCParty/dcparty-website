@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ACCENT, ACCENT_TEXT } from "@/lib/site-config";
 import { CheckIcon, SectionHead } from "@/components/site/ui";
-import { FINDER, PLANS, SWAP_NOTE, UNIT_NOTE } from "./data";
+import { FINDER, ONE_TIME, ONE_TIME_HEAD, PLANS, SWAP_NOTE, UNIT_NOTE } from "./data";
 
 type FinderKey = (typeof FINDER)[number]["key"];
 
@@ -143,23 +143,6 @@ export function PricingSection() {
           })}
         </div>
 
-        <div className="flex flex-col gap-3.5 rounded-[20px] border border-dashed border-[#3A3A3F] px-6 py-6">
-          <span className="text-lg font-black">需要大檔期「電影級品牌形象大片」或獨立客製開發？</span>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-7 gap-y-3.5 text-[15px] text-[#C7C7CC]">
-            <p className="m-0">
-              <span className="block font-bold text-[#F2F1EE]">月訂客戶專屬加購</span>
-              雙 11、週年慶或新品首發需要 30–60 秒形象大片（Hero Film），Growth 與 Scale 客戶可享專屬加購價 NT$35,000 – 60,000／支（依複雜度報價）。
-            </p>
-            <p className="m-0">
-              <span className="block font-bold text-[#F2F1EE]">獨立專案開發</span>
-              完整品牌官網重建、客製化 Web App、軟體開發或音樂製作，請透過獨立專案窗口另行報價。{" "}
-              <Link href="/assess?type=project" className="font-bold underline underline-offset-4" style={{ color: ACCENT_TEXT }}>
-                預約獨立專案諮詢 →
-              </Link>
-            </p>
-          </div>
-        </div>
-
         <div className="flex flex-col gap-2 px-1 text-[13px] leading-[1.7] text-[#8E8E93]">
           <p className="m-0">
             <b className="font-bold text-[#C7C7CC]">交付單位說明：</b>
@@ -169,6 +152,53 @@ export function PricingSection() {
             <b className="font-bold text-[#C7C7CC]">旗艦版形象大片彈性兌換：</b>
             {SWAP_NOTE}
           </p>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-5">
+          <h3 className="m-0 text-[clamp(20px,2vw,24px)] font-black">{ONE_TIME_HEAD}</h3>
+          <div className="grid gap-5 md:grid-cols-2">
+            {ONE_TIME.map((c) => (
+              <div
+                key={c.key}
+                className="flex flex-col gap-5 rounded-[22px] border p-7"
+                style={c.primary ? { borderColor: "#5A2A22", background: "#141010" } : { borderColor: "#26262A", background: "#111113" }}
+              >
+                <div className="flex flex-col gap-2">
+                  <span
+                    className="self-start rounded-full px-2.5 py-1 text-[12px] font-bold"
+                    style={c.primary ? { background: "#2A1512", color: ACCENT_TEXT } : { background: "#1F1F23", color: "#C7C7CC" }}
+                  >
+                    {c.badge}
+                  </span>
+                  <span className="text-xl font-black">{c.name}</span>
+                  <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                    <span className="text-[28px] font-black tracking-tight">{c.price}</span>
+                    {c.priceNote && <span className="text-[13px] text-[#8E8E93]">{c.priceNote}</span>}
+                  </span>
+                  <p className="m-0 text-[15px] text-[#A1A1A6]">{c.lead}</p>
+                </div>
+                <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] leading-[1.65] text-[#D8D8DC]">
+                  {c.items.map((it) => (
+                    <li key={it.text} className="flex gap-2.5">
+                      <CheckIcon size={15} className="mt-[5px] flex-none text-[#E9796B]" />
+                      <span>
+                        {it.title && <b className="font-bold text-[#F2F1EE]">{it.title}：</b>}
+                        {it.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {c.note && <p className="m-0 text-[13px] leading-[1.7] text-[#8E8E93]">{c.note}</p>}
+                <Link
+                  href={c.href}
+                  className="mt-auto flex min-h-[52px] items-center justify-center rounded-full font-bold transition hover:opacity-90"
+                  style={c.primary ? { background: "#F2F1EE", color: "#0B0B0C" } : { border: "1px solid #3A3A3F", color: "#F2F1EE" }}
+                >
+                  {c.cta}
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
