@@ -5,7 +5,7 @@ export const FACEBOOK_URL = "https://www.facebook.com/DCFILMS.TV/";
 
 export const BRAND_NAME = "DCParty";
 /** 營運主體（隱私權政策、頁尾、個資同意文字）。依官網改版最終規格書 v2.0 */
-export const LEGAL_ENTITY_NAME = "台灣設計樂有限公司";
+export const LEGAL_ENTITY_NAME = "迪斯夢想股份有限公司";
 export const COMPANY_ADDRESS = "105 台北市松山區南京東路五段250巷36弄46號4F";
 export const COMPANY_ADDRESS_EN = "4F., No. 46, Aly. 36, Ln. 250, Sec. 5, Nanjing E. Rd., Songshan Dist., Taipei City 105, Taiwan";
 

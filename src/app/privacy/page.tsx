@@ -6,7 +6,7 @@ import { COMPANY_ADDRESS, CONTACT_EMAIL, LEGAL_ENTITY_NAME, SITE_URL } from "@/l
 
 export const metadata: Metadata = {
   title: "隱私權政策",
-  description: "DCParty（台灣設計樂有限公司）依《個人資料保護法》說明本網站如何蒐集、處理及利用您的個人資料。",
+  description: "DCParty（迪斯夢想股份有限公司）依《個人資料保護法》說明本網站如何蒐集、處理及利用您的個人資料。",
   alternates: { canonical: "/privacy" },
 };
 

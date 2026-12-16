@@ -33,17 +33,17 @@ export function pickHomeCases(raw: RawWork[]): WorkItem[] {
 }
 
 /**
- * 信任區 Logo 牆：只放已授權的真實客戶。
+ * 信任區合作品牌牆：只放確認過的真實客戶（規格書 v2.0：練習作或概念作嚴禁放入）。
  * Notion「合作品牌」資料庫有資料就只用它（由你們自行維護授權名單）；
- * 沒有時才退回「真實專案」作品名稱，並排除自家品牌與概念示範。
+ * 沒有時才退回作品，而且只收 Notion「案例標籤」明確填了「真實專案」的作品，並排除自家品牌。
+ * 沒填標籤的作品一律不上牆：caseTypeOf() 會把沒填的當成真實專案，那只適合案例卡片的預設顯示，不能拿來宣稱客戶。
  */
 export function pickLogoWall(partnerLogos: PartnerLogo[], raw: RawWork[]): PartnerLogo[] {
   const fromNotion = partnerLogos.filter((p) => p.name?.trim());
   if (fromNotion.length) return fromNotion;
-  const pool = raw.length ? raw : FALLBACK_WORKS;
   const seen = new Set<string>();
-  return pool
-    .filter((w) => caseTypeOf(w) === "真實專案" && !OWN_BRAND_RE.test(w.title))
+  return raw
+    .filter((w) => w.caseType === "真實專案" && !OWN_BRAND_RE.test(w.title))
     .filter((w) => (seen.has(w.title) ? false : (seen.add(w.title), true)))
     .slice(0, 10)
     .map((w) => ({ id: w.id, name: w.title }));
