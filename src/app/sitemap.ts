@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { getAllWorkEntries, getAllBlogEntries, getAllServiceEntries } from "@/lib/notion";
+import { getAllWorkEntries, getAllBlogEntries } from "@/lib/notion";
 
 // 每小時重新產生 sitemap（ISR），避免 lastmod 凍結在 build 時間
 export const revalidate = 3600;
@@ -37,10 +37,9 @@ function latest(...lists: Entry[][]): Date | undefined {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [works, blogs, services] = await Promise.all([
+  const [works, blogs] = await Promise.all([
     getAllWorkEntries().catch(() => [] as Entry[]),
     getAllBlogEntries().catch(() => [] as Entry[]),
-    getAllServiceEntries().catch(() => [] as Entry[]),
   ]);
 
   // Notion 讀取失敗時各函式會靜默回傳空陣列（例如限流）。作品不可能為 0 筆，
@@ -50,13 +49,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     throw new Error("[sitemap] Notion 未回傳作品，沿用既有 sitemap");
   }
 
-  const siteLatest = latest(works, blogs, services);
+  const siteLatest = latest(works, blogs);
   const blogLatest = latest(blogs) ?? siteLatest;
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: siteLatest, changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/subscribe`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/assess`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/blog`, lastModified: blogLatest, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/privacy`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const routes = (prefix: string, list: Entry[], priority: number): MetadataRoute.Sitemap =>
@@ -71,6 +71,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticPages,
     ...routes("works", works, 0.8),
     ...routes("blog", blogs, 0.7),
-    ...routes("services", services, 0.7),
   ];
 }

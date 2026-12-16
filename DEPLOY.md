@@ -44,7 +44,7 @@ git push -u origin main
    - `NOTION_DATABASE_ID_H`（部落格 H) DCParty_Blog，選用）
    - `NOTION_DATABASE_ID_I`（客戶見證 I) 客戶評價，選用）、`NOTION_DATABASE_ID_J`（合作品牌 J) 跑馬燈，選用）
    - `NOTION_DATABASE_ID_K`（常見問題 K) FAQ 摺疊面板，選用）
-   - **`NEXT_PUBLIC_SITE_URL`**（建議設定）：正式網址，例如 `https://www.dcparty.tw`。用於 sitemap、robots、Open Graph 與 JSON-LD，有利 SEO 與社群分享。
+   - **`NEXT_PUBLIC_SITE_URL`**（建議設定）：正式網址，未設定時預設為 `https://www.dcparty.co`。用於 sitemap、robots、Open Graph、JSON-LD，以及 `/api/assess` 的同源檢查。若日後更換網域，務必改這個值，否則表單會被擋下。
 3. 存檔後到 **Deployments** → 最新一次部署右側 **⋯** → **Redeploy**，讓新變數生效。
 
 ### 4. 自訂網域（選用）
@@ -68,6 +68,57 @@ git push -u origin main
 | `NOTION_DATABASE_ID_J` | 合作品牌（J) 合作品牌），Hero 下方 Logo 跑馬燈，選用 |
 | `NOTION_DATABASE_ID_K` | 常見問題（K) FAQ），合作方案下方摺疊面板，選用 |
 
+### 2026 改版新增（/assess 評估表單、追蹤碼）
+
+| 變數 | 說明 |
+|------|------|
+| `CALENDLY_URL` | 15 分鐘評估的 Calendly 活動網址，例如 `https://calendly.com/你的帳號/15min`。只在伺服器端讀取，**改了不用重新建置**。未設定時，結果頁改顯示 Email／LINE 聯絡區塊 |
+| `CALENDLY_PROJECT_URL` | 獨立專案諮詢（Q4 選 D）用的 Calendly 活動網址，選用；未設定時沿用 `CALENDLY_URL` |
+| `LEAD_NOTIFY_WEBHOOK_URL` | 每筆名單送出時 POST 一份 JSON（含 `text`、`content`、`priority`、`lead`），Slack／Discord／Zapier／Make 皆可接。S 級熱單訊息以【立即聯繫｜24 小時內】開頭並帶 `priority: true`，選用但強烈建議 |
+| `NOTION_DATABASE_ID_LEADS` | 評估名單寫入的 Notion 資料庫，選用；未設定時寫入 `NOTION_DATABASE_ID_CONTACT` |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel ID（純數字），選用。**改了要重新部署** |
+| `NEXT_PUBLIC_GA_ID` | GA4 評估 ID，選用；未設定時沿用原本的 `G-21SELK56GY`。**改了要重新部署** |
+
+> `/api/assess` 只接受來自正式網址（`NEXT_PUBLIC_SITE_URL`，未設定時為 `https://www.dcparty.co`，含／不含 www）與 `*.vercel.app` 的送出。Notion 與 webhook 兩者都沒設定時，表單會回覆「暫時無法送出」。
+
+### 名單分級規則（與規格 v2.1 一致）
+
+| 條件 | 標記 | 結果頁 |
+|------|------|--------|
+| Q4 選 D（獨立客製專案） | `[獨立專案詢價]` | 顯示 Calendly |
+| Q4 選 C | `[低預算分流]` | 不顯示 Calendly，改導 LINE |
+| Q4 選 A／B，且 Q2 選 opt_1 或 opt_2 | `[B級待評估名單]` | 顯示 Calendly |
+| Q4 選 A／B，Q2 選 opt_4～opt_6，且 Q5 選 time_1／time_2 | `[S級熱單]` | 顯示 Calendly＋優先通知 |
+| 其餘 Q4 選 A／B | `[A級合格名單]` | 顯示 Calendly |
+
+定價頁「預約獨立專案諮詢」連到 `/assess?type=project`，會預選 Q4 的 D；方案卡片連到 `/assess?plan=growth|scale|flagship`，方案會寫進名單備註。
+
+### 追蹤事件
+
+- `/assess` 送出成功：GA4 `Lead`、Meta `Lead`（參數 `lead_level`、`content_category`，不含個資）。
+- Calendly 預約完成（`calendly.event_scheduled`）：GA4 `Schedule`、Meta `Schedule`。
+- GA4 後台可把 `Lead` 標為關鍵事件；若要沿用 GA4 建議事件名稱，可在 GA4「修改事件」把 `Lead` 對應成 `generate_lead`。
+
+### Notion 欄位（全部選用，沒有也不會壞）
+
+**名單資料庫**（`NOTION_DATABASE_ID_LEADS` 或聯絡表單資料庫）必備：`姓名`（標題）、`Email`、`電話`、`需求說明`、`處理狀態`（選項含「待處理」）。可加 `名單分級`（單選：S級熱單、A級合格名單、B級待評估名單、低預算分流、獨立專案詢價）方便篩選。
+
+**作品集資料庫**（`NOTION_DATABASE_ID`）可新增以下欄位，首頁「整合型實戰案例」會自動使用：
+
+| 欄位 | 類型 | 用途 |
+|------|------|------|
+| `首頁精選` | 核取方塊 | 勾選的作品優先出現在首頁（取前 3 件） |
+| `案例標籤` | 單選：`真實專案`／`概念示範 Demo` | 卡片上的專案性質標籤；未填時，GitHub／含 demo、clone、概念、練習、示範字樣者判為 Demo |
+| `產業` | 文字 | 卡片產業標籤 |
+| `交付套組` | 文字（以頓號或逗號分隔） | 例如「效能短片、社群視覺、活動頁」 |
+| `交付亮點` | 文字 | 一句話成果或亮點 |
+| `廣告樣片` | 網址或檔案 | 卡片上「廣告短片」分頁 |
+| `廣告視覺` | 網址或檔案 | 卡片上「社群視覺」分頁 |
+
+> 廣告樣片與視覺建議填外部網址（Cloudinary、YouTube 等）。直接上傳到 Notion 的檔案連結約 1 小時失效，可能在頁面快取期間破圖。
+
+首頁 Logo 牆只顯示合作品牌資料庫（J）的 Logo；沒有時才用標為「真實專案」的作品名稱代替。**只放已取得授權可公開的品牌。**
+
 ---
 
 ## 三、除錯 API 已關閉
@@ -78,18 +129,23 @@ git push -u origin main
 
 ## 四、聯絡表單（選用）
 
-- 表單由 `POST /api/contact` 寫入 Notion，需在託管平台設定 `NOTION_DATABASE_ID_CONTACT`。
-- 若擔心濫用，可之後再加：Vercel 邊緣的 rate limit、或表單前端 reCAPTCHA / 簡單 honeypot。
+- 首頁的主要轉換入口已改為 `/assess` 評估表單（`POST /api/assess`），內建同源檢查、單一 instance 限流（每 IP 每分鐘 3 次）與 honeypot。
+- 舊的 `POST /api/contact` 仍保留，寫入 `NOTION_DATABASE_ID_CONTACT`。
+- 若擔心濫用，可之後再加：Vercel 邊緣的 rate limit、或 Cloudflare Turnstile。
 
 ---
 
 ## 五、部署後檢查
 
-1. 首頁是否正常顯示（Hero、服務、作品、定價、Footer 等來自 Notion）。
-2. 開啟 Contact 彈窗，試送一筆表單，到 Notion「G) DCParty_ContactForm」確認是否新增一筆且處理狀態為「待處理」。
-3. 確認 `https://你的網域/api/notion-debug` 回傳 404（表示正式環境已關閉除錯）。
+1. 首頁各區塊正常顯示：Hero、三大引擎互動示範、整合案例、比較表、合作流程、定價（含方案配對與交付單位說明）、FAQ。
+2. 到 `/assess` 走完一次（可用自己的資料），確認：Notion 名單庫新增一筆、標題帶分級標記；webhook 收到通知；結果頁出現 Calendly。
+3. 到 `/assess?type=project`，確認第 4 題已預選 D，送出後標記為 `[獨立專案詢價]`。
+4. 不勾同意框時無法送出；`/privacy` 可正常開啟。
+5. 舊網址回 301：`/subscribe` → `/#pricing`、`/services`（含子頁）→ `/#engines`、`/portfolio` → `/#cases`、`/about`、`/contact`、`/projects/*` → `/`。
+6. GA4 即時報表與 Meta 事件管理工具可看到 `Lead`；完成一次 Calendly 預約後可看到 `Schedule`。
+7. 確認 `https://你的網域/api/notion-debug` 回傳 404（表示正式環境已關閉除錯）。
 
-**Notion 內容同步**：首頁、部落格列表與文章頁已設定「每 10 秒再驗證」（ISR）。在 Notion 修改全站設定、服務、作品、定價、部落格等內容後，約 10 秒～1 分鐘內會反映到網站，無需重新部署。若希望立刻看到變更，可到 Vercel Deployments 手動 **Redeploy**。
+**Notion 內容同步**：首頁、部落格列表與作品頁設定「每小時再驗證」（ISR，`revalidate = 3600`）。在 Notion 修改內容後，最慢約 1 小時反映到網站，無需重新部署。若希望立刻看到變更，可到 Vercel Deployments 手動 **Redeploy**。
 
 ---
 

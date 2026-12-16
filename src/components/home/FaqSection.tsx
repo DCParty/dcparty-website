@@ -1,0 +1,48 @@
+"use client";
+
+import { useState } from "react";
+import { ACCENT } from "@/lib/site-config";
+import { Eyebrow } from "@/components/site/ui";
+import { FAQS } from "./data";
+
+export function FaqSection() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section id="faq" className="scroll-mt-20">
+      <div className="mx-auto flex max-w-[900px] flex-col gap-8 px-6 py-24 md:px-8">
+        <div className="flex flex-col gap-3">
+          <Eyebrow>常見問題</Eyebrow>
+          <h2 className="m-0 text-[clamp(30px,3.4vw,44px)] font-black leading-[1.25] tracking-[-0.02em]">合作前，你可能想先知道</h2>
+        </div>
+        <div className="flex flex-col">
+          {FAQS.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={f.q} className="border-t border-[#26262A] last:border-b">
+                <h3 className="m-0">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${i}`}
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    className="flex min-h-16 w-full items-center justify-between gap-4 py-[18px] text-left text-[17px] font-bold"
+                  >
+                    {f.q}
+                    <span aria-hidden className="text-2xl font-normal transition-transform" style={{ color: ACCENT, transform: isOpen ? "rotate(45deg)" : "none" }}>
+                      +
+                    </span>
+                  </button>
+                </h3>
+                {isOpen && (
+                  <p id={`faq-${i}`} className="dc-pop m-0 pb-[22px] text-base text-[#A1A1A6]">
+                    {f.a}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

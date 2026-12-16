@@ -16,13 +16,17 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
+    // 一律回 301（permanent: true 會回 308，規格要求 301）
     return [
       // 這幾個路徑曾是誤放在本站的 DC Films 頁面（DC Films 在 dcfilms-website repo），一律導回首頁
-      { source: "/about", destination: "/", permanent: true },
-      { source: "/contact", destination: "/", permanent: true },
-      { source: "/projects/:path*", destination: "/", permanent: true },
-      // 服務總覽在首頁 #services 區塊；用暫時轉址，日後若做獨立總覽頁不會被瀏覽器快取綁住
-      { source: "/services", destination: "/#services", permanent: false },
+      { source: "/about", destination: "/", statusCode: 301 },
+      { source: "/contact", destination: "/", statusCode: 301 },
+      { source: "/projects/:path*", destination: "/", statusCode: 301 },
+      // 2026-12 改版：舊的 NT$4,999 訂閱頁、服務頁、示範作品集頁導向新首頁對應區塊
+      { source: "/subscribe", destination: "/#pricing", statusCode: 301 },
+      { source: "/services", destination: "/#engines", statusCode: 301 },
+      { source: "/services/:path*", destination: "/#engines", statusCode: 301 },
+      { source: "/portfolio", destination: "/#cases", statusCode: 301 },
     ];
   },
 };

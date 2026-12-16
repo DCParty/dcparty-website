@@ -79,7 +79,7 @@ export default async function WorkCasePage({ params }: Props) {
         <header className="border-b border-stone-200 dark:border-neutral-800/80 bg-[#F5F0E8]/95 dark:bg-[#0A0A0A]/95 backdrop-blur-sm sticky top-0 z-10">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <Link
-              href="/#work"
+              href="/#cases"
               className="inline-flex items-center gap-2 text-stone-400 dark:text-neutral-400 hover:text-[#E23D28] transition-colors text-sm font-medium"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -169,7 +169,7 @@ export default async function WorkCasePage({ params }: Props) {
       <header className="border-b border-stone-200 dark:border-neutral-800/80 bg-[#F5F0E8]/95 dark:bg-[#0A0A0A]/95 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <Link
-            href="/#work"
+            href="/#cases"
             className="inline-flex items-center gap-2 text-stone-400 dark:text-neutral-400 hover:text-[#E23D28] transition-colors text-sm font-medium"
           >
             <ArrowLeft className="w-4 h-4" />

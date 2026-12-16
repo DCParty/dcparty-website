@@ -1,0 +1,124 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { ACCENT } from "@/lib/site-config";
+import { SectionHead } from "@/components/site/ui";
+import type { WorkItem } from "@/lib/types";
+
+type Media = { tab: string; src: string; kind: "image" | "video"; ratio: string };
+
+const isVideo = (src: string) => /\.(mp4|webm|mov)(\?|$)/i.test(src);
+
+function mediaOf(w: WorkItem): Media[] {
+  const list: Media[] = [];
+  if (w.adSample) list.push({ tab: "AI 廣告樣片", src: w.adSample, kind: isVideo(w.adSample) ? "video" : "image", ratio: "9 / 16" });
+  if (w.adVisual) list.push({ tab: "廣告視覺", src: w.adVisual, kind: isVideo(w.adVisual) ? "video" : "image", ratio: "1 / 1" });
+  if (w.image) list.push({ tab: list.length ? "活動頁介面" : "網站畫面", src: w.image, kind: "image", ratio: "16 / 10" });
+  return list;
+}
+
+function CaseCard({ work, featured }: { work: WorkItem; featured: boolean }) {
+  const media = mediaOf(work);
+  const [tab, setTab] = useState(0);
+  const cur = media[Math.min(tab, media.length - 1)];
+  const demo = work.caseType === "概念示範 Demo";
+  const industry = work.industry || work.category;
+
+  return (
+    <article className="flex flex-col gap-4 rounded-[22px] border bg-[#111113] p-5" style={{ borderColor: featured ? "#5A2A22" : "#26262A" }}>
+      {media.length > 1 && (
+        <div role="group" aria-label={`${work.title}：切換檢視`} className="flex gap-1 rounded-full border border-[#26262A] bg-[#0B0B0C] p-1">
+          {media.map((m, i) => (
+            <button
+              key={m.tab}
+              type="button"
+              aria-pressed={tab === i}
+              onClick={() => setTab(i)}
+              className="min-h-10 flex-1 rounded-full px-2 text-[13px] transition"
+              style={tab === i ? { background: ACCENT, color: "#0B0B0C", fontWeight: 700 } : { color: "#D8D8DC" }}
+            >
+              {m.tab}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="flex h-[300px] items-center justify-center overflow-hidden rounded-2xl bg-[#18181B] p-3">
+        {cur ? (
+          cur.kind === "video" ? (
+            <video key={cur.src} src={cur.src} muted loop autoPlay playsInline className="h-full max-w-full rounded-xl object-cover" style={{ aspectRatio: cur.ratio }} />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={cur.src} src={cur.src} alt={`${work.title} ${cur.tab}`} loading="lazy" referrerPolicy="no-referrer" className="h-full max-w-full rounded-xl object-cover object-top" style={{ aspectRatio: cur.ratio }} />
+          )
+        ) : (
+          <span className="text-sm text-[#8E8E93]">{work.title}</span>
+        )}
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {industry && <span className="rounded-full border border-[#3A3A3F] px-3 py-1 text-[13px] text-[#D8D8DC]">{industry}</span>}
+        <span
+          className="rounded-full px-3 py-1 text-[13px] font-bold"
+          style={demo ? { border: "1px dashed #B8862F", color: "#E3B25A" } : { border: "1px solid #24503A", background: "#11261B", color: "#6FD19B" }}
+        >
+          {demo ? "概念示範 Demo" : "真實專案"}
+        </span>
+      </div>
+      <h3 className="m-0 text-[22px] font-black">{work.title}</h3>
+      <div className="flex flex-col gap-2 text-[15px] leading-[1.7] text-[#C7C7CC]">
+        {work.deliverables ? (
+          <p className="m-0">
+            <b className="mr-2.5 inline-block font-bold text-[#F2F1EE]">交付套組</b>
+            {work.deliverables}
+          </p>
+        ) : (
+          work.description && (
+            <p className="m-0">
+              <b className="mr-2.5 inline-block font-bold text-[#F2F1EE]">專案內容</b>
+              {work.description}
+            </p>
+          )
+        )}
+        {work.highlight && (
+          <p className="m-0">
+            <b className="mr-2.5 inline-block font-bold text-[#F2F1EE]">交付亮點</b>
+            {work.highlight}
+          </p>
+        )}
+      </div>
+      {work.id.startsWith("default-") ? (
+        work.url && (
+          <a href={work.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start text-[15px] font-bold text-[#F2F1EE] hover:opacity-80">
+            看網站
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </a>
+        )
+      ) : (
+        <Link href={`/works/${work.slug}`} className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start text-[15px] font-bold text-[#F2F1EE] hover:opacity-80">
+          看完整案例
+          <ArrowUpRight className="h-4 w-4" aria-hidden />
+        </Link>
+      )}
+    </article>
+  );
+}
+
+export function CasesSection({ works }: { works: WorkItem[] }) {
+  if (!works.length) return null;
+  return (
+    <section id="cases" className="scroll-mt-20 border-t border-[#1F1F23]">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-6 py-24 md:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <SectionHead eyebrow="整合型實戰案例" title="一個品牌，一整套轉換素材。" />
+          <p className="m-0 max-w-[400px] text-[15px] text-[#A1A1A6]">每張卡片標示產業與專案性質；有多種交付物的案例，可點選上方切換檢視。</p>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
+          {works.map((w, i) => (
+            <CaseCard key={w.id} work={w} featured={i === 1} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

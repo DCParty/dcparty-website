@@ -1,58 +1,33 @@
-import {
-  getSiteSettings,
-  getServices,
-  getPublishedWorks,
-  getPricingPlans,
-  getSocialLinks,
-  getNavLinks,
-  getTestimonials,
-  getPartnerLogos,
-  getFAQs,
-} from "@/lib/notion";
-import { getDCPartyGitHubRepos } from "@/lib/github";
-import { HomeClient } from "@/components/HomeClient";
+import { getPartnerLogos, getPublishedWorks } from "@/lib/notion";
+import { pickHomeCases, pickLogoWall } from "@/lib/cases";
+import { FAQS } from "@/components/home/data";
+import { HomePage } from "@/components/home/HomePage";
+import { SITE_URL } from "@/lib/site-config";
 
-/** 每小時向 Notion 拉取一次，減少冷啟動頻率 */
+/** 每小時向 Notion 拉取一次案例與合作品牌 */
 export const revalidate = 3600;
 
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
-
-export async function generateMetadata() {
-  return baseUrl ? { alternates: { canonical: baseUrl } } : {};
+export function generateMetadata() {
+  return { alternates: { canonical: SITE_URL } };
 }
 
-/**
- * 首頁為 Server Component：在伺服器端從 Notion 拉取全站 CMS 資料，
- * 再傳給 HomeClient 渲染。
- */
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 export default async function Home() {
-  const [siteSettings, services, works, pricing, socialLinks, navLinks, testimonials, partnerLogos, faqs, githubRepos] =
-    await Promise.all([
-      getSiteSettings(),
-      getServices(),
-      getPublishedWorks(),
-      getPricingPlans(),
-      getSocialLinks(),
-      getNavLinks(),
-      getTestimonials(),
-      getPartnerLogos(),
-      getFAQs(),
-      getDCPartyGitHubRepos(),
-    ]);
+  const [works, partnerLogos] = await Promise.all([getPublishedWorks(), getPartnerLogos()]);
 
   return (
-    <HomeClient
-      siteSettings={siteSettings}
-      initialServices={services}
-      initialWorks={[...works, ...githubRepos]}
-      initialPricing={pricing}
-      socialLinks={socialLinks}
-      navLinks={navLinks}
-      testimonials={testimonials}
-      partnerLogos={partnerLogos}
-      initialFAQs={faqs}
-    />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <HomePage works={pickHomeCases(works)} logos={pickLogoWall(partnerLogos, works)} />
+    </>
   );
 }

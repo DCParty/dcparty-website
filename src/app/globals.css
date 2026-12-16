@@ -251,3 +251,21 @@ body.cursor-none *::after {
 @media (prefers-reduced-motion: reduce) {
   .dc-float, .dc-spin, .dc-spin-r, .dc-spin-slow, .dc-pop, .dc-eq, .dc-pulse, .dc-marquee { animation: none !important; }
 }
+
+/* 改版首頁：互動元件的進場與 Hook 進度條 */
+@keyframes dc-pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.dc-pop { animation: dc-pop 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes dc-bar {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.dc-bar { animation: dc-bar 5s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-pop, .dc-bar { animation: none; }
+  .dc-bar { width: 100%; }
+}
