@@ -3,27 +3,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { FONT_EN, NAV_LINKS } from "@/lib/site-config";
+import { NAV_LINKS } from "@/lib/site-config";
 import { DcpartyLogo } from "./Logo";
 
 /**
- * 官方 Logo＋「× DC FILMS」副標。
- * 副標放在 Logo 淨空區（一個「C」高度 ≈ Logo 高度的 0.44 倍）之外，Logo 本身不做任何改動。
- * 導覽列：手機 32px、桌機 44px（規格 44–50px）。
- * 首屏導覽列疊在紅色弧形上，紅底配灰字或紅字都看不清，所以 Logo、副標與選單一律用白字。
+ * 官方 Logo（不加副標）。導覽列：手機 32px、桌機 44px（規格 44–50px）。
+ * DC Films 只在頁尾集團連結與定價頁轉介出現，導覽列不並列，避免兩個品牌混淆。
  */
 export function BrandLockup() {
-  return (
-    <span className="inline-flex items-center gap-4 lg:gap-5">
-      <DcpartyLogo className="h-8 w-auto text-white lg:h-11" />
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] text-white lg:text-[13px]" style={{ fontFamily: FONT_EN }}>
-        <span className="text-white/70" aria-hidden>
-          ×
-        </span>
-        DC FILMS
-      </span>
-    </span>
-  );
+  return <DcpartyLogo className="h-8 w-auto text-white lg:h-11" />;
 }
 
 /**

@@ -13,17 +13,17 @@ export const BUDGETS = [
 ] as const;
 
 export const PAINS = [
-  { id: "pain_1", label: "廣告素材很快就疲乏，沒人力持續產出新影片／新圖" },
-  { id: "pain_2", label: "傳統拍片報價太貴、交期太長，趕不上促銷檔期" },
+  { id: "pain_1", label: "官網太舊或很久沒更新，客人看了不放心" },
+  { id: "pain_2", label: "社群與廣告素材做不完，沒人力持續產出新圖與文案" },
   { id: "pain_3", label: "廣告有點擊，但導進網站／活動頁後的轉換率太低" },
-  { id: "pain_4", label: "內部沒有專職設計與剪輯，想用固定月費取代自建團隊成本" },
+  { id: "pain_4", label: "內部沒有專職設計與網頁人員，想用固定月費取代自建團隊成本" },
 ] as const;
 
-/** 顯示順序依規格書 v2.0：A → B → D → C（tag 是畫面上的選項代號） */
+/** 顯示順序：A → B → D → C（tag 是畫面上的選項代號；id 是後端分流代碼，沿用不改） */
 export const TIERS = [
-  { id: "tier_A", tag: "A", label: "符合月訂預算，預計評估 Growth（29.8k）或 Scale（49.8k）季約方案" },
-  { id: "tier_B", tag: "B", label: "預算充足，想了解 Flagship（88k）旗艦產線或大規模合作" },
-  { id: "tier_D", tag: "C", label: "我想洽詢單次買斷方案：品牌官網建置（48k 起）、AI 短片體驗包（12.8k 起），或客製專案" },
+  { id: "tier_A", tag: "A", label: "符合月訂預算，預計評估 Starter（15.8k）、Growth（29.8k）或 Scale（49.8k）季約方案" },
+  { id: "tier_B", tag: "B", label: "預算充足，想了解 Flagship（88k）旗艦方案或大規模合作" },
+  { id: "tier_D", tag: "C", label: "我想洽詢單次方案：官網建置（48k／88k 起）、單頁活動頁體驗（18.8k），或客製專案" },
   { id: "tier_C", tag: "D", label: "目前預算低於上述門檻，僅想先了解案例或小額合作" },
 ] as const;
 
@@ -41,14 +41,17 @@ export type TimingId = (typeof TIMINGS)[number]["id"];
 
 export type LeadLevel = "S" | "A" | "B" | "C" | "D";
 
-/** 從定價頁哪個按鈕進入：官網建置套裝（website）、AI 短片體驗包（pilot）或獨立專案（project） */
-export const LEAD_SOURCES = ["website", "pilot", "project"] as const;
+/**
+ * 從定價頁哪個按鈕進入：形象官網（website）、進階官網（website_pro）、單頁活動頁體驗（pilot）或獨立專案（project）。
+ * pilot 沿用舊網址參數，避免已分享出去的 ?type=pilot 連結失效。
+ */
+export const LEAD_SOURCES = ["website", "website_pro", "pilot", "project"] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
 export type LeadRoute = {
   level: LeadLevel;
   /** 後端名單標記，寫進 Notion 與通知 */
-  tag: "[S級熱單]" | "[A級合格名單]" | "[B級待評估名單]" | "[低預算分流]" | "[官網建置詢價]" | "[AI體驗包詢價]" | "[獨立專案詢價]";
+  tag: "[S級熱單]" | "[A級合格名單]" | "[B級待評估名單]" | "[低預算分流]" | "[官網建置詢價]" | "[活動頁體驗詢價]" | "[獨立專案詢價]";
   /** 是否顯示 Calendly 預約 */
   showCalendar: boolean;
   /** 是否立即推播業務（24 小時內優先聯繫） */
@@ -61,8 +64,8 @@ const SOON: readonly TimingId[] = ["time_1", "time_2"];
 
 /**
  * 分流規則（規格書 v2.0）：
- * - tier_D ＋ 從 ?type=website 進入 → [官網建置詢價]，顯示預約
- * - tier_D ＋ 從 ?type=pilot 進入 → [AI體驗包詢價]，顯示預約
+ * - tier_D ＋ 從 ?type=website／website_pro 進入 → [官網建置詢價]，顯示預約
+ * - tier_D ＋ 從 ?type=pilot 進入 → [活動頁體驗詢價]，顯示預約
  * - 其他 tier_D → [獨立專案詢價]，顯示預約
  * - tier_C → [低預算分流]，不顯示預約
  * - tier_A／B ＋ opt_1／opt_2 → [B級待評估名單]，仍顯示預約
@@ -71,7 +74,7 @@ const SOON: readonly TimingId[] = ["time_1", "time_2"];
  */
 export function routeLead(input: { tier: TierId; budget: BudgetId; timing: TimingId; source?: LeadSource }): LeadRoute {
   if (input.tier === "tier_D") {
-    const tag = input.source === "website" ? "[官網建置詢價]" : input.source === "pilot" ? "[AI體驗包詢價]" : "[獨立專案詢價]";
+    const tag = input.source === "website" || input.source === "website_pro" ? "[官網建置詢價]" : input.source === "pilot" ? "[活動頁體驗詢價]" : "[獨立專案詢價]";
     return { level: "D", tag, showCalendar: true, priority: false };
   }
   if (input.tier === "tier_C") return { level: "C", tag: "[低預算分流]", showCalendar: false, priority: false };
@@ -90,9 +93,10 @@ export const isTimingId = (v: unknown): v is TimingId => TIMINGS.some((o) => o.i
 export const labelOf = <T extends { id: string; label: string }>(list: readonly T[], id: string) =>
   list.find((o) => o.id === id)?.label ?? id;
 
-export const PLAN_PARAMS = ["growth", "scale", "flagship"] as const;
+export const PLAN_PARAMS = ["starter", "growth", "scale", "flagship"] as const;
 export type PlanParam = (typeof PLAN_PARAMS)[number];
 export const PLAN_LABELS: Record<PlanParam, string> = {
+  starter: "Starter 入門版",
   growth: "Growth 啟動版",
   scale: "Scale 成長版",
   flagship: "Flagship 旗艦版",

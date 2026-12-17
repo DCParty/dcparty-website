@@ -3,15 +3,15 @@ import Script from "next/script";
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
 import { MetaPixel } from "@/components/MetaPixel";
-import { CONTACT_EMAIL, DCFILMS_URL, LEGAL_ENTITY_NAME } from "@/lib/site-config";
+import { CONTACT_EMAIL, LEGAL_ENTITY_NAME } from "@/lib/site-config";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-21SELK56GY";
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 
 const siteName = "DCParty";
-const siteTitle = `${siteName} × DC Films — AI 廣告與轉換產線月訂服務`;
+const siteTitle = `${siteName} — 品牌官網設計與每月行銷素材`;
 const siteDesc =
-  "DC Films 旗下 AI 數位創意團隊。用單一月費啟動 AI 廣告與轉換產線：30 秒內 AI 效能廣告短片、轉換視覺設計與高成交活動頁，每月固定節奏交付。季約制，月費 NT$29,800 起（未稅）。";
+  "DCParty 品牌官網與行銷素材設計團隊：形象官網建置與維護、活動頁、廣告與社群視覺（含貼文文案與排程發布）、社群短影音。季約制固定月費、每月準時交付，月費 NT$15,800 起（未稅）。";
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
@@ -21,15 +21,16 @@ export const metadata: Metadata = {
   title: { default: siteTitle, template: `%s | ${siteName}` },
   description: siteDesc,
   keywords: [
-    "AI 廣告影片",
-    "廣告素材",
-    "效能廣告短片",
-    "廣告視覺設計",
+    "官網設計",
+    "形象官網",
+    "網站維護",
     "活動頁",
     "Landing Page",
+    "社群視覺設計",
+    "廣告素材",
+    "社群短影音",
     "月訂服務",
     "DCParty",
-    "DC Films",
   ],
   openGraph: {
     type: "website",
@@ -79,7 +80,6 @@ const jsonLd = {
         postalCode: "105",
         addressCountry: "TW",
       },
-      parentOrganization: { "@type": "Organization", name: "DC Films", url: DCFILMS_URL },
     },
     {
       "@type": "WebSite",

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { ACCENT, FONT_EN } from "@/lib/site-config";
+import { ACCENT } from "@/lib/site-config";
+import { SectionHead } from "@/components/site/ui";
 import type { WorkItem } from "@/lib/types";
 
 type Media = { tab: string; src: string; kind: "image" | "video"; ratio: string };
@@ -11,10 +12,11 @@ type Media = { tab: string; src: string; kind: "image" | "video"; ratio: string 
 const isVideo = (src: string) => /\.(mp4|webm|mov)(\?|$)/i.test(src);
 
 function mediaOf(w: WorkItem): Media[] {
+  // 順序＝服務主次：網站 → 視覺 → 短影音
   const list: Media[] = [];
-  if (w.adSample) list.push({ tab: "15 秒 AI 效能短片", src: w.adSample, kind: isVideo(w.adSample) ? "video" : "image", ratio: "9 / 16" });
+  if (w.image) list.push({ tab: "網站畫面", src: w.image, kind: "image", ratio: "16 / 10" });
   if (w.adVisual) list.push({ tab: "廣告視覺", src: w.adVisual, kind: isVideo(w.adVisual) ? "video" : "image", ratio: "1 / 1" });
-  if (w.image) list.push({ tab: list.length ? "活動頁" : "網站畫面", src: w.image, kind: "image", ratio: "16 / 10" });
+  if (w.adSample) list.push({ tab: "社群短影音", src: w.adSample, kind: isVideo(w.adSample) ? "video" : "image", ratio: "9 / 16" });
   return list;
 }
 
@@ -132,29 +134,12 @@ function CaseCard({ work, featured }: { work: WorkItem; featured: boolean }) {
 export function CasesSection({ works }: { works: WorkItem[] }) {
   if (!works.length) return null;
   return (
-    <section id="work" className="scroll-mt-20 lg:scroll-mt-24">
-      {/* 品牌手冊 P.31 過場：左上紅色圓弧＋右側 #3e3a39 區塊＋左下黑色弧形，大標疊在三塊色面上（三種底色配白字都達 AA） */}
-      <div className="relative isolate overflow-hidden bg-brand-gray">
-        <div aria-hidden className="absolute left-0 top-0 -z-10 h-[56%] w-[82%] bg-brand-red [border-bottom-right-radius:34%_100%] md:w-[58%]" />
-        <div aria-hidden className="absolute bottom-0 left-0 -z-10 h-[44%] w-[50%] bg-black [border-top-right-radius:78%_100%] md:w-[40%]" />
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-5 px-6 pb-20 pt-16 md:px-8 md:pb-28 md:pt-24">
-          <p className="m-0 flex items-center gap-2.5 text-sm font-semibold tracking-[0.12em] text-white">
-            <span className="h-px w-6 bg-white" aria-hidden />
-            整合型實戰案例
-          </p>
-          <h2 lang="en" className="m-0 text-[clamp(44px,7vw,88px)] font-black leading-[1.02] tracking-[-0.02em] text-white" style={{ fontFamily: FONT_EN }}>
-            Effectiveness
-            <br />
-            through AI.
-          </h2>
-          <p className="m-0 max-w-[600px] text-[17px] font-extralight leading-[1.8] text-white">
-            <span className="bg-black/35 px-1.5 [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
-              一個品牌，一整套轉換素材。每張卡片標示產業與專案性質（真實專案／概念示範 Demo），有多種交付物的案例可點選切換檢視。
-            </span>
-          </p>
+    <section id="work" className="scroll-mt-20 border-t border-[#221F1E] lg:scroll-mt-24">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-6 py-24 md:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <SectionHead eyebrow="整合型實戰案例" title="一個品牌，從官網到每月素材。" />
+          <p className="m-0 max-w-[400px] text-[15px] text-[#A1A1A6]">每張卡片標示產業與專案性質（真實專案／概念示範 Demo）；有多種交付物的案例，可點選上方切換檢視。</p>
         </div>
-      </div>
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-6 py-16 md:px-8 md:py-20">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
           {works.map((w, i) => (
             <CaseCard key={w.id} work={w} featured={i === 1} />

@@ -23,7 +23,6 @@ export const LINKEDIN_URL = "";
  */
 export const SHOWREEL_SRC = "";
 export const SHOWREEL_POSTER = "";
-export const BRAND_LOCKUP = "DCPARTY × DC FILMS";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.dcparty.co").replace(/\/$/, "");
 
@@ -41,7 +40,7 @@ export const FONT_EN = "'Montserrat', sans-serif";
 export const FONT_EN_TC = "'Montserrat', 'Noto Sans TC', sans-serif";
 
 export const NAV_LINKS = [
-  { name: "三大引擎", href: "/#engines" },
+  { name: "服務項目", href: "/#engines" },
   { name: "整合案例", href: "/#work" },
   { name: "合作流程", href: "/#process" },
   { name: "訂閱方案", href: "/#pricing" },

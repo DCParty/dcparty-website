@@ -14,7 +14,8 @@ const pill = (on: boolean) =>
 
 export function PricingSection() {
   const [billing, setBilling] = useState<"month" | "quarter">("month");
-  const [answers, setAnswers] = useState<Record<FinderKey, number>>({ video: 1, visual: 1, lp: 1 });
+  // 預設落在推薦的 Scale：視覺 9–16 張、每月 1 頁活動頁、每月 2 支短影音
+  const [answers, setAnswers] = useState<Record<FinderKey, number>>({ web: 0, visual: 2, lp: 2, video: 2 });
 
   const recIdx = Math.max(...FINDER.map((q) => q.opts[answers[q.key]][1]));
   const quarter = billing === "quarter";
@@ -27,9 +28,9 @@ export function PricingSection() {
             eyebrow="透明定價方案"
             title={
               <>
-                省去招募與管理跨職能團隊的成本，
+                不用分頭找網頁公司、設計師和小編，
                 <br className="hidden md:block" />
-                直接導入月度轉換產線。
+                一個月費全部包辦。
               </>
             }
           >
@@ -51,7 +52,7 @@ export function PricingSection() {
 
         <div className="flex flex-col gap-5 rounded-[20px] border border-[#2B2827] bg-brand-black p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-lg font-black">不確定選哪個？依每月素材需求配對</span>
+            <span className="text-lg font-black">不確定選哪個？依每月需求配對</span>
             <span className="text-[13px] text-[#8E8E93]">只依公開配額比對，實際排程於評估會議確認</span>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5">
@@ -80,34 +81,34 @@ export function PricingSection() {
             <span className="text-[22px] font-black" style={{ color: ACCENT_TEXT }}>
               {PLANS[recIdx].name}
             </span>
-            <span className="text-sm text-[#C7C7CC]">依你的素材量，這個方案的每月配額即可涵蓋。</span>
+            <span className="text-sm text-[#C7C7CC]">依你的需求量，這個方案的每月配額即可涵蓋。</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {PLANS.map((p, i) => {
             const match = recIdx === i;
             const hi = match || p.recommended;
             return (
               <div
                 key={p.key}
-                className="relative flex flex-col gap-6 rounded-[22px] p-7"
+                className="relative flex flex-col gap-6 rounded-[22px] p-6"
                 style={{ border: `${hi ? 2 : 1}px solid ${hi ? ACCENT : "#2B2827"}`, background: p.recommended ? "#141211" : "#000000" }}
               >
                 {p.recommended && <span className="absolute -top-3.5 left-7 rounded-full bg-brand-red px-3 py-1 text-xs font-bold text-white">推薦</span>}
                 {match && (
-                  <span className="dc-pop absolute right-6 top-[30px] inline-flex items-center gap-1.5 rounded-full bg-[#2A1512] px-2.5 py-1 text-[13px] font-bold" style={{ color: ACCENT_TEXT }}>
-                    <CheckIcon size={13} />
+                  <span className="dc-pop absolute -top-3.5 right-6 inline-flex items-center gap-1.5 rounded-full border border-[#5A2A22] bg-[#2A1512] px-2.5 py-1 text-xs font-bold" style={{ color: ACCENT_TEXT }}>
+                    <CheckIcon size={12} />
                     符合你的需求
                   </span>
                 )}
-                <div className="flex flex-col gap-1.5 pr-[132px]">
+                <div className="flex flex-col gap-1.5 pt-1">
                   <h3 className="m-0 text-[22px] font-black">{p.name}</h3>
                   <span className="text-sm text-[#A1A1A6]">{p.fit}</span>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="flex items-baseline gap-1.5">
-                    <span className="text-[44px] font-bold leading-none" style={{ fontFamily: FONT_EN }}>
+                  <span className="flex flex-wrap items-baseline gap-x-1.5">
+                    <span className="text-[40px] font-bold leading-none xl:text-[32px]" style={{ fontFamily: FONT_EN }}>
                       {quarter ? p.quarter : p.month}
                     </span>
                     <span className="text-[15px] text-[#A1A1A6]">{quarter ? "/ 季" : "/ 月"}</span>
@@ -118,7 +119,7 @@ export function PricingSection() {
                   {p.rows.map((r) => (
                     <div key={r.label} className="flex flex-col gap-0.5 border-t border-[#252221] py-3">
                       <span className="text-xs text-[#8E8E93]">{r.label}</span>
-                      <span className="text-[15px] font-bold">{r.value}</span>
+                      <span className={`text-[15px] font-bold ${r.none ? "text-[#8E8E93]" : ""}`}>{r.value}</span>
                       {r.note && <span className="text-[13px] text-[#A1A1A6]">{r.note}</span>}
                     </div>
                   ))}
@@ -146,7 +147,7 @@ export function PricingSection() {
 
         <div className="mt-6 flex flex-col gap-5">
           <h3 className="m-0 text-[clamp(20px,2vw,24px)] font-black">{ONE_TIME_HEAD}</h3>
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {ONE_TIME.map((c) => (
               <div key={c.key} className="flex flex-col gap-5 rounded-[22px] bg-brand-gray p-7">
                 <div className="flex flex-col gap-2">

@@ -34,7 +34,7 @@ export function AdVideoScreen({ ind, brand, hook }: { ind: Industry; brand: stri
       <span className="absolute left-1/2 top-[52%] h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: ind.color }} />
       <span className="absolute left-1/2 top-[54%] h-[150px] w-[96px] -translate-x-1/2 -translate-y-1/2 -rotate-6 rounded-[22px_22px_10px_10px] shadow-[0_20px_40px_rgba(0,0,0,0.35)]" style={{ background: ind.light }} />
       <div key={`${hook}-${ind.label}`} className="dc-pop absolute inset-x-[18px] top-10 z-[2] flex flex-col gap-2">
-        <span className="self-start rounded-md bg-black/45 px-2 py-[3px] text-[11px] font-bold tracking-[0.06em]">Hook {"ABC"[hook]} · 前 3 秒</span>
+        <span className="self-start rounded-md bg-black/45 px-2 py-[3px] text-[11px] font-bold tracking-[0.06em]">開頭 {"ABC"[hook]} · 前 3 秒</span>
         <span className="text-[25px] font-black leading-[1.3] [text-shadow:0_2px_12px_rgba(0,0,0,0.5)]">{ind.hooks[hook][1]}</span>
       </div>
       <div className="absolute inset-x-4 bottom-4 z-[2] flex flex-col gap-2.5">
@@ -56,7 +56,7 @@ export function AdVideoScreen({ ind, brand, hook }: { ind: Industry; brand: stri
   );
 }
 
-function VisualScreen({ ind, brand, fmt, car }: { ind: Industry; brand: string; fmt: Fmt; car: number }) {
+export function VisualScreen({ ind, brand, fmt, car }: { ind: Industry; brand: string; fmt: Fmt; car: number }) {
   const initial = Array.from(brand)[0];
   if (fmt === "story") {
     return (
@@ -218,29 +218,32 @@ export function Phone({ children, className = "" }: { children: React.ReactNode;
   );
 }
 
-/* ---------------- 三大引擎區塊 ---------------- */
+/* ---------------- 三大服務區塊（順序＝服務主次：網站 → 視覺 → 短影音） ---------------- */
 
 const ENGINES = [
   {
     n: "01",
-    title: "AI 效能廣告短片",
-    en: "Performance Ads",
-    desc: "15–30 秒直式投廣專用（Meta / TikTok / Reels）。以 AI 情境生成結合產品實拍素材混剪，搭配前 3 秒多版本 Hook 變體、人聲配音與動態字卡，專攻點擊率測試。",
-    chips: ["15–30 秒直式", "前 3 秒 Hook 變體", "人聲配音", "動態字卡"],
+    tag: "官網",
+    title: "品牌官網與活動頁",
+    en: "Website & Landing Page",
+    desc: "官網是品牌的門面，活動頁接住廣告流量。行動版優先排版，直接串接預約表單或 LINE 官方帳號，並埋好 GA4 與 Meta Pixel。",
+    chips: ["形象官網建置", "檔期活動頁", "預約表單／LINE 導流", "GA4／Pixel 埋設", "每月內容更新與健檢"],
   },
   {
     n: "02",
-    title: "高轉換廣告與社群視覺",
-    en: "",
-    desc: "負責日常觸及與再行銷說服。",
-    chips: ["靜態轉換廣告圖", "IG／FB 輪播圖", "限時動態素材", "促銷檔期主視覺延展"],
+    tag: "視覺",
+    title: "廣告與社群視覺",
+    en: "Ads & Social",
+    desc: "同一套品牌視覺延展成廣告圖、貼文、限動與輪播，附上貼文文案並代為排程發布。",
+    chips: ["靜態廣告圖", "IG／FB 貼文與輪播", "限時動態", "貼文文案＋排程發布"],
   },
   {
     n: "03",
-    title: "高成交活動頁 Landing Page",
-    en: "",
-    desc: "負責接住廣告流量並完成預約或結帳。",
-    chips: ["單品銷售頁", "檔期活動頁", "預約表單／LINE 官方帳號導流串接", "行動端優先排版"],
+    tag: "短影音",
+    title: "社群短影音",
+    en: "Short-form Video",
+    desc: "15–30 秒直式短影音，用於 Reels、TikTok 與廣告測試；以 AI 生成情境搭配產品素材剪輯，並提供不同開頭版本。",
+    chips: ["15–30 秒直式", "不同開頭版本", "配音與動態字卡"],
   },
 ] as const;
 
@@ -290,18 +293,18 @@ export function EnginesSection() {
       <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-6 py-24 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead
-            eyebrow="三大核心引擎"
+            eyebrow="三大服務"
             title={
               <>
-                從「吸睛」到「收單」，
+                官網、視覺、短影音，
                 <br />
-                完整包辦你的廣告轉換漏斗
+                同一套品牌語言延展到每個接觸點
               </>
             }
           />
           <button type="button" onClick={playFunnel} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#3E3A39] px-5 text-[15px] font-bold transition hover:border-[#5C5654]">
             <Play className="h-4 w-4" aria-hidden />
-            {autoplay ? "漏斗播放中…" : "自動播放整個漏斗"}
+            {autoplay ? "輪播中…" : "自動輪播三項服務"}
           </button>
         </div>
 
@@ -381,7 +384,7 @@ export function EnginesSection() {
 
           <div className="flex min-w-0 flex-[999_1_600px] flex-col gap-[22px] rounded-[20px] border border-[#2B2827] bg-[#141211] p-5 sm:p-7">
             <div className="flex flex-wrap items-center gap-2" aria-hidden>
-              {["吸睛", "說服", "收單"].map((label, i) => (
+              {ENGINES.map(({ tag: label }, i) => (
                 <span key={label} className="flex items-center gap-2">
                   <span
                     className="inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-sm font-bold"
@@ -390,7 +393,6 @@ export function EnginesSection() {
                     <span style={{ fontFamily: FONT_EN }}>0{i + 1}</span>
                     {label}
                   </span>
-                  {i < 2 && <span className="text-[#4E4947]">→</span>}
                 </span>
               ))}
             </div>
@@ -398,23 +400,9 @@ export function EnginesSection() {
               <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-3">
                 {engine === 0 && (
                   <>
-                    <span className="text-[13px] tracking-[0.08em] text-[#8E8E93]">效能廣告短片｜前 3 秒 Hook 變體，點選切換</span>
-                    {ind.hooks.map((h, i) => (
-                      <button
-                        key={h[1]}
-                        type="button"
-                        aria-pressed={hook === i}
-                        onClick={() => setHook(i)}
-                        className="flex min-h-16 flex-col gap-0.5 rounded-[14px] border px-3.5 py-3 text-left"
-                        style={{ borderColor: hook === i ? ACCENT : "#34302F", background: hook === i ? "#17110F" : "transparent" }}
-                      >
-                        <span className="text-xs font-bold" style={{ color: hook === i ? ACCENT_TEXT : "#8E8E93" }}>
-                          Hook {"ABC"[i]} · {h[0]}
-                        </span>
-                        <span className="text-sm">{h[1]}</span>
-                      </button>
-                    ))}
-                    <span className="text-[13px] text-[#A1A1A6]">同一支影片產出多個開頭，交給投手做 A/B 測試。</span>
+                    <span className="text-[13px] tracking-[0.08em] text-[#8E8E93]">試試看</span>
+                    <span className="text-base">在手機裡按下「{ind.cta}」，走一次客人進到官網後的下一步。</span>
+                    <span className="text-[13px] text-[#A1A1A6]">官網與活動頁直接串接預約表單或 LINE 官方帳號。</span>
                   </>
                 )}
                 {engine === 1 && (
@@ -453,16 +441,30 @@ export function EnginesSection() {
                 )}
                 {engine === 2 && (
                   <>
-                    <span className="text-[13px] tracking-[0.08em] text-[#8E8E93]">試試看</span>
-                    <span className="text-base">在手機裡按下「{ind.cta}」，走一次客人看到廣告後的下一步。</span>
-                    <span className="text-[13px] text-[#A1A1A6]">活動頁接住廣告流量，直接串接預約表單或 LINE 官方帳號。</span>
+                    <span className="text-[13px] tracking-[0.08em] text-[#8E8E93]">社群短影音｜不同開頭版本，點選切換</span>
+                    {ind.hooks.map((h, i) => (
+                      <button
+                        key={h[1]}
+                        type="button"
+                        aria-pressed={hook === i}
+                        onClick={() => setHook(i)}
+                        className="flex min-h-16 flex-col gap-0.5 rounded-[14px] border px-3.5 py-3 text-left"
+                        style={{ borderColor: hook === i ? ACCENT : "#34302F", background: hook === i ? "#17110F" : "transparent" }}
+                      >
+                        <span className="text-xs font-bold" style={{ color: hook === i ? ACCENT_TEXT : "#8E8E93" }}>
+                          開頭 {"ABC"[i]} · {h[0]}
+                        </span>
+                        <span className="text-sm">{h[1]}</span>
+                      </button>
+                    ))}
+                    <span className="text-[13px] text-[#A1A1A6]">同一支影片產出不同開頭，方便測試哪個版本表現最好。</span>
                   </>
                 )}
               </div>
               <Phone>
-                {engine === 0 && <AdVideoScreen ind={ind} brand={brand} hook={hook} />}
+                {engine === 0 && <LpScreen ind={ind} brand={brand} done={lpDone} onBook={() => setLpDone(true)} onReset={() => setLpDone(false)} />}
                 {engine === 1 && <VisualScreen ind={ind} brand={brand} fmt={fmt} car={car} />}
-                {engine === 2 && <LpScreen ind={ind} brand={brand} done={lpDone} onBook={() => setLpDone(true)} onReset={() => setLpDone(false)} />}
+                {engine === 2 && <AdVideoScreen ind={ind} brand={brand} hook={hook} />}
               </Phone>
             </div>
           </div>
