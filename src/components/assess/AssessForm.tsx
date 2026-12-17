@@ -8,8 +8,9 @@ import { ACCENT, ACCENT_TEXT, CONTACT_EMAIL, LEGAL_ENTITY_NAME, LINE_URL } from 
 import { CheckIcon } from "@/components/site/ui";
 
 const SOURCE_BANNER: Record<LeadSource, string> = {
-  website: "你正在預約「品牌形象官網建置套裝」評估（NT$48,000 起，未稅，5 頁以內）。",
-  pilot: "你正在預約「AI 效能短片首次體驗包」（單支 NT$12,800｜三支 NT$32,000，未稅，每品牌限購一次）。",
+  website: "你正在預約「形象官網」評估（NT$48,000 起，未稅，5 頁以內）。",
+  website_pro: "你正在預約「進階官網」評估（NT$88,000 起，未稅，10 頁以內＋自行上稿後台）。",
+  pilot: "你正在預約「單頁活動頁體驗」（NT$18,800，未稅，每品牌限購一次）。",
   project: "你正在預約「獨立客製專案」諮詢（客製化 Web App、複雜電商或自動化系統）。",
 };
 
@@ -85,7 +86,7 @@ function CalendlyEmbed({ url, name, email, level, onBooked }: { url: string; nam
 }
 
 export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Props) {
-  /** URL 參數預選 Q4（規格書 v2.0）：type=website／pilot／project → tier_D；plan=growth／scale → tier_A；plan=flagship → tier_B */
+  /** URL 參數預選 Q4：type=website／website_pro／pilot／project → tier_D；plan=starter／growth／scale → tier_A；plan=flagship → tier_B */
   const preTier: TierId | null = source ? "tier_D" : plan === "flagship" ? "tier_B" : plan ? "tier_A" : null;
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
@@ -157,11 +158,11 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
 
   const meetingList =
     tier !== "tier_D"
-      ? ["對你目前廣告素材的初步觀察", "符合廣告規模的產線方案建議", "季約排程與預計啟動時間"]
-      : source === "website"
+      ? ["對你目前官網與社群素材的初步觀察", "符合需求的月訂方案建議", "季約排程與預計啟動時間"]
+      : source === "website" || source === "website_pro"
         ? ["確認網站頁數與功能範圍", "建議的頁面架構與上線時程", "報價與素材準備清單"]
         : source === "pilot"
-          ? ["確認產品素材與短片投放用途", "建議的腳本切角與 Hook 方向", "體驗包排程與轉季約折抵說明"]
+          ? ["確認活動目的與導流方式", "建議的頁面架構與轉換文案方向", "交期排程與轉季約折抵說明"]
           : ["釐清專案範圍與優先順序", "建議的開發方式與時程", "後續報價流程說明"];
   const calUrl = result?.level === "D" ? calendlyProjectUrl || calendlyUrl : calendlyUrl;
   const firstName = name.trim() || "你";
@@ -179,7 +180,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
           <br />
           再開始。
         </h1>
-        <p className="m-0 text-base text-[#A1A1A6]">回答 5 個簡短問題，我們會先看過你的品牌與廣告現況，在會議中建議適合的做法。</p>
+        <p className="m-0 text-base text-[#A1A1A6]">回答 5 個簡短問題，我們會先看過你的官網與社群現況，在會議中建議適合的做法。</p>
         <div className="flex flex-col gap-3 rounded-[18px] border border-[#2B2827] bg-[#0E0E0E] p-6">
           <span className="text-[15px] font-bold">會議中你會得到</span>
           {meetingList.map((t) => (
@@ -210,7 +211,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
 
               {source && step === 0 && (
                 <p className="m-0 rounded-xl border border-[#3A2622] bg-[#1C1512] px-4 py-3 text-sm text-[#E7E5E4]">
-                  {SOURCE_BANNER[source]}第 4 題已為你預選「單次買斷方案」，可再修改。
+                  {SOURCE_BANNER[source]}第 4 題已為你預選「單次方案」，可再修改。
                 </p>
               )}
 
@@ -264,7 +265,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                 {step === 4 && (
                   <>
                     <h2 className="m-0 text-[26px] font-black">預算與季約門檻確認</h2>
-                    <p className="m-0 text-[15px] text-[#A1A1A6]">我們的 AI 行銷月訂服務為季約制（月費 NT$29,800 – NT$88,000，未稅），這是否符合您目前的預算規劃？若想洽詢官網建置、AI 短片體驗包或客製專案，請選「單次買斷方案」。</p>
+                    <p className="m-0 text-[15px] text-[#A1A1A6]">我們的月訂方案為季約制（月費 NT$15,800 – NT$88,000，未稅），這是否符合您目前的預算規劃？若想洽詢官網建置、單頁活動頁體驗或客製專案，請選「單次方案」。</p>
                     <div role="radiogroup" aria-label="預算與季約門檻" className="flex flex-col gap-2">
                       {TIERS.map((o) => (
                         <Radio key={o.id} on={tier === o.id} onClick={() => setTier(o.id)}>
@@ -294,7 +295,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                         <Link href="/privacy" target="_blank" className="ml-0.5 underline underline-offset-4">
                           隱私權政策
                         </Link>
-                        ，同意 DCParty × DC Films（{LEGAL_ENTITY_NAME}）基於服務評估與商務聯繫之目的，蒐集、處理及利用我所填寫之個人資料。
+                        ，同意 DCParty（{LEGAL_ENTITY_NAME}）基於服務評估與商務聯繫之目的，蒐集、處理及利用我所填寫之個人資料。
                       </span>
                     </label>
                   </>
@@ -352,7 +353,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                 </span>
                 <h2 className="m-0 text-[28px] font-black">{booked ? "已完成預約，會議連結已寄到你的信箱" : "選一個 15 分鐘線上會議時間"}</h2>
                 <p className="m-0 text-[15px] text-[#A1A1A6]">
-                  {result.level === "D" ? `會議前我們會先看過 ${company.trim() || "你的品牌"} 的現有網站與需求。` : `會議前我們會先看過 ${company.trim() || "你的品牌"} 的品牌與廣告素材。`}
+                  {result.level === "D" ? `會議前我們會先看過 ${company.trim() || "你的品牌"} 的現有網站與需求。` : `會議前我們會先看過 ${company.trim() || "你的品牌"} 的官網與社群素材。`}
                   {calUrl && " 姓名與 Email 已自動帶入。"}
                 </p>
               </div>
@@ -393,19 +394,19 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                   感謝填寫，{firstName}
                 </span>
                 <h2 className="m-0 text-[28px] font-black">先從適合你現階段的方式開始</h2>
-                <p className="m-0 text-[15px] text-[#A1A1A6]">月訂產線較適合每月固定投放廣告的品牌。若 {company.trim() || "你的品牌"} 還沒有官網，或目前只需要單次製作，可以從單次買斷專案開始。</p>
+                <p className="m-0 text-[15px] text-[#A1A1A6]">月訂方案較適合每月固定需要網站更新與社群素材的品牌。若 {company.trim() || "你的品牌"} 還沒有官網，或目前只需要單次製作，可以從單次方案開始。</p>
               </div>
               <div className="flex flex-col gap-3 rounded-2xl border border-[#2B2827] bg-[#0E0E0E] p-6">
-                <span className="text-base font-black">單次買斷專案</span>
+                <span className="text-base font-black">單次方案</span>
                 <span className="text-sm text-[#A1A1A6]">不需簽季約，不含月費；報價皆為未稅（5% 營業稅另計）</span>
                 <div className="flex flex-wrap gap-2">
-                  {["AI 效能短片體驗包 NT$12,800 起", "品牌形象官網 NT$48,000 起", "客製系統與 Web App 開發"].map((t) => (
+                  {["單頁活動頁體驗 NT$18,800", "形象官網 NT$48,000 起", "進階官網 NT$88,000 起", "客製系統與 Web App 開發"].map((t) => (
                     <span key={t} className="rounded-full bg-[#221F1E] px-3 py-1.5 text-[13px] text-[#E7E5E4]">
                       {t}
                     </span>
                   ))}
                 </div>
-                <span className="text-sm text-[#C7C7CC]">在 LINE 告訴我們專案需求與預計時程，我們評估後回覆報價。官網上線後，若需要持續產出廣告素材，可再銜接月訂產線。</span>
+                <span className="text-sm text-[#C7C7CC]">在 LINE 告訴我們專案需求與預計時程，我們評估後回覆報價。官網上線後，若需要持續維護與產出社群素材，可再銜接月訂方案（NT$15,800 起）。</span>
                 <span className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
                   <Link href="/#work" className="font-bold text-white underline underline-offset-4">
                     看整合案例 →
@@ -417,7 +418,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
               </div>
               <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-16 items-center justify-between gap-3 rounded-2xl px-6 py-3 font-bold text-white transition hover:opacity-90" style={{ background: "#06C755" }}>
                 <span className="flex flex-col">
-                  <span className="text-base">加入官方 LINE，領取 AI 行銷案例集</span>
+                  <span className="text-base">加入官方 LINE，看更多官網與素材案例</span>
                   <span className="text-[13px] font-medium opacity-90">預算準備好時，隨時可以回來預約評估</span>
                 </span>
                 <span aria-hidden>→</span>

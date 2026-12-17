@@ -29,7 +29,7 @@ export function Showreel({ src, poster }: { src: string; poster: string }) {
 
   return (
     <div className="relative w-full overflow-hidden rounded-[20px] bg-black shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
-      <video ref={ref} className="block aspect-video h-auto w-full object-cover" src={src} poster={poster} muted loop autoPlay playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label="DCParty × DC Films 形象輪播影片（無聲）" />
+      <video ref={ref} className="block aspect-video h-auto w-full object-cover" src={src} poster={poster} muted loop autoPlay playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label="DCParty 作品輪播影片（無聲）" />
       <button
         type="button"
         onClick={toggle}

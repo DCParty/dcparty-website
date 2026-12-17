@@ -5,7 +5,7 @@ import { SiteNav } from "@/components/site/SiteNav";
 import { LEAD_SOURCES, PLAN_PARAMS } from "@/lib/assess";
 
 const title = "預約 15 分鐘免費評估";
-const description = "回答 5 個簡短問題，我們會先看過你的品牌與廣告現況，在 15 分鐘線上會議中建議適合的 AI 廣告與轉換產線方案。";
+const description = "回答 5 個簡短問題，我們會先看過你的官網與社群現況，在 15 分鐘線上會議中建議適合的官網與行銷素材方案。";
 
 export const metadata: Metadata = {
   title,
