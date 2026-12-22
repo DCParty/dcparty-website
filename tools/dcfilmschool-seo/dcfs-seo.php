@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DCFS SEO & Schema
  * Description: DC Film School 結構化資料（Organization / WebSite / Article / Breadcrumb）、sitemap 清理、meta description、舊站連結與分頁修正，以及導流到 DC Films 的文章內 CTA。
- * Version:     1.2.0
+ * Version:     1.2.1
  * Author:      DC Films
  *
  * 安裝：WordPress 後台「外掛 → 安裝外掛 → 上傳外掛」上傳 dcfs-seo.zip 並啟用。
@@ -647,7 +647,12 @@ add_action( 'template_redirect', function () {
 	if ( ! is_404() || empty( $_SERVER['REQUEST_URI'] ) ) {
 		return;
 	}
-	$id = dcfs_resolve_old_url( strtok( wp_unslash( $_SERVER['REQUEST_URI'] ), '?' ) );
+	$path = (string) strtok( wp_unslash( $_SERVER['REQUEST_URI'] ), '?' );
+	// 主機的 nginx 會先把 /article/標題 轉成 /標題/，所以只有一層的網址也當成舊標題來找
+	if ( preg_match( '#^/[^/]+/*$#', $path ) ) {
+		$path = '/article' . $path;
+	}
+	$id = dcfs_resolve_old_url( $path );
 	if ( $id ) {
 		wp_safe_redirect( get_permalink( $id ), 301 );
 		exit;
