@@ -1,3 +1,22 @@
+# dcfilmschool.com SEO 外掛（dcfs-seo）
+
+**目前版本：1.1.0**。安裝或更新：WordPress 後台「外掛 → 安裝外掛 → 上傳外掛」上傳 `dcfs-seo.zip`，出現「取代目前版本」時選取代。
+下面 2026-12-18 的檢查報告是第一版時寫的，其中 mu-plugins／SSH 安裝方式已不使用。
+
+## 1.1.0（2026-12-22）
+
+修正 1.0.0 的錯誤：
+- 精選圖片 alt 被補成檔名（`img-1778…`）→ 改補文章標題；已有人工 alt 的不動。內文圖片的 alt 外掛**不處理**，要人工填。
+- 帳號名稱仍可從 `/?author=1`、`/wp-json/wp/v2/users`、oEmbed 取得 → 三處都擋掉。
+
+新增：
+- 舊文 `og:image` 指向已失效的 `new.dcfilmschool.com` → 輸出時換成正式網域（資料庫沒有改動）。
+- 文章沒有 meta description 時，自動取內文開頭（Yoast 手動填寫的優先）。
+- 分類頁標題去掉英文「Archives」。
+- Google 字型 CSS 原本下載兩次 → 合併成一次。
+
+---
+
 # dcfilmschool.com SEO／結構化資料／導流 DC Films
 
 檢查日期：2026-12-18（看的是公開頁面：首頁、robots.txt、sitemap、一篇文章，另外看了 dcfilms.tv 首頁）

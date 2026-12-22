@@ -2,11 +2,11 @@
 /**
  * Plugin Name: DCFS SEO & Schema
  * Description: DC Film School 結構化資料（Organization / WebSite / Article / Breadcrumb）、sitemap 清理、圖片 alt 補齊，以及導流到 DC Films 的文章內 CTA。
- * Version:     1.0.0
+ * Version:     1.1.0
  * Author:      DC Films
  *
- * 安裝：上傳到 wp-content/mu-plugins/dcfs-seo.php（mu-plugins 資料夾不存在就自己建），不需啟用，立即生效。
- * 移除：刪掉這個檔案即可，不會留下任何資料庫設定。
+ * 安裝：WordPress 後台「外掛 → 安裝外掛 → 上傳外掛」上傳 dcfs-seo.zip 並啟用。
+ * 移除：在後台停用並刪除即可，不會留下任何資料庫設定。
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -281,24 +281,40 @@ add_filter( 'wpseo_robots_array', function ( $robots ) {
 	return $robots;
 } );
 
-// 作者頁導回首頁，避免用 ?author=1 列舉帳號
+// 作者頁導回首頁。優先序必須早於 WordPress 內建的 redirect_canonical（10），
+// 否則 ?author=1 會先被轉到 /author/帳號名稱/，帳號就從轉址網址洩漏了。
 add_action( 'template_redirect', function () {
-	if ( is_author() ) {
+	if ( is_author() || isset( $_GET['author'] ) ) {
 		wp_safe_redirect( home_url( '/' ), 301 );
 		exit;
 	}
+}, 1 );
+
+// REST API：未登入者不能讀使用者清單（/wp-json/wp/v2/users）。後台編輯器是登入狀態，不受影響。
+add_filter( 'rest_pre_dispatch', function ( $result, $server, $request ) {
+	if ( preg_match( '#^/wp/v2/users(/|$)#i', $request->get_route() ) && ! is_user_logged_in() ) {
+		return new WP_Error( 'rest_forbidden', 'Authentication required.', array( 'status' => 401 ) );
+	}
+	return $result;
+}, 10, 3 );
+
+// oEmbed 回應裡的作者網址同樣含帳號名稱
+add_filter( 'oembed_response_data', function ( $data ) {
+	$data['author_url'] = home_url( '/' );
+	return $data;
 } );
 
 /* =====================================================================
- * 3. 圖片 alt 補齊（只補空的，不覆蓋人工填寫的）
+ * 3. 精選圖片 alt：空白時補「文章標題」（人工填寫的不覆蓋）
+ * 只處理精選圖片。其他圖片沒有可靠的描述來源，維持空白，不拿檔名充數。
+ * 內文圖片不經過這個 filter，要在編輯器裡人工填寫。
  * ===================================================================== */
 
-add_filter( 'wp_get_attachment_image_attributes', function ( $attr, $attachment ) {
-	if ( empty( $attr['alt'] ) ) {
-		$parent = $attachment->post_parent ? get_the_title( $attachment->post_parent ) : '';
-		$attr['alt'] = $parent ? $parent : get_the_title( $attachment );
-	}
-	return $attr;
+add_filter( 'post_thumbnail_html', function ( $html, $post_id ) {
+	$title = esc_attr( wp_strip_all_tags( get_the_title( $post_id ) ) );
+	return preg_replace_callback( '/\salt=(["\'])\s*\1/', function () use ( $title ) {
+		return ' alt="' . $title . '"';
+	}, $html );
 }, 10, 2 );
 
 /* =====================================================================
@@ -369,3 +385,50 @@ document.addEventListener('click',function(e){
 </script>
 	<?php
 } );
+
+/* =====================================================================
+ * 5. 流量相關修正
+ * ===================================================================== */
+
+// 舊文的社群分享圖：Yoast 存的還是搬站時的測試網域（已連不上），FB／LINE 分享會沒有圖。
+// 圖檔在正式網域的同一路徑都在，所以只換網域。
+function dcfs_fix_staging_host( $url ) {
+	return is_string( $url ) ? preg_replace( '#^https?://new\.dcfilmschool\.com(?=/)#i', untrailingslashit( home_url() ), $url ) : $url;
+}
+add_filter( 'wpseo_opengraph_image', 'dcfs_fix_staging_host' );
+add_filter( 'wpseo_twitter_image', 'dcfs_fix_staging_host' );
+
+// meta description：文章沒有手動填寫時，取內文開頭，盡量斷在句尾。手動填寫的優先。
+function dcfs_auto_description( $post ) {
+	$text = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
+	$text = wp_strip_all_tags( strip_shortcodes( $text ) );
+	$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$text = trim( preg_replace( '/[\s\x{00A0}\x{3000}]+/u', ' ', $text ) );
+	if ( mb_strlen( $text ) <= 110 ) {
+		return $text;
+	}
+	$cut = mb_substr( $text, 0, 110 );
+	if ( preg_match( '/^.{50,}[。！？]/u', $cut, $m ) ) {
+		return $m[0];
+	}
+	return mb_substr( $cut, 0, 109 ) . '…';
+}
+add_filter( 'wpseo_metadesc', function ( $desc ) {
+	if ( trim( (string) $desc ) === '' && is_singular( 'post' ) ) {
+		return dcfs_auto_description( get_queried_object() );
+	}
+	return $desc;
+} );
+
+// 分類／標籤頁標題去掉 Yoast 預設範本的英文「Archives」
+function dcfs_strip_archives( $title ) {
+	return ( is_category() || is_tag() ) ? str_replace( ' Archives', '', (string) $title ) : $title;
+}
+add_filter( 'wpseo_title', 'dcfs_strip_archives' );
+add_filter( 'wpseo_opengraph_title', 'dcfs_strip_archives' );
+
+// Google 字型的 CSS 被載入兩次：佈景主題用 <link>（多了 ver 參數）和 style.css 的 @import 各一次。
+// 拿掉 ver 讓兩邊網址完全相同，瀏覽器就只下載一次。
+add_filter( 'style_loader_src', function ( $src, $handle ) {
+	return 'google-fonts' === $handle ? preg_replace( '/(?:&|&#038;|&amp;)ver=[^&]*$/', '', (string) $src ) : $src;
+}, 10, 2 );
