@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: DCFS SEO & Schema
- * Description: DC Film School 結構化資料（Organization / WebSite / Article / Breadcrumb）、sitemap 清理、圖片 alt 補齊，以及導流到 DC Films 的文章內 CTA。
- * Version:     1.1.0
+ * Description: DC Film School 結構化資料（Organization / WebSite / Article / Breadcrumb）、sitemap 清理、meta description、舊站連結與分頁修正，以及導流到 DC Films 的文章內 CTA。
+ * Version:     1.2.0
  * Author:      DC Films
  *
  * 安裝：WordPress 後台「外掛 → 安裝外掛 → 上傳外掛」上傳 dcfs-seo.zip 並啟用。
@@ -46,6 +46,48 @@ const DCFS_CTA_CATEGORIES = array(
 	'product-info',   // 器材使用鏡頭分析
 	'art-designing',  // 美術妝髮特效
 	'ai影像製作',      // AI影像製作（WordPress 存的是解碼後的 slug）
+);
+
+// 首頁文章列表每頁幾篇，必須和佈景主題實際顯示的數量一致（目前是 9）。
+// 佈景主題自己查文章、每頁 9 篇，但 WordPress 主查詢是每頁 10 篇，兩邊頁數不同，
+// 所以分頁列到第 53 頁，第 49 頁起卻是 404。日後改了佈景主題的篇數，這裡要一起改。
+const DCFS_HOME_PER_PAGE  = 9;
+
+// 舊站（/article/…、/preview/…）連結裡的標題，和現在的文章標題對不起來的，在這裡手動指定。
+// 左邊是舊標題，右邊是文章 ID。標題或網址代稱對得上的會自動找到，不用列。
+const DCFS_OLD_TITLES     = array(
+	'電影般的人像佈光怎麼打？認識輪廓光、負補光、林布蘭光' => 65, // 標題日後要改，先保留舊標題
+	'拍片都用哪些燈光設備？你不可不知的常用電影燈具' => 157, // 同上
+	'《黑暗騎士：黎明昇起》飛機真的解體？高空動作場面拍攝秘辛' => 105,
+	'拍出色彩飽滿的廣告作品，導演Camille Marotte展現創作通才的實力' => 127,
+	'《鋼鐵人》開啟漫威電影宇宙，幕後特效、道具製作大揭' => 132,
+	'〈Cellophane〉神祕符號構築前衛影像，碧玉御用MV導演大開創意腦洞' => 148,
+	'經典場景如何誕生？一窺《瘋狂亞洲富豪》、《一級玩家》的幕後巧思' => 166,
+	'解開電影中的酒、香菸、毒品之謎──實用幕後道具製作攻略' => 205,
+	'準備好起飛了嗎？4支機上安全宣導，創意結合電影元素' => 206,
+	'電影的色彩機密——《駭客任務》《刺激1995》中的用色意涵' => 211,
+	'女性用品廣告歌頌私密處，導演Kim Gehrig大膽突破想像框架' => 213,
+	'《八惡人》以70釐米大片幅底片，創造震撼的視覺饗宴' => 227,
+	'鬼才柯恩兄弟刻畫黑色喜劇——從《冰血暴》《險路勿近》解析創作風格' => 233,
+	'威肯MV〈Call Out My Name〉展現奇觀視覺，新秀導演Grant Singer橫行歐美樂壇' => 235,
+	'無人空拍機捕捉電影場景——《哈利波特》《007》《權力遊戲》運用大盤點' => 241,
+	'《玩命再劫》導演Edgar Wright潑灑色彩，MV〈Color〉重現復古歌舞風貌' => 258,
+	'《東方快車謀殺案》以真實列車場景，創造現代設計美學' => 263,
+	'追求優雅流暢質感，《絕美之城》《年輕教宗》鏡頭詩意動人' => 325,
+	'威肯MV〈False Alarm〉，《超狂亨利》導演Ilya Naishuller以POV呈現第一人稱暴力美學角——MV導演Ilya Naishuller以POV呈現第一人稱暴力鏡頭' => 342,
+	'「我」就是主角——MV導演Ilya Naishuller以POV呈現第一人稱暴力鏡頭' => 342,
+	'縮小版的荒涼末世——《銀翼殺手2049》以微型模型打造科幻之城' => 346,
+	'失戀之後只好動手術忘記你愛情哪有一定的公式王牌冤家' => 380,
+	'殺手沒有假期瘋狗綁票令意外導演Martin McDonagh四年一部電影' => 386,
+	'TALKS專欄楊川宏——談肖像攝影，畫面是來自攝影關係的成果' => 389,
+	'Behind the Scenes of the Cities —《樂來樂愛你》格里斐斯公園、《春光乍洩》伊瓜蘇瀑布、《星際效應》冰島' => 428,
+	'藝術電影中你不知道的光影故事——歐洲攝影大師 Christian Berger' => 443,
+);
+
+// dcfilms.tv 已不存在的舊網址 → 現在的網址
+const DCFS_DCFILMS_MOVED  = array(
+	'dc-films'       => 'https://dcfilms.tv/',
+	'about-dc-films' => 'https://dcfilms.tv/about',
 );
 
 /* =====================================================================
@@ -432,3 +474,182 @@ add_filter( 'wpseo_opengraph_title', 'dcfs_strip_archives' );
 add_filter( 'style_loader_src', function ( $src, $handle ) {
 	return 'google-fonts' === $handle ? preg_replace( '/(?:&|&#038;|&amp;)ver=[^&]*$/', '', (string) $src ) : $src;
 }, 10, 2 );
+
+/* =====================================================================
+ * 6. 頁面輸出修正（只改輸出的 HTML，不動資料庫裡的文章）
+ * ===================================================================== */
+
+// 整頁 HTML 的修正。任何一步失敗都保留原本的內容，不能讓頁面變空白。
+function dcfs_fix_page_html( $html ) {
+	if ( stripos( $html, '<html' ) === false ) {
+		return $html;
+	}
+
+	// 閱讀進度條被佈景主題印在 <!DOCTYPE> 前面，瀏覽器會改用怪異模式（quirks mode）排版。移到 <body> 裡。
+	if ( preg_match( '#^\s*(<div id="reading-progress"[^>]*>\s*</div>)\s*(?=<!DOCTYPE)#i', $html, $m ) ) {
+		$fixed = preg_replace_callback( '/<body\b[^>]*>/i', function ( $b ) use ( $m ) {
+			return $b[0] . "\n" . $m[1];
+		}, substr( $html, strlen( $m[0] ) ), 1, $count );
+		if ( null !== $fixed && 1 === $count ) {
+			$html = $fixed;
+		}
+	}
+
+	// 頁尾寫死的 https://dcparty.co 改成正式網址
+	$fixed = preg_replace( '#(\shref=["\'])https?://dcparty\.co/?(?=["\'])#i', '${1}https://www.dcparty.co/', $html );
+	return null === $fixed ? $html : $fixed;
+}
+add_action( 'wp', function () {
+	if ( ! is_admin() && ! is_feed() ) {
+		ob_start( 'dcfs_fix_page_html' );
+	}
+}, 0 );
+
+// 首頁分頁：主查詢的每頁篇數和佈景主題一致，分頁列出的每一頁才打得開
+add_action( 'pre_get_posts', function ( $query ) {
+	if ( ! is_admin() && $query->is_main_query() && $query->is_home() ) {
+		$query->set( 'posts_per_page', DCFS_HOME_PER_PAGE );
+	}
+} );
+
+/* =====================================================================
+ * 7. 舊站連結
+ * 舊站網址是 /article/文章標題。WordPress 只會用開頭猜文章，猜不到就是 404，
+ * 標題開頭相同的還會導到別篇。這裡改用完整標題去對。
+ * - 內文連結：輸出時直接換成現在的文章網址，不再多繞轉址
+ * - 外部網站或搜尋引擎帶進來的舊網址：301 到正確的文章
+ * ===================================================================== */
+
+// 只留文字和數字，標點、空白、全形半形、大小寫的差異都忽略
+function dcfs_normalize_title( $s ) {
+	if ( ! function_exists( 'mb_convert_kana' ) ) {
+		return ''; // 主機沒裝 mbstring 就不比對，連結維持原樣
+	}
+	$s = html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$s = mb_convert_encoding( $s, 'UTF-8', 'UTF-8' );
+	$s = mb_strtolower( mb_convert_kana( $s, 'as', 'UTF-8' ), 'UTF-8' );
+	return (string) preg_replace( '/[^\p{L}\p{N}]+/u', '', $s );
+}
+
+// 全站文章的標題與網址代稱索引（快取一天，文章有異動就重建）
+function dcfs_title_index() {
+	$index = get_transient( 'dcfs_title_index' );
+	if ( is_array( $index ) ) {
+		return $index;
+	}
+	global $wpdb;
+	$index = array( 'title' => array(), 'slug' => array() );
+	$rows  = $wpdb->get_results( "SELECT ID, post_title, post_name FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' ORDER BY ID ASC" );
+	foreach ( $rows as $row ) {
+		$title = dcfs_normalize_title( $row->post_title );
+		$slug  = dcfs_normalize_title( rawurldecode( $row->post_name ) );
+		if ( '' !== $title && ! isset( $index['title'][ $title ] ) ) {
+			$index['title'][ $title ] = (int) $row->ID;
+		}
+		if ( '' !== $slug && ! isset( $index['slug'][ $slug ] ) ) {
+			$index['slug'][ $slug ] = (int) $row->ID;
+		}
+	}
+	set_transient( 'dcfs_title_index', $index, DAY_IN_SECONDS );
+	return $index;
+}
+foreach ( array( 'save_post_post', 'deleted_post', 'trashed_post' ) as $dcfs_hook ) {
+	add_action( $dcfs_hook, function () {
+		delete_transient( 'dcfs_title_index' );
+	} );
+}
+
+// 舊網址 → 文章 ID；沒把握就回傳 0
+function dcfs_resolve_old_url( $url ) {
+	$path = html_entity_decode( (string) $url, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	for ( $i = 0; $i < 3 && preg_match( '/%[0-9a-f]{2}/i', $path ); $i++ ) {
+		$path = rawurldecode( $path ); // 部分舊連結被重複編碼過
+	}
+	$path = preg_replace( '/%[0-9a-f]?$/i', '', $path ); // 連結尾端被截斷，留下半個編碼字元
+	$path = preg_replace( '/[?#][a-z_]+=.*$/is', '', $path );
+	if ( ! preg_match( '#/(?:article|preview|backend/rainlab/blog/posts/update)/(?!.*/(?:article|preview)/)(.+)$#is', $path, $m ) ) {
+		return 0;
+	}
+	return dcfs_find_post_by_title( $m[1] );
+}
+
+// 標題（可以是舊標題，或只有前段）→ 文章 ID；沒把握就回傳 0
+function dcfs_find_post_by_title( $text ) {
+	$title = preg_replace( '/^延伸閱讀/u', '', dcfs_normalize_title( $text ) );
+	if ( '' === $title ) {
+		return 0;
+	}
+	$index = dcfs_title_index();
+	if ( isset( $index['title'][ $title ] ) ) {
+		return $index['title'][ $title ];
+	}
+	foreach ( DCFS_OLD_TITLES as $old => $id ) {
+		if ( dcfs_normalize_title( $old ) === $title ) {
+			return 'publish' === get_post_status( $id ) ? $id : 0;
+		}
+	}
+	if ( isset( $index['slug'][ $title ] ) ) {
+		return $index['slug'][ $title ];
+	}
+	// 連結被截斷，只剩標題前段：夠長、而且只有一篇符合才算
+	if ( mb_strlen( $title ) >= 8 ) {
+		$found = array();
+		foreach ( $index['title'] as $full => $id ) {
+			if ( 0 === strpos( (string) $full, $title ) ) {
+				$found[ $id ] = true;
+			}
+		}
+		if ( 1 === count( $found ) ) {
+			return key( $found );
+		}
+	}
+	return 0;
+}
+
+// 內文連結
+function dcfs_fix_links( $content ) {
+	if ( preg_match( '#/(?:article|preview|backend/rainlab)/#', $content ) ) {
+		$fixed = preg_replace_callback( '#(<a\b[^>]*?\shref=)(["\'])((?:https?://(?:www\.|new\.)?dcfilmschool\.com)?/(?:article|preview|backend/rainlab)/[^"\']*)\2([^>]*>)(.*?)</a>#is', function ( $m ) {
+			$id = dcfs_resolve_old_url( $m[3] );
+			if ( ! $id ) {
+				$id = dcfs_find_post_by_title( $m[5] ); // 網址壞了，但連結文字通常就是文章標題
+			}
+			if ( $id ) {
+				return $m[1] . '"' . esc_url( get_permalink( $id ) ) . '"' . $m[4] . $m[5] . '</a>';
+			}
+			// 誤貼成舊後台網址、原始網址已遺失的連結：保留文字，拿掉連結
+			return false !== strpos( $m[3], '/backend/rainlab/' ) ? $m[5] : $m[0];
+		}, $content );
+		$content = null === $fixed ? $content : $fixed;
+	}
+	if ( false !== strpos( $content, 'dcfilms.tv/' ) ) {
+		$fixed = preg_replace_callback( '#(\shref=["\'])https?://(?:www\.)?dcfilms\.tv/([a-z-]+)/?(?=["\'])#i', function ( $m ) {
+			$moved = DCFS_DCFILMS_MOVED;
+			return isset( $moved[ $m[2] ] ) ? $m[1] . $moved[ $m[2] ] : $m[0];
+		}, $content );
+		$content = null === $fixed ? $content : $fixed;
+	}
+	return $content;
+}
+
+// 內文的 <h1> 降成 <h2>：一頁只留文章標題一個 <h1>
+function dcfs_demote_h1( $content ) {
+	$fixed = preg_replace( '#<(/?)h1(?=[\s>])#i', '<$1h2', $content );
+	return null === $fixed ? $content : $fixed;
+}
+
+add_filter( 'the_content', function ( $content ) {
+	return 'post' === get_post_type() ? dcfs_demote_h1( dcfs_fix_links( $content ) ) : $content;
+}, 18 );
+
+// 從外面連進來的舊網址。要早於 WordPress 內建的 redirect_canonical（10），否則會先被猜到別篇。
+add_action( 'template_redirect', function () {
+	if ( ! is_404() || empty( $_SERVER['REQUEST_URI'] ) ) {
+		return;
+	}
+	$id = dcfs_resolve_old_url( strtok( wp_unslash( $_SERVER['REQUEST_URI'] ), '?' ) );
+	if ( $id ) {
+		wp_safe_redirect( get_permalink( $id ), 301 );
+		exit;
+	}
+}, 5 );
