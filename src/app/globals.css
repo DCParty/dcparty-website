@@ -19,6 +19,8 @@
   --color-brand-gray: #3e3a39;
   --color-brand-red: #da3915;
   --color-brand-red-hover: #b82d0e;
+  /* 小字用：深色底改用 brand-red-text（≥5.4:1），米色底改用 brand-red-hover（5.4:1）；brand-red 直接當小字不足 AA */
+  --color-brand-red-text: #e47057;
   --color-brand-white: #ffffff;
   --color-ui-card: #0e0e0e;
   --color-ui-elevated: #141211;

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BUDGETS, PAINS, PLAN_LABELS, TIERS, TIMINGS, routeLead, type BudgetId, type LeadLevel, type LeadSource, type PainId, type PlanParam, type TierId, type TimingId } from "@/lib/assess";
+import { BUDGETS, ONE_TIME_OPTIONS, PAINS, PLAN_LABELS, TIERS, TIMINGS, routeLead, type BudgetId, type LeadLevel, type LeadSource, type PainId, type PlanParam, type TierId, type TimingId } from "@/lib/assess";
 import { trackLead, trackSchedule } from "@/lib/analytics";
 import { ACCENT, ACCENT_TEXT, CONTACT_EMAIL, LEGAL_ENTITY_NAME, LINE_URL } from "@/lib/site-config";
 import { CheckIcon } from "@/components/site/ui";
@@ -97,6 +97,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
   const [budget, setBudget] = useState<BudgetId | null>(null);
   const [pains, setPains] = useState<PainId[]>([]);
   const [tier, setTier] = useState<TierId | null>(preTier);
+  const [oneTime, setOneTime] = useState<LeadSource | null>(source ?? null);
   const [timing, setTiming] = useState<TimingId | null>(null);
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
@@ -112,6 +113,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
     if (step === 2 && !budget) return "請先完成這一題再繼續";
     if (step === 3 && pains.length === 0) return "請至少選擇一個痛點";
     if (step === 4 && !tier) return "請先完成這一題再繼續";
+    if (step === 4 && tier === "tier_D" && !oneTime) return "請選擇想洽詢的單次方案";
     if (step === 5 && !timing) return "請先完成這一題再繼續";
     if (step === 5 && !consent) return "請先勾選同意隱私權政策，才能送出";
     return "";
@@ -119,13 +121,14 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
 
   const submit = async () => {
     if (!budget || !tier || !timing) return;
+    const picked = tier === "tier_D" ? (oneTime ?? undefined) : undefined;
     setSending(true);
     setApiError("");
     try {
       const res = await fetch("/api/assess", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, company, email, contact, url, budget, pains, tier, timing, consent, plan, source, website: honeypot }),
+        body: JSON.stringify({ name, company, email, contact, url, budget, pains, tier, timing, consent, plan, source: picked, entry: source, website: honeypot }),
       });
       const data = (await res.json().catch(() => ({}))) as Partial<Result> & { error?: string };
       if (!res.ok || !data.level) {
@@ -133,7 +136,7 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
         return;
       }
       // 以伺服器判斷為準；前端規則相同，僅作保險
-      const local = routeLead({ tier, budget, timing, source });
+      const local = routeLead({ tier, budget, timing, source: picked });
       const r: Result = { level: data.level, showCalendar: data.showCalendar ?? local.showCalendar };
       setResult(r);
       trackLead(r.level);
@@ -159,9 +162,9 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
   const meetingList =
     tier !== "tier_D"
       ? ["對你目前官網與社群素材的初步觀察", "符合需求的月訂方案建議", "季約排程與預計啟動時間"]
-      : source === "website" || source === "website_pro"
+      : oneTime === "website" || oneTime === "website_pro"
         ? ["確認網站頁數與功能範圍", "建議的頁面架構與上線時程", "報價與素材準備清單"]
-        : source === "pilot"
+        : oneTime === "pilot"
           ? ["確認活動目的與導流方式", "建議的頁面架構與轉換文案方向", "交期排程與轉季約折抵說明"]
           : ["釐清專案範圍與優先順序", "建議的開發方式與時程", "後續報價流程說明"];
   const calUrl = result?.level === "D" ? calendlyProjectUrl || calendlyUrl : calendlyUrl;
@@ -276,6 +279,20 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                         </Radio>
                       ))}
                     </div>
+                    {tier === "tier_D" && (
+                      <div className="dc-pop flex flex-col gap-3 pt-2">
+                        <h3 id="one-time-q" className="m-0 text-lg font-bold">
+                          想洽詢哪一種單次方案？
+                        </h3>
+                        <div role="radiogroup" aria-labelledby="one-time-q" className="grid gap-2 sm:grid-cols-2">
+                          {ONE_TIME_OPTIONS.map((o) => (
+                            <Radio key={o.id} on={oneTime === o.id} onClick={() => setOneTime(o.id)}>
+                              {o.label}
+                            </Radio>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </>
                 )}
                 {step === 5 && (

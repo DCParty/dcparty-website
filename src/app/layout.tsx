@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
 import { MetaPixel } from "@/components/MetaPixel";
+import { DEFAULT_OG_IMAGE } from "@/lib/page-metadata";
 import { CONTACT_EMAIL, LEGAL_ENTITY_NAME } from "@/lib/site-config";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-21SELK56GY";
@@ -11,7 +12,7 @@ const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 const siteName = "DCParty";
 const siteTitle = `${siteName} — 品牌官網設計與每月行銷素材`;
 const siteDesc =
-  "DCParty 品牌官網與行銷素材設計團隊：形象官網建置與維護、活動頁、廣告與社群視覺（含貼文文案與排程發布）、社群短影音。季約制固定月費、每月準時交付，月費 NT$15,800 起（未稅）。";
+  "DCParty 台北品牌官網與行銷素材設計團隊：形象官網建置與維護、活動頁設計、社群視覺包月（含貼文文案與排程發布）、社群短影音。季約制固定月費，NT$15,800 起（未稅）。";
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
@@ -21,16 +22,18 @@ export const metadata: Metadata = {
   title: { default: siteTitle, template: `%s | ${siteName}` },
   description: siteDesc,
   keywords: [
-    "官網設計",
-    "形象官網",
-    "網站維護",
-    "活動頁",
-    "Landing Page",
-    "社群視覺設計",
-    "廣告素材",
-    "社群短影音",
-    "月訂服務",
     "DCParty",
+    "品牌官網設計",
+    "形象官網建置",
+    "行銷素材設計",
+    "社群視覺包月",
+    "活動頁設計",
+    "Landing Page 設計",
+    "企業網站製作費用",
+    "官網維護費用",
+    "網頁設計月費",
+    "社群貼文代操",
+    "台北網站設計公司",
   ],
   openGraph: {
     type: "website",
@@ -41,7 +44,7 @@ export const metadata: Metadata = {
     description: siteDesc,
     images: [
       {
-        url: "https://res.cloudinary.com/dkfbkya8e/image/upload/f_auto,q_auto/dcparty/works/mupeng-co.png",
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
         alt: siteTitle,
@@ -52,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDesc,
-    images: ["https://res.cloudinary.com/dkfbkya8e/image/upload/f_auto,q_auto/dcparty/works/mupeng-co.png"],
+    images: [DEFAULT_OG_IMAGE],
   },
   robots: {
     index: true,

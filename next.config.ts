@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
       { source: "/services", destination: "/#engines", statusCode: 301 },
       { source: "/services/:path*", destination: "/#engines", statusCode: 301 },
       { source: "/portfolio", destination: "/#work", statusCode: 301 },
+      // 案例只有單頁（/works/[slug]），沒有列表頁；列表就是首頁的案例區塊
+      { source: "/works", destination: "/#work", statusCode: 301 },
     ];
   },
 };

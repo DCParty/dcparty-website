@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { notFound } from "next/navigation";
 import { getBlogPostBySlug, getAllBlogSlugs } from "@/lib/notion";
 import { redirectToCanonicalSlug } from "@/lib/canonical-slug";
+import { pageMetadata } from "@/lib/page-metadata";
 import { NotionBlockRenderer } from "@/components/NotionBlockRenderer";
 import { ArrowLeft, Tag } from "lucide-react";
 
@@ -14,10 +15,6 @@ export const revalidate = 3600;
 
 type Props = { params: Promise<{ slug: string }> };
 
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
-
 export async function generateStaticParams() {
   const slugs = await getAllBlogSlugs();
   return slugs.map((slug: string) => ({ slug }));
@@ -26,23 +23,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
-  if (!post) return { title: "文章不存在 | DCParty" };
-  const title = `${post.title} | DCParty 部落格`;
-  const desc = post.excerpt || undefined;
-  const url = baseUrl ? `${baseUrl}/blog/${post.slug}` : undefined;
-  return {
-    title,
-    description: desc,
-    openGraph: {
-      title,
-      description: desc,
-      url,
-      type: "article",
-      ...(post.coverImage && { images: [post.coverImage] }),
-    },
-    twitter: { card: "summary_large_image", title, description: desc },
-    alternates: url ? { canonical: url } : undefined,
-  };
+  if (!post) return { title: "文章不存在" };
+  return pageMetadata({
+    title: post.title,
+    description: post.excerpt || undefined,
+    path: `/blog/${post.slug}`,
+    image: post.coverImage || undefined,
+    type: "article",
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -61,7 +49,7 @@ export default async function BlogPostPage({ params }: Props) {
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-[104px] sm:pb-14 sm:pt-[112px]">
         <Link
           href="/blog"
-          className="mb-8 inline-flex min-h-11 items-center gap-2 text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
+          className="mb-8 inline-flex min-h-11 items-center gap-2 text-neutral-400 hover:text-brand-red-text transition-colors text-sm font-medium"
         >
           <ArrowLeft className="w-4 h-4" />
           返回部落格
@@ -82,7 +70,7 @@ export default async function BlogPostPage({ params }: Props) {
         )}
 
         {post.category && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DA3915]/20 text-[#DA3915] px-3 py-1 text-xs font-bold tracking-wide mb-6">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DA3915]/20 text-brand-red-text px-3 py-1 text-xs font-bold tracking-wide mb-6">
             <Tag className="w-3 h-3" />
             {post.category}
           </span>
@@ -107,7 +95,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-[#DA3915] hover:underline font-medium text-sm"
+            className="inline-flex items-center gap-2 text-brand-red-text hover:underline font-medium text-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             回部落格列表

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { DarkShell } from "@/components/site/ui";
 import { SiteNav } from "@/components/site/SiteNav";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { pageMetadata } from "@/lib/page-metadata";
 import { COMPANY_ADDRESS, CONTACT_EMAIL, LEGAL_ENTITY_NAME, SITE_URL } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "隱私權政策",
   description: "DCParty（迪斯夢想股份有限公司）依《個人資料保護法》說明本網站如何蒐集、處理及利用您的個人資料。",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const UPDATED = "2026 年 12 月";
 const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "");

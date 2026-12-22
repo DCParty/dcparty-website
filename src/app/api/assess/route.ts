@@ -3,6 +3,7 @@ import { Client } from "@notionhq/client";
 import {
   BUDGETS,
   LEAD_SOURCES,
+  ONE_TIME_OPTIONS,
   PAINS,
   PLAN_LABELS,
   PLAN_PARAMS,
@@ -31,7 +32,17 @@ type Lead = {
   tier: string;
   timing: string;
   plan?: PlanParam;
+  /** 選了單次方案時，表單裡勾的項目（決定分級標記） */
   source?: LeadSource;
+  /** 從定價頁哪個按鈕進來（只做備註） */
+  entry?: LeadSource;
+};
+
+const ENTRY_LABELS: Record<LeadSource, string> = {
+  website: "定價頁「預約官網建置評估」",
+  website_pro: "定價頁「預約進階官網評估」",
+  pilot: "定價頁「預約活動頁體驗」",
+  project: "定價頁「預約獨立專案諮詢」",
 };
 
 const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
@@ -47,10 +58,8 @@ function summary(lead: Lead, route: LeadRoute): string {
     `Q4 預算門檻：${labelOf(TIERS, lead.tier)}（${lead.tier}）`,
     `Q5 啟動時間：${labelOf(TIMINGS, lead.timing)}（${lead.timing}）`,
     lead.plan ? `從定價頁點選：${PLAN_LABELS[lead.plan]}` : "",
-    lead.source === "website" ? "入口：定價頁「預約官網建置評估」（形象官網 48k 起）" : "",
-    lead.source === "website_pro" ? "入口：定價頁「預約進階官網評估」（88k 起）" : "",
-    lead.source === "pilot" ? "入口：定價頁「預約活動頁體驗」（18.8k）" : "",
-    lead.source === "project" ? "入口：定價頁「預約獨立專案諮詢」" : "",
+    lead.tier === "tier_D" && lead.source ? `單次方案項目：${labelOf(ONE_TIME_OPTIONS, lead.source)}` : "",
+    lead.entry ? `入口：${ENTRY_LABELS[lead.entry]}` : "",
     `下一步：${route.showCalendar ? "已顯示 Calendly 預約" : "未顯示預約，存入名單庫培育"}`,
   ]
     .filter(Boolean)
@@ -150,6 +159,7 @@ export async function POST(request: Request) {
     timing: String(body.timing ?? ""),
     plan,
     source: LEAD_SOURCES.find((s) => s === body.source),
+    entry: LEAD_SOURCES.find((s) => s === body.entry),
   };
 
   if (!lead.name || !lead.company || !lead.contact || !lead.url) {

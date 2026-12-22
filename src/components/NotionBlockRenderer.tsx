@@ -38,7 +38,7 @@ function getRichText(block: NotionBlock): RichTextItem[] {
 function renderRichText(items: RichTextItem[]) {
   return items.map((item, i) => {
     let el: React.ReactNode = item.plain_text;
-    if (item.href) el = <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-[#DA3915] underline hover:no-underline">{el}</a>;
+    if (item.href) el = <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-brand-red-text underline hover:no-underline">{el}</a>;
     if (item.annotations?.code) el = <code className="rounded bg-neutral-800 px-1.5 py-0.5 text-sm font-mono">{el}</code>;
     if (item.annotations?.bold) el = <strong>{el}</strong>;
     if (item.annotations?.italic) el = <em>{el}</em>;

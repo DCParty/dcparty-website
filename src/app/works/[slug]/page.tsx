@@ -4,14 +4,11 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { notFound } from "next/navigation";
 import { getWorkBySlug, getAllWorkSlugs } from "@/lib/notion";
 import { redirectToCanonicalSlug } from "@/lib/canonical-slug";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getGitHubRepoDetail, getDCPartyGitHubRepos } from "@/lib/github";
 import { ArrowLeft, ExternalLink, Target, Lightbulb, TrendingUp, Star, Tag } from "lucide-react";
 
 export const revalidate = 3600;
-
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,39 +29,27 @@ export async function generateMetadata({ params }: Props) {
   if (slug.startsWith("github-")) {
     const repoName = slug.replace("github-", "");
     const repo = await getGitHubRepoDetail(repoName);
-    if (!repo) return { title: "專案 | DCParty" };
-    const title = `${repo.title} | DCParty 開源專案`;
-    return {
-      title,
+    if (!repo) return { title: "專案不存在" };
+    return pageMetadata({
+      title: `${repo.title}｜開源專案`,
       description: repo.description || `${repo.language} · ${repo.title}`,
-      alternates: { canonical: `/works/${slug}` },
-      openGraph: {
-        title,
-        description: repo.description,
-        url: baseUrl ? `${baseUrl}/works/${slug}` : undefined,
-        images: [repo.image],
-      },
-    };
+      path: `/works/${slug}`,
+      image: repo.image,
+    });
   }
 
   const work = await getWorkBySlug(slug);
-  if (!work) return { title: "案例 | DCParty" };
-  const title = `${work.title} | DCParty 案例分析`;
+  if (!work) return { title: "案例不存在" };
   const desc =
     work.challenge || work.solution || work.result
       ? [work.challenge, work.solution, work.result].filter(Boolean).join(" ").slice(0, 160) + "…"
-      : `${work.category} · ${work.title}`;
-  return {
-    title,
+      : work.description || `${work.category} · ${work.title}`;
+  return pageMetadata({
+    title: `${work.title}｜${work.category ? `${work.category}案例` : "案例分析"}`,
     description: desc,
-    alternates: { canonical: `/works/${work.slug}` },
-    openGraph: {
-      title,
-      description: desc,
-      url: baseUrl ? `${baseUrl}/works/${work.slug}` : undefined,
-      ...(work.image && { images: [work.image] }),
-    },
-  };
+    path: `/works/${work.slug}`,
+    image: work.image || undefined,
+  });
 }
 
 export default async function WorkCasePage({ params }: Props) {
@@ -83,13 +68,13 @@ export default async function WorkCasePage({ params }: Props) {
         <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-[104px] sm:pb-16 sm:pt-[112px]">
           <Link
             href="/#work"
-            className="mb-8 inline-flex min-h-11 items-center gap-2 text-stone-500 dark:text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
+            className="mb-8 inline-flex min-h-11 items-center gap-2 text-stone-500 dark:text-neutral-400 hover:text-brand-red-hover dark:hover:text-brand-red-text transition-colors text-sm font-medium"
           >
             <ArrowLeft className="w-4 h-4" />
             返回精選案例
           </Link>
           <div className="mb-8">
-            <span className="text-xs font-bold text-[#DA3915] uppercase tracking-widest">
+            <span className="text-xs font-bold text-brand-red-hover dark:text-brand-red-text uppercase tracking-widest">
               {repo.language || "開源"}
             </span>
             <h1 className="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight mt-2">
@@ -171,13 +156,13 @@ export default async function WorkCasePage({ params }: Props) {
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-[104px] sm:pb-16 sm:pt-[112px]">
         <Link
           href="/#work"
-          className="mb-8 inline-flex min-h-11 items-center gap-2 text-stone-500 dark:text-neutral-400 hover:text-[#DA3915] transition-colors text-sm font-medium"
+          className="mb-8 inline-flex min-h-11 items-center gap-2 text-stone-500 dark:text-neutral-400 hover:text-brand-red-hover dark:hover:text-brand-red-text transition-colors text-sm font-medium"
         >
           <ArrowLeft className="w-4 h-4" />
           返回精選案例
         </Link>
         <div className="mb-8">
-          <span className="text-xs font-bold text-[#DA3915] uppercase tracking-widest">
+          <span className="text-xs font-bold text-brand-red-hover dark:text-brand-red-text uppercase tracking-widest">
             {work.category || "案例"}
           </span>
           <h1 className="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight mt-2">
@@ -233,8 +218,8 @@ export default async function WorkCasePage({ params }: Props) {
         )}
 
         {!hasStory && (
-          <p className="text-stone-400 dark:text-neutral-500 font-light mb-12">
-            此案例的詳細過程說明將於日後補上，歡迎與我們聯繫了解更多。
+          <p className="text-stone-600 dark:text-neutral-300 leading-relaxed mb-12">
+            {work.description || "此案例的詳細過程說明將於日後補上，歡迎與我們聯繫了解更多。"}
           </p>
         )}
 

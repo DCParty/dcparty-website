@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { ACCENT, ACCENT_TEXT, FONT_EN } from "@/lib/site-config";
-import { CheckIcon, SectionHead } from "@/components/site/ui";
+import { AnchorAlias, CheckIcon, SectionHead } from "@/components/site/ui";
 import { INDUSTRIES, INDUSTRY_ORDER, type Industry } from "./data";
 
 type IndustryKey = (typeof INDUSTRY_ORDER)[number];
@@ -224,9 +224,9 @@ const ENGINES = [
   {
     n: "01",
     tag: "官網",
-    title: "品牌官網與活動頁",
+    title: "品牌官網與活動頁設計",
     en: "Website & Landing Page",
-    desc: "官網是品牌的門面，活動頁接住廣告流量。行動版優先排版，直接串接預約表單或 LINE 官方帳號，並埋好 GA4 與 Meta Pixel。",
+    desc: "官網是品牌的門面，活動頁接住廣告流量。企業官網與 Landing Page 設計都以行動版優先，直接串接預約表單或 LINE 官方帳號，並埋好 GA4 與 Meta Pixel。",
     chips: ["形象官網建置", "檔期活動頁", "預約表單／LINE 導流", "GA4／Pixel 埋設", "每月內容更新與健檢"],
   },
   {
@@ -234,7 +234,7 @@ const ENGINES = [
     tag: "視覺",
     title: "廣告與社群視覺",
     en: "Ads & Social",
-    desc: "同一套品牌視覺延展成廣告圖、貼文、限動與輪播，附上貼文文案並代為排程發布。",
+    desc: "社群視覺包月，每月固定張數：同一套品牌視覺延展成廣告圖、貼文、限動與輪播，附上貼文文案並代為排程發布。",
     chips: ["靜態廣告圖", "IG／FB 貼文與輪播", "限時動態", "貼文文案＋排程發布"],
   },
   {
@@ -290,6 +290,7 @@ export function EnginesSection() {
 
   return (
     <section id="engines" className="scroll-mt-20 lg:scroll-mt-24 border-t border-[#221F1E]">
+      <AnchorAlias id="services" />
       <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-6 py-24 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead

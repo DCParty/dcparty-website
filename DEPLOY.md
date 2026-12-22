@@ -87,15 +87,15 @@ Q4 選項在畫面上依序顯示為 A、B、C、D，對應內部代碼 `tier_A`
 
 | 條件 | 標記 | 結果頁 |
 |------|------|--------|
-| Q4 為 `tier_D`，且從 `/assess?type=website`（形象官網）或 `?type=website_pro`（進階官網）進入 | `[官網建置詢價]` | 顯示 Calendly |
-| Q4 為 `tier_D`，且從 `/assess?type=pilot`（單頁活動頁體驗）進入 | `[活動頁體驗詢價]` | 顯示 Calendly |
-| 其他 `tier_D`（含 `type=project`） | `[獨立專案詢價]` | 顯示 Calendly |
+| Q4 為 `tier_D`，追問「想洽詢哪一種單次方案」選形象官網或進階官網 | `[官網建置詢價]` | 顯示 Calendly |
+| Q4 為 `tier_D`，追問選單頁活動頁體驗 | `[活動頁體驗詢價]` | 顯示 Calendly |
+| Q4 為 `tier_D`，追問選客製系統／其他專案 | `[獨立專案詢價]` | 顯示 Calendly |
 | Q4 為 `tier_C` | `[低預算分流]` | 不顯示 Calendly，改導 LINE 與 hello@dcparty.co |
 | Q4 為 `tier_A`／`tier_B`，且 Q2 選 opt_1 或 opt_2 | `[B級待評估名單]` | 顯示 Calendly |
 | Q4 為 `tier_A`／`tier_B`，Q2 選 opt_4～opt_6，且 Q5 選 time_1／time_2 | `[S級熱單]` | 顯示 Calendly＋優先通知 |
 | 其餘 `tier_A`／`tier_B` | `[A級合格名單]` | 顯示 Calendly |
 
-URL 預選：`?type=website`、`?type=website_pro`、`?type=pilot`、`?type=project` → `tier_D`；`?plan=starter`、`?plan=growth`、`?plan=scale` → `tier_A`；`?plan=flagship` → `tier_B`。方案與入口都會寫進名單備註。
+URL 預選：`?type=website`、`?type=website_pro`、`?type=pilot`、`?type=project` → `tier_D` 並預選對應的單次方案項目；`?plan=starter`、`?plan=growth`、`?plan=scale` → `tier_A`；`?plan=flagship` → `tier_B`。方案、單次方案項目與入口都會寫進名單備註。
 
 ### 追蹤事件
 
@@ -143,9 +143,9 @@ URL 預選：`?type=website`、`?type=website_pro`、`?type=pilot`、`?type=proj
 
 1. 首頁各區塊正常顯示：Hero、三大引擎互動示範、整合案例、比較表、合作流程、定價（含方案配對與交付單位說明）、FAQ。
 2. 到 `/assess` 走完一次（可用自己的資料），確認：Notion 名單庫新增一筆、標題帶分級標記；webhook 收到通知；結果頁出現 Calendly。
-3. 到 `/assess?type=website`、`/assess?type=website_pro`、`/assess?type=pilot`、`/assess?type=project`，確認第 4 題都已預選「單次方案」，送出後分別標記為 `[官網建置詢價]`、`[官網建置詢價]`、`[活動頁體驗詢價]`、`[獨立專案詢價]`；`?plan=starter`／`growth`／`scale` 預選 A、`?plan=flagship` 預選 B。
+3. 到 `/assess?type=website`、`/assess?type=website_pro`、`/assess?type=pilot`、`/assess?type=project`，確認第 4 題都已預選「單次方案」與對應項目（直接開 `/assess` 選單次方案時，必須先選項目才能下一步），送出後分別標記為 `[官網建置詢價]`、`[官網建置詢價]`、`[活動頁體驗詢價]`、`[獨立專案詢價]`；`?plan=starter`／`growth`／`scale` 預選 A、`?plan=flagship` 預選 B。
 4. 不勾同意框時無法送出；`/privacy` 可正常開啟。
-5. 舊網址回 301：`/subscribe` → `/#pricing`、`/services`（含子頁）→ `/#engines`、`/portfolio` → `/#work`、`/about`、`/contact`、`/projects/*` → `/`。
+5. 舊網址回 301：`/subscribe` → `/#pricing`、`/services`（含子頁）→ `/#engines`、`/portfolio`、`/works` → `/#work`、`/about`、`/contact`、`/projects/*` → `/`。
 6. GA4 即時報表與 Meta 事件管理工具可看到 `Lead`；完成一次 Calendly 預約後可看到 `Schedule`。
 7. 確認 `https://你的網域/api/notion-debug` 回傳 404（表示正式環境已關閉除錯）。
 
