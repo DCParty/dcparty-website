@@ -33,11 +33,10 @@ export function FaqSection() {
                     </span>
                   </button>
                 </h3>
-                {isOpen && (
-                  <p id={`faq-${i}`} className="dc-pop m-0 pb-[22px] text-base text-[#A1A1A6]">
-                    {f.a}
-                  </p>
-                )}
+                {/* 收合時仍輸出在 HTML（只是隱藏），搜尋引擎才讀得到全部答案 */}
+                <p id={`faq-${i}`} hidden={!isOpen} className="dc-pop m-0 pb-[22px] text-base text-[#A1A1A6]">
+                  {f.a}
+                </p>
               </div>
             );
           })}

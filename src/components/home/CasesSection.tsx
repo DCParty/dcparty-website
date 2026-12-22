@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ACCENT } from "@/lib/site-config";
-import { SectionHead } from "@/components/site/ui";
+import { AnchorAlias, SectionHead } from "@/components/site/ui";
 import type { WorkItem } from "@/lib/types";
 
 type Media = { tab: string; src: string; kind: "image" | "video"; ratio: string };
@@ -135,6 +135,7 @@ export function CasesSection({ works }: { works: WorkItem[] }) {
   if (!works.length) return null;
   return (
     <section id="work" className="scroll-mt-20 border-t border-[#221F1E] lg:scroll-mt-24">
+      <AnchorAlias id="cases" />
       <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-6 py-24 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <SectionHead eyebrow="整合型實戰案例" title="一個品牌，從官網到每月素材。" />

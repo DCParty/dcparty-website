@@ -48,6 +48,14 @@ export type LeadLevel = "S" | "A" | "B" | "C" | "D";
 export const LEAD_SOURCES = ["website", "website_pro", "pilot", "project"] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
+/** 選了「單次方案」後的追問：想洽詢哪一種。從定價頁按鈕進來時已預選；直接開 /assess 的人在這裡選，名單才分得對 */
+export const ONE_TIME_OPTIONS: { id: LeadSource; label: string }[] = [
+  { id: "website", label: "形象官網（NT$48,000 起，5 頁以內）" },
+  { id: "website_pro", label: "進階官網（NT$88,000 起，10 頁以內＋自行上稿後台）" },
+  { id: "pilot", label: "單頁活動頁體驗（NT$18,800，每品牌限購一次）" },
+  { id: "project", label: "客製系統、Web App 或其他專案（另行報價）" },
+];
+
 export type LeadRoute = {
   level: LeadLevel;
   /** 後端名單標記，寫進 Notion 與通知 */
@@ -64,9 +72,9 @@ const SOON: readonly TimingId[] = ["time_1", "time_2"];
 
 /**
  * 分流規則（規格書 v2.0）：
- * - tier_D ＋ 從 ?type=website／website_pro 進入 → [官網建置詢價]，顯示預約
- * - tier_D ＋ 從 ?type=pilot 進入 → [活動頁體驗詢價]，顯示預約
- * - 其他 tier_D → [獨立專案詢價]，顯示預約
+ * - tier_D ＋ 項目選 website／website_pro → [官網建置詢價]，顯示預約
+ * - tier_D ＋ 項目選 pilot → [活動頁體驗詢價]，顯示預約
+ * - tier_D ＋ 項目選 project（或沒帶項目）→ [獨立專案詢價]，顯示預約
  * - tier_C → [低預算分流]，不顯示預約
  * - tier_A／B ＋ opt_1／opt_2 → [B級待評估名單]，仍顯示預約
  * - tier_A／B ＋ opt_4–6 ＋ time_1／2 → [S級熱單]，顯示預約並立即推播

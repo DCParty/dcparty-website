@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import { AssessForm } from "@/components/assess/AssessForm";
 import { DarkShell } from "@/components/site/ui";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteNav } from "@/components/site/SiteNav";
 import { LEAD_SOURCES, PLAN_PARAMS } from "@/lib/assess";
+import { pageMetadata } from "@/lib/page-metadata";
 
-const title = "預約 15 分鐘免費評估";
-const description = "回答 5 個簡短問題，我們會先看過你的官網與社群現況，在 15 分鐘線上會議中建議適合的官網與行銷素材方案。";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/assess" },
-  openGraph: { title: `${title} | DCParty`, description, url: "/assess" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "預約 15 分鐘免費評估",
+  description: "回答 5 個簡短問題，我們會先看過你的官網與社群現況，在 15 分鐘線上會議中建議適合的官網與行銷素材方案。",
+  path: "/assess",
+});
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -28,6 +26,7 @@ export default async function AssessPage({ searchParams }: Props) {
       <main>
         <AssessForm source={type} plan={plan} calendlyUrl={process.env.CALENDLY_URL || ""} calendlyProjectUrl={process.env.CALENDLY_PROJECT_URL || ""} />
       </main>
+      <SiteFooter minimal />
     </DarkShell>
   );
 }

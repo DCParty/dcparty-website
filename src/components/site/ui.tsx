@@ -18,6 +18,11 @@ export function SectionHead({ eyebrow, title, children }: { eyebrow: string; tit
   );
 }
 
+/** 舊版首頁用過的錨點（/#cases、/#services、/#contact）。放在現在對應區塊的最上方，舊連結才會捲到正確位置 */
+export function AnchorAlias({ id }: { id: string }) {
+  return <span id={id} aria-hidden className="block h-0 scroll-mt-20 lg:scroll-mt-24" />;
+}
+
 export function CheckIcon({ size = 14, className = "" }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
