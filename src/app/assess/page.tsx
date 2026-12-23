@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteNav } from "@/components/site/SiteNav";
 import { LEAD_SOURCES, PLAN_PARAMS } from "@/lib/assess";
 import { pageMetadata } from "@/lib/page-metadata";
+import { DEFAULT_CALENDLY_URL } from "@/lib/site-config";
 
 export const metadata: Metadata = pageMetadata({
   title: "預約 15 分鐘免費評估",
@@ -24,7 +25,7 @@ export default async function AssessPage({ searchParams }: Props) {
     <DarkShell>
       <SiteNav minimal />
       <main>
-        <AssessForm source={type} plan={plan} calendlyUrl={process.env.CALENDLY_URL || ""} calendlyProjectUrl={process.env.CALENDLY_PROJECT_URL || ""} />
+        <AssessForm source={type} plan={plan} calendlyUrl={process.env.CALENDLY_URL || DEFAULT_CALENDLY_URL} calendlyProjectUrl={process.env.CALENDLY_PROJECT_URL || ""} />
       </main>
       <SiteFooter minimal />
     </DarkShell>
