@@ -1,6 +1,8 @@
 /** 全站共用的聯絡資訊與品牌字樣。聯絡信箱統一用 hello@，不再從 Notion 讀取，避免 CMS 舊值蓋掉。 */
 export const CONTACT_EMAIL = "hello@dcparty.co";
 export const LINE_URL = "https://line.me/ti/p/@936qaahz";
+/** 15 分鐘評估的 Calendly 活動網址。環境變數 CALENDLY_URL／CALENDLY_PROJECT_URL 有設定時優先採用 */
+export const DEFAULT_CALENDLY_URL = "https://calendly.com/dcparty-jeremy/15min";
 export const FACEBOOK_URL = "https://www.facebook.com/DCFILMS.TV/";
 
 export const BRAND_NAME = "DCParty";

@@ -53,6 +53,22 @@ function Field({ id, label, ...rest }: { id: string; label: string } & React.Inp
   );
 }
 
+/** 「{Email} 或 加入官方 LINE。」預約載入失敗或時段不合時的聯絡方式 */
+function ContactLinks() {
+  return (
+    <>
+      <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
+        {CONTACT_EMAIL}
+      </a>{" "}
+      或{" "}
+      <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="underline">
+        加入官方 LINE
+      </a>
+      。
+    </>
+  );
+}
+
 function CalendlyEmbed({ url, name, email, level, onBooked }: { url: string; name: string; email: string; level: LeadLevel; onBooked: () => void }) {
   const src = useMemo(() => {
     try {
@@ -375,29 +391,29 @@ export function AssessForm({ source, plan, calendlyUrl, calendlyProjectUrl }: Pr
                 </p>
               </div>
               {calUrl ? (
-                <CalendlyEmbed
-                  url={calUrl}
-                  name={name.trim()}
-                  email={email.trim()}
-                  level={result.level}
-                  onBooked={() => {
-                    if (!booked) trackSchedule(result.level);
-                    setBooked(true);
-                  }}
-                />
+                <>
+                  <CalendlyEmbed
+                    url={calUrl}
+                    name={name.trim()}
+                    email={email.trim()}
+                    level={result.level}
+                    onBooked={() => {
+                      if (!booked) trackSchedule(result.level);
+                      setBooked(true);
+                    }}
+                  />
+                  {!booked && (
+                    <p className="m-0 text-sm text-[#C7C7CC]">
+                      看不到時段，或時間都不方便？請寫信到 <ContactLinks />
+                    </p>
+                  )}
+                </>
               ) : (
                 <div className="flex flex-col gap-3 rounded-2xl border border-[#2B2827] bg-[#0E0E0E] p-6 text-[15px] text-[#C7C7CC]">
                   <span>我們會在 1 個工作天內寄送可選的會議時段到 {email.trim()}。</span>
                   <span>
                     想更快約時間，也可以直接寫信到{" "}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
-                      {CONTACT_EMAIL}
-                    </a>{" "}
-                    或{" "}
-                    <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="underline">
-                      加入官方 LINE
-                    </a>
-                    。
+                    <ContactLinks />
                   </span>
                 </div>
               )}

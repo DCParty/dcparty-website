@@ -72,7 +72,7 @@ git push -u origin main
 
 | 變數 | 說明 |
 |------|------|
-| `CALENDLY_URL` | 15 分鐘評估的 Calendly 活動網址，例如 `https://calendly.com/你的帳號/15min`。只在伺服器端讀取，**改了不用重新建置**。未設定時，結果頁改顯示 Email／LINE 聯絡區塊 |
+| `CALENDLY_URL` | 15 分鐘評估的 Calendly 活動網址，選用；未設定時使用 `src/lib/site-config.ts` 的 `DEFAULT_CALENDLY_URL`。**改了要重新部署** |
 | `CALENDLY_PROJECT_URL` | 獨立專案諮詢（Q4 選 D）用的 Calendly 活動網址，選用；未設定時沿用 `CALENDLY_URL` |
 | `LEAD_NOTIFY_WEBHOOK_URL` | 每筆名單送出時 POST 一份 JSON（含 `text`、`content`、`priority`、`lead`），Slack／Discord／Zapier／Make 皆可接。S 級熱單訊息以【立即聯繫｜24 小時內】開頭並帶 `priority: true`，選用但強烈建議 |
 | `NOTION_DATABASE_ID_LEADS` | 評估名單寫入的 Notion 資料庫，選用；未設定時寫入 `NOTION_DATABASE_ID_CONTACT` |
