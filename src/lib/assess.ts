@@ -48,6 +48,11 @@ export type LeadLevel = "S" | "A" | "B" | "C" | "D";
 export const LEAD_SOURCES = ["website", "website_pro", "pilot", "project"] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
+/** ?from= 參數：從哪個服務頁進入評估表單（首頁定價區不帶）。只寫進名單備註，不影響分級 */
+export const LEAD_PAGES = ["landing-page"] as const;
+export type LeadPage = (typeof LEAD_PAGES)[number];
+export const LEAD_PAGE_LABELS: Record<LeadPage, string> = { "landing-page": "活動頁設計服務頁（/landing-page）" };
+
 /** 選了「單次方案」後的追問：想洽詢哪一種。從定價頁按鈕進來時已預選；直接開 /assess 的人在這裡選，名單才分得對 */
 export const ONE_TIME_OPTIONS: { id: LeadSource; label: string }[] = [
   { id: "website", label: "形象官網（NT$48,000 起，5 頁以內）" },

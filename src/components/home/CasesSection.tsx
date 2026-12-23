@@ -141,7 +141,7 @@ export function CasesSection({ works }: { works: WorkItem[] }) {
           <SectionHead eyebrow="整合型實戰案例" title="一個品牌，從官網到每月素材。" />
           <p className="m-0 max-w-[400px] text-[15px] text-[#A1A1A6]">每張卡片標示產業與專案性質（真實專案／概念示範 Demo）；有多種交付物的案例，可點選上方切換檢視。</p>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-5">
           {works.map((w, i) => (
             <CaseCard key={w.id} work={w} featured={i === 1} />
           ))}

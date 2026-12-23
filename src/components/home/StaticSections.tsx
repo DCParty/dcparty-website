@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ACCENT, FONT_EN_TC, FONT_EN, SHOWREEL_POSTER, SHOWREEL_SRC } from "@/lib/site-config";
-import { AnchorAlias, CheckIcon, SectionHead } from "@/components/site/ui";
+import { AnchorAlias, CheckIcon, CtaBanner, SectionHead } from "@/components/site/ui";
 import type { PartnerLogo } from "@/lib/types";
 import { LpScreen, Phone, VisualScreen } from "./EnginesDemo";
 import { COMPARE_HEAD, COMPARE_NOTE, COMPARE_ROWS, HERO, INDUSTRIES, METRICS, PROCESS, TRUST_TITLE } from "./data";
@@ -188,20 +188,18 @@ export function FinalCta() {
   return (
     <section className="mx-auto max-w-[1240px] px-6 py-24 md:px-8">
       <AnchorAlias id="contact" />
-      <div className="flex flex-wrap items-center justify-between gap-8 rounded-[28px] bg-brand-red p-10 text-white md:p-14">
-        <div className="flex max-w-[640px] flex-col gap-3">
-          <h2 className="m-0 text-[clamp(28px,3.2vw,42px)] font-black leading-[1.25]">
+      <CtaBanner
+        title={
+          <>
             先花 15 分鐘，
             <br />
             看看你的官網和素材還能怎麼做。
-          </h2>
-          <p className="m-0 text-base">填寫 5 題簡短評估，我們會依你的需求建議合適的方案。</p>
-        </div>
-        <Link href="/assess" className="group inline-flex min-h-14 items-center gap-2 rounded-full bg-black px-7 font-bold text-white transition hover:opacity-90">
-          預約 15 分鐘免費評估
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-        </Link>
-      </div>
+          </>
+        }
+        body="填寫 5 題簡短評估，我們會依你的需求建議合適的方案。"
+        cta="預約 15 分鐘免費評估"
+        href="/assess"
+      />
     </section>
   );
 }

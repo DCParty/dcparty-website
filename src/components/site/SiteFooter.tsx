@@ -65,6 +65,9 @@ export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
                 {l.name}
               </a>
             ))}
+            <Link href="/landing-page" className={item}>
+              活動頁設計
+            </Link>
           </nav>
           <nav aria-label="頁尾選單：更多" className="flex flex-col gap-1">
             <span className={head}>更多</span>
