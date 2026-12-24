@@ -47,7 +47,7 @@ const Lib = (() => {
         : items.push((items.pop() || '') + ' ' + l.trim()));
       return { type: ks[0], items };
     }
-    if (ks.every(k => k === 'quote')) return { type: 'quote', text: lines.map(l => l.replace(/^\s*>\s?/, '')).join(' ').trim() };
+    if (ks.every(k => k === 'quote')) return { type: 'quote', text: lines.map(l => l.replace(/^\s*>\s?/, '')).join('\n').trim() };
     return { type: 'p', text: lines.map(l => l.trim()).join('') };
   }
 
@@ -119,7 +119,7 @@ const Lib = (() => {
 
   // ── 轉成 WordPress 區塊 ──────────────────────────
   const inHTML = s => inline(s).map(function f(n) {
-    if (n.t === 'text') return esc(n.s);
+    if (n.t === 'text') return esc(n.s).replace(/\n/g, '<br>');
     if (n.t === 'b') return `<strong>${n.c.map(f).join('')}</strong>`;
     if (n.t === 'a') { const own = /^https:\/\/(www\.)?dcfilmschool\.com\//.test(n.href); return `<a href="${esc(n.href)}"${own ? '' : ' target="_blank" rel="noreferrer noopener"'}>${esc(n.s)}</a>`; }
     return '';
@@ -136,8 +136,11 @@ const Lib = (() => {
       const cols = Math.max(b.head.length, ...b.rows.map(r => r.length)), tr = (r, t) => `<tr>${Array.from({ length: cols }, (_, i) => `<${t}>${inHTML(r[i] || '')}</${t}>`).join('')}</tr>`;
       return w('table', '{"hasFixedLayout":false}', `<figure${wp ? ' class="wp-block-table"' : ''}><table><thead>${tr(b.head, 'th')}</thead><tbody>${b.rows.map(r => tr(r, 'td')).join('')}</tbody></table></figure>`);
     }
-    return w('paragraph', '', `<p>${inHTML(b.text)}</p>`);
+    const mid = wp && /^\*\*►\s*延伸閱讀/.test(b.text);   // 舊文章的延伸閱讀都是置中
+    return w('paragraph', mid ? '{"align":"center"}' : '', `<p${mid ? ' class="has-text-align-center"' : ''}>${inHTML(b.text)}</p>`);
   }
+  // 文末署名，和舊文章同一種寫法：文字：…｜來源：…｜圖片：…
+  const credit = (src, name, img) => '文字：影製所編輯部' + (src.length ? '｜來源：' + src.map((f, i, all) => { const nm = x => String(name?.(x) || x.source || x.url).replace(/[\[\]\n*]/g, ' ').split('：')[0].trim(), k = all.slice(0, i).filter(x => nm(x) === nm(f)).length; return `[${nm(f)}${k ? `（${k + 1}）` : ''}](${f.url})`; }).join('、') : '') + (img ? '｜圖片：' + img : '');
   const cited = mds => { const s = new Set(); mds.forEach(m => { for (const x of String(m).matchAll(/\[(\d{1,2})\](?!\()/g)) s.add(+x[1]); }); return [...s].sort((a, b) => a - b); };
   function sources(mds, facts) {
     const seen = new Set(), out = [];
@@ -146,7 +149,7 @@ const Lib = (() => {
   }
   function toHTML(mds, facts, wp) {
     const src = sources(mds, facts), all = mds.slice();
-    if (src.length) all.push('## 參考資料', src.map(f => `- [${(f.source || f.url).replace(/[\[\]\n*]/g, ' ').trim()}](${f.url})`).join('\n'));
+    if (src.length) all.push(credit(src));
     return all.map(m => blockHTML(m, wp)).join(wp ? '\n\n' : '\n');
   }
 
@@ -184,6 +187,6 @@ const Lib = (() => {
   // 內容指紋：看草稿之後文章有沒有再改過
   const sig = x => { let n = 5381; for (const c of JSON.stringify(x)) n = (Math.imul(n, 33) ^ c.codePointAt(0)) >>> 0; return n.toString(36); };
 
-  return { sig, json, facts, flags, VERDICT, normURL, esc, str, isHttps, uid, split, parse, inline, plain, clean, swap, lint, related, toHTML, blockHTML, sources, cited, utm, count, slug };
+  return { sig, json, facts, flags, VERDICT, normURL, esc, str, isHttps, uid, split, parse, inline, plain, clean, swap, lint, related, toHTML, blockHTML, credit, sources, cited, utm, count, slug };
 })();
 if (typeof module !== 'undefined') module.exports = Lib;

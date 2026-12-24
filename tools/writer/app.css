@@ -94,7 +94,7 @@ pre.note{white-space:pre-wrap;font:15px/1.7 var(--sans);background:var(--soft);p
 .blk p,.blk li,.blk td{font-size:17px;line-height:1.9}
 .blk h2{font-size:27px;margin-top:22px}.blk h3{font-size:21px;margin-top:10px}
 .blk ul,.blk ol{padding-inline-start:1.4em}
-.blk blockquote{border-inline-start:3px solid var(--line);padding-inline-start:16px;color:var(--mute)}
+.blk blockquote{white-space:pre-line;border-inline-start:3px solid var(--line);padding-inline-start:16px;color:var(--mute)}
 .blk .pen{position:absolute;inset-inline-end:4px;top:4px;min-height:40px;padding:6px 10px;font-size:14px;background:transparent;border-color:transparent;color:var(--mute)}
 .blk:has(h2) .pen{top:22px}
 .blk .pen:hover,.blk:hover .pen{border-color:var(--line);background:var(--bg);color:var(--ink)}
