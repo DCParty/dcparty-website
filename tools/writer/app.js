@@ -117,6 +117,23 @@ function watchPubs() {
     if (changed) paintPub();
   }, () => {});
 }
+// 社群同步的開關。Pabbly 的網址放在 secrets/pabbly，只有上稿工作會讀，這一頁不碰
+const SOCIAL = { dry: '先看內容，不送出', live: '公開後自動發 FB 和 IG', off: '關閉' };
+const SOCIAL_END = { sent: '貼文已交給 Pabbly。請到 FB 粉專和 IG 看有沒有出現。', dry: '這次只產生貼文內容，沒有送出。', blocked: '貼文沒有送出：', failed: '貼文沒有送出：', unknown: '不確定貼文有沒有送到，請先到 FB 粉專和 IG 看。為了避免重複發文，不會自動再送。' };
+function watchSocial() {
+  S.db.collection('settings').onSnapshot(snap => { const d = snap.docs.find(x => x.id === 'social')?.data(), m = d?.mode in SOCIAL ? d.mode : 'off'; if (m !== S.social) { S.social = m; paintPub(); } }, () => {});
+}
+async function setSocial(m) {
+  const old = S.social; S.social = m; paintPub();
+  try { await S.db.doc('settings/social').set({ mode: m, at: Date.now() }); toast(m === 'live' ? '之後公開文章，會自動發到 FB 和 IG' : m === 'off' ? '社群同步已關閉' : '之後公開文章，只產生貼文內容'); } catch { S.social = old; paintPub(); toast('設定沒有存到，請再試一次'); }
+}
+// 送出前的樣子：標題、網址、圖片來自草稿，貼文文字用這一頁最新的
+function socialBox(a, p) {
+  const m = S.social || 'off', d = m !== 'off' && p.social?.payload, s = a.seo, fb = (s.fb || '').trim(), ig = (s.ig || '').trim() || fb, warn = p.social?.state === 'blocked' ? p.social.msg : '', row = (k, v) => [h('dt', null, k), h('dd', null, v || '（空白）')];
+  return h('div', { class: 'soc' }, h('label', { for: 'soc-mode' }, '公開時同步 FB 和 IG'), h('select', { id: 'soc-mode', onchange: e => setSocial(e.target.value) }, Object.entries(SOCIAL).map(([k, t]) => h('option', { value: k, selected: k === m }, t))),
+    warn && m !== 'off' ? h('p', { class: 'err' }, `貼文現在送不出去：${warn}。`) : null,
+    d ? h('details', { id: 'soc-see' }, h('summary', null, '看會送出的內容'), h('dl', null, row('標題', d.title), row('標籤', d.tags), row('文章網址', d.permalink), row('圖片', d.image_url ? ext(d.image_url.split('/').pop(), d.image_url) : ''), row('FB 貼文', fb ? (fb.includes(d.permalink) ? fb : `${fb}\n\n${d.permalink}`) : d.fb_content), row('IG 貼文', ig || d.ig_caption)), h('p', { class: 'hint' }, 'IG 結尾的首頁網址由 Pabbly 自動加上。貼文文字在下面修改。')) : null);
+}
 // 公開完成後，文章和 Notion 由這一頁標成已發布
 async function landed(id) {
   const a = S.arts.get(id), p = S.pubs.get(id);
@@ -146,18 +163,18 @@ function pubBox(a) {
   const notes = p.notes?.length ? h('div', null, h('b', null, '請你看一下'), h('ul', null, p.notes.map(t => h('li', null, String(t))))) : null;
   const can = S.mcp && S.job !== false && !S.noStore, off = S.firing === a.id, miss = !s.title.trim() || !s.slug.trim() || !s.desc.trim() ? '標題、網址代稱和摘要都要填。' : !s.cat ? '請先在下面選分類。' : '';
   const up = (label, cls) => btn(off ? '送出中…' : label, () => fire(a, '上稿'), cls, { id: 'pub-up', disabled: off || !!miss });
-  const pubBtn = () => { const b = sure('公開文章', '確定公開？再按一次', () => fire(a, '公開'), 'main'); b.disabled = off; return b; };
-  if (p.state === 'live') return box(h('h2', null, '已公開'), h('p', null, ext(p.liveUrl, p.liveUrl)), notes);
+  const pubBtn = () => { const b = sure('公開文章', S.social === 'live' ? '確定公開，並發到 FB 和 IG？再按一次' : '確定公開？再按一次', () => fire(a, '公開'), 'main'); b.disabled = off; return b; };
+  if (p.state === 'live') return box(h('h2', null, '已公開'), h('p', null, ext(p.liveUrl, p.liveUrl)), p.social?.state in SOCIAL_END ? h('p', { class: /^(blocked|failed|unknown)$/.test(p.social.state) ? 'err' : 'hint' }, SOCIAL_END[p.social.state] + (/^(blocked|failed)$/.test(p.social.state) ? `${p.social.msg}。可以用下面的按鈕複製後自己發。` : '')) : null, notes);
   if (busy(p) && !stuck(p)) return box(h('h2', null, p.act === '公開' ? '正在公開' : '正在上稿'), h('p', { class: 'spin' }, h('i'), p.state === 'queued' ? '已送出，等 Claude 開始' : p.step || '處理中'), h('p', { class: 'hint' }, p.act === '公開' ? '通常幾分鐘內完成。' : '配圖要一點時間，可以先關掉這一頁。做完會通知你。'));
   if (!can) return box(h('h2', null, '一鍵上稿'), h('p', { class: 'hint' }, S.noStore ? '這次不能儲存，所以不能一鍵上稿。請用下面的手動方式。' : S.mcp === null && !S.ready ? '正在連線…' : JOB_ERR.server_not_connected));
   if (n) return box(h('h2', null, '一鍵上稿'), h('p', null, `還有 ${n} 處沒有確認，處理完才能上稿。`), h('div', { class: 'row' }, btn('回到看稿', () => { S.step = 'review'; render(); }, 'main')));
   const bad = stuck(p) ? '超過 20 分鐘沒有回報，可能中斷了。先看 WordPress 有沒有草稿，再重新上稿。' : p.state === 'error' ? p.msg || '上稿沒有完成。' : '', err = bad ? h('p', { class: 'err' }, bad) : null, warn = miss ? h('p', { class: 'hint' }, miss) : null;
   if (!p.postId) return box(h('h2', null, '一鍵上稿'), err, h('p', null, 'Claude 會畫封面和內文圖，把文章存成 WordPress 草稿。你看過再公開。'), h('div', { class: 'row' }, up(bad ? '重新上稿' : '上稿到 WordPress', 'main')), warn, h('p', { class: 'hint' }, '每按一次都會用到你的 Claude 用量。'));
   const old = p.srcSig && p.srcSig !== sig(a);
-  return box(h('h2', null, '草稿好了'), err, old ? h('p', { class: 'err' }, '存成草稿後，你又改過這裡的文章。重新上稿，草稿才會更新。') : null, old ? null : h('p', null, `${p.imgs ? `配了 ${p.imgs} 張圖。` : ''}看過預覽，沒問題就公開。`), notes, h('div', { class: 'row' }, links, old ? up('重新上稿', 'main') : pubBtn()), warn,
+  return box(h('h2', null, '草稿好了'), err, old ? h('p', { class: 'err' }, '存成草稿後，你又改過這裡的文章。重新上稿，草稿才會更新。') : null, old ? null : h('p', null, `${p.imgs ? `配了 ${p.imgs} 張圖。` : ''}看過預覽，沒問題就公開。`), notes, old ? null : socialBox(a, p), h('div', { class: 'row' }, links, old ? up('重新上稿', 'main') : pubBtn()), warn,
     old ? null : h('div', { class: 'row' }, up('重新上稿', 'link'), h('span', { class: 'hint' }, '會用這裡的文章蓋掉草稿。你在 WordPress 改過的話，不會蓋掉。')));
 }
-function paintPub() { const a = art(), e = document.getElementById('pub'); if (!a?.seo || !e) return; const f = e.contains(document.activeElement) ? document.activeElement.id : '', n = pubBox(a); if (n) e.replaceWith(n); else e.remove(); if (f) document.getElementById(f)?.focus({ preventScroll: true }); }
+function paintPub() { const a = art(), e = document.getElementById('pub'); if (!a?.seo) return; if (!e) { const n = pubBox(a); if (n) main.querySelector('.post')?.prepend(n); return; } const f = e.contains(document.activeElement) ? document.activeElement.id : '', n = pubBox(a); if (n) e.replaceWith(n); else e.remove(); if (f) document.getElementById(f)?.focus({ preventScroll: true }); }
 
 // ── Notion ──────────────────────────────────────
 function payload(r) { let p = r?.payload ?? r?.structuredContent ?? r?.content?.find?.(c => c.type === 'text')?.text; if (typeof p === 'string') p = Lib.json(p) || { text: p }; return p || {}; }
@@ -240,7 +257,7 @@ async function makePack(a) {
     if (!S.sample) throw { code: 'sampling_disabled' };
     const j = await S.sample.json(Prompts.pack(a, a.blocks.map(b => b.md), Object.keys(CATS)), { cache: false });
     const titles = (Array.isArray(j?.titles) ? j.titles : []).map(t => Lib.str(t, 80)).filter(Boolean).slice(0, 3); if (!titles.length) throw { code: 'bad_json' };
-    a.seo = { titles, title: a.oldId ? a.title : titles[0], slug: Lib.slug(j.slug), desc: Lib.str(j.desc, 200), cat: j.category in CATS ? j.category : '', images: (Array.isArray(j.images) ? j.images : []).slice(0, 6).map(i => ({ where: Lib.str(i?.where, 100), what: Lib.str(i?.what, 200), alt: Lib.str(i?.alt, 120) })), fb: Lib.str(j.fb, 800) };
+    a.seo = { titles, title: a.oldId ? a.title : titles[0], slug: Lib.slug(j.slug), desc: Lib.str(j.desc, 200), cat: j.category in CATS ? j.category : '', images: (Array.isArray(j.images) ? j.images : []).slice(0, 6).map(i => ({ where: Lib.str(i?.where, 100), what: Lib.str(i?.what, 200), alt: Lib.str(i?.alt, 120) })), fb: Lib.str(j.fb, 800), ig: Lib.str(j.ig, 1200) };
     S.pack = null; touch(a);
   } catch (e) { P.err = sErr(e?.code === 'invalid_json' ? { code: 'bad_json' } : e); }
   if (art() === a) render();
@@ -433,7 +450,8 @@ function post(a) {
         if (a.notionUrl && S.mcp) { try { await setNotion(a.notionUrl, { 狀態: '已發布', 成品網址: u }); S.topics = S.topics?.filter(t => t.url !== a.notionUrl) || null; toast('Notion 也標成已發布了'); } catch (e) { toast('Notion 沒有更新：' + mErr(e)); } } else toast('已標成發布');
         render();
       }, 'main'))),
-    sec('Facebook 貼文', h('textarea', { id: 'p-fb', style: 'min-height:150px', value: s.fb, 'aria-label': 'Facebook 貼文', oninput: set('fb') }), a.liveUrl ? h('div', { class: 'row' }, btn('複製貼文和網址', () => copy(s.fb + '\n\n' + Lib.utm(a.liveUrl, upd ? 'updated_article' : 'new_article'), '貼文，記得自己發布'))) : h('p', { class: 'hint' }, '標成已發布後，這裡會加上帶追蹤碼的網址，讓你一次複製。這個頁面不會自動發文。')),
+    sec('Facebook 貼文', h('textarea', { id: 'p-fb', style: 'min-height:150px', value: s.fb, 'aria-label': 'Facebook 貼文', oninput: set('fb') }), a.liveUrl ? h('div', { class: 'row' }, btn('複製貼文和網址', () => copy(s.fb + '\n\n' + Lib.utm(a.liveUrl, upd ? 'updated_article' : 'new_article'), '貼文，記得自己發布'))) : h('p', { class: 'hint' }, '標成已發布後，這裡會加上帶追蹤碼的網址，讓你一次複製。開了自動同步時，網址會自動加在貼文後面。')),
+    sec('Instagram 貼文', h('textarea', { id: 'p-ig', style: 'min-height:150px', value: s.ig || '', placeholder: '空白的話，會用 Facebook 貼文的文字', 'aria-label': 'Instagram 貼文', oninput: set('ig') }), h('div', { class: 'row' }, btn('複製', () => copy(s.ig || s.fb, 'IG 貼文')), h('span', { class: 'hint' }, '不用放網址。自動同步時，結尾會加上影製所首頁。'))),
     h('section', null, h('div', { class: 'row' }, sure('重新準備上稿資料', '會蓋掉上面的修改，確定？', () => makePack(a)))));
 }
 
@@ -454,7 +472,7 @@ setInterval(() => { if ([...S.pubs.values()].some(busy)) paintPub(); }, 60e3);
 function start(d) {
   for (const a of d?.arts || []) { S.arts.set(a.id, a); dirty.add(a.id); } S.step = d?.step || null; render();
   const C = window.claude, use = n => C?.use ? C.use(n).catch(() => null) : Promise.resolve(null);
-  use('db').then(db => { S.db = db; if (db) { watchStore(); watchPubs(); } else { S.noStore = true; S.loaded = true; say('這次不能儲存'); render(); } });
+  use('db').then(db => { S.db = db; if (db) { watchStore(); watchPubs(); watchSocial(); } else { S.noStore = true; S.loaded = true; say('這次不能儲存'); render(); } });
   use('mcp').then(async m => { S.mcp = m; S.ready = true; loadTopics(); paintPub(); if (m) { try { const r = await m.listTools(CCR); S.job = !!r.servers.find(x => x.server === CCR)?.tools.some(t => t.name === 'fire_trigger'); } catch { S.job = null; } paintPub(); } });
   use('sample').then(async s => { S.sample = s; if (s) S.limits = await s.limits().catch(() => ({})) || {}; });
 }

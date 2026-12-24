@@ -121,6 +121,7 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-al
 .post section{padding:22px 0;border-top:1px solid var(--line);display:grid;gap:10px}
 .post h2{font-size:21px}
 .post .pub{background:var(--soft);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:4px;padding:20px 22px;margin-bottom:28px}
+.post .soc{margin:14px 0;padding-top:14px;border-top:1px solid var(--line)}.post .soc label{margin:0 0 6px}.post .soc details{margin-top:10px}.post .soc summary{cursor:pointer}.post .soc dl{margin:10px 0 0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px 12px}.post .soc dt{font-weight:700}.post .soc dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
 .post .pub>*{min-width:0;overflow-wrap:anywhere}.post .pub ul{margin:4px 0 0;padding-inline-start:1.2em}
 .spin{display:flex;gap:12px;align-items:center;font-weight:700}.spin i{flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--red);border-top-color:transparent;animation:spin 1s linear infinite}
 .post .val{background:var(--soft);padding:12px 14px;border-radius:4px;overflow-wrap:anywhere;white-space:pre-wrap}
