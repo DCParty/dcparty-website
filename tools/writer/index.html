@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>影製所寫稿台</title>
+<meta name="claude:search" content="影製所（DC Film School）的寫稿後台。從 Notion 選題庫挑題目，讓 Claude 找資料、寫初稿、逐段查證，再複製到 WordPress 上稿。黑白紅配色，像影製所網站。也可以叫文章系統、內容管理後台、Content Manager。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<claude-header class="top">
+  <a class="logo" href="#home">影製所<b>寫稿台</b></a>
+  <span id="saved" role="status"></span>
+</claude-header>
+<main id="main"><p class="boot">載入中…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="lib.js"></script>
+<script src="prompts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
