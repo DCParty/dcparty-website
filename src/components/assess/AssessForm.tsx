@@ -5,14 +5,13 @@ import Link from "next/link";
 import { BUDGETS, ONE_TIME_OPTIONS, PAINS, PLAN_LABELS, TIERS, TIMINGS, routeLead, type BudgetId, type LeadLevel, type LeadPage, type LeadSource, type PainId, type PlanParam, type TierId, type TimingId } from "@/lib/assess";
 import { trackLead, trackSchedule } from "@/lib/analytics";
 import { ACCENT, ACCENT_TEXT, CONTACT_EMAIL, LEGAL_ENTITY_NAME, LINE_URL } from "@/lib/site-config";
-import { CASE_OFFER, CASE_OFFER_LIMIT, CASE_OFFER_ON } from "@/lib/offer";
+import { PILOT_PRICE } from "@/lib/offer";
 import { CheckIcon } from "@/components/site/ui";
 
 const SOURCE_BANNER: Record<LeadSource, string> = {
   website: "你正在預約「形象官網」評估（NT$48,000 起，未稅，5 頁以內）。",
   website_pro: "你正在預約「進階官網」評估（NT$88,000 起，未稅，10 頁以內＋自行上稿後台）。",
-  pilot: "你正在預約「單頁活動頁體驗」（NT$18,800，未稅，每品牌限購一次）。",
-  pilot_case: `你正在申請活動頁「案例合作價」（${CASE_OFFER.price}，未稅，${CASE_OFFER_LIMIT}）。內容與體驗方案相同，條件是願意公開作品與成效。`,
+  pilot: `你正在預約「單頁活動頁體驗」（首次特價 ${PILOT_PRICE.first}，未稅，每個品牌一次；原價 ${PILOT_PRICE.list}）。`,
   project: "你正在預約「獨立客製專案」諮詢（客製化 Web App、複雜電商或自動化系統）。",
 };
 
@@ -183,9 +182,7 @@ export function AssessForm({ source, plan, from, calendlyUrl, calendlyProjectUrl
       : oneTime === "website" || oneTime === "website_pro"
         ? ["確認網站頁數與功能範圍", "建議的頁面架構與上線時程", "報價與素材準備清單"]
         : oneTime === "pilot"
-          ? ["確認活動目的與導流方式", "建議的頁面架構與轉換文案方向", "交期排程與轉季約折抵說明"]
-          : oneTime === "pilot_case"
-            ? ["確認活動目的與導流方式", "建議的頁面架構與轉換文案方向", "說明要公開哪些內容，由你決定要不要參加"]
+          ? ["確認活動目的與導流方式", "建議的頁面架構與轉換文案方向", "交期排程與素材準備清單"]
           : ["釐清專案範圍與優先順序", "建議的開發方式與時程", "後續報價流程說明"];
   const calUrl = result?.level === "D" ? calendlyProjectUrl || calendlyUrl : calendlyUrl;
   const firstName = name.trim() || "你";
@@ -437,7 +434,7 @@ export function AssessForm({ source, plan, from, calendlyUrl, calendlyProjectUrl
                 <span className="text-base font-black">單次方案</span>
                 <span className="text-sm text-[#A1A1A6]">不需簽季約，不含月費；報價皆為未稅（5% 營業稅另計）</span>
                 <div className="flex flex-wrap gap-2">
-                  {[...(CASE_OFFER_ON ? [`活動頁案例合作價 ${CASE_OFFER.price}（${CASE_OFFER_LIMIT}）`] : []), "單頁活動頁體驗 NT$18,800", "形象官網 NT$48,000 起", "進階官網 NT$88,000 起", "客製系統與 Web App 開發"].map((t) => (
+                  {[`單頁活動頁體驗 首次特價 ${PILOT_PRICE.first}`, "形象官網 NT$48,000 起", "進階官網 NT$88,000 起", "客製系統與 Web App 開發"].map((t) => (
                     <span key={t} className="rounded-full bg-[#221F1E] px-3 py-1.5 text-[13px] text-[#E7E5E4]">
                       {t}
                     </span>

@@ -3,7 +3,7 @@
  * 兩邊判斷一定一致。
  */
 
-import { CASE_OFFER, CASE_OFFER_LIMIT, CASE_OFFER_ON } from "./offer";
+import { PILOT_PRICE } from "./offer";
 
 export const BUDGETS = [
   { id: "opt_1", label: "尚未開始投放廣告" },
@@ -25,7 +25,7 @@ export const PAINS = [
 export const TIERS = [
   { id: "tier_A", tag: "A", label: "符合月訂預算，預計評估 Starter（15.8k）、Growth（29.8k）或 Scale（49.8k）季約方案" },
   { id: "tier_B", tag: "B", label: "預算充足，想了解 Flagship（88k）旗艦方案或大規模合作" },
-  { id: "tier_D", tag: "C", label: "我想洽詢單次方案：官網建置（48k／88k 起）、單頁活動頁體驗（18.8k），或客製專案" },
+  { id: "tier_D", tag: "C", label: "我想洽詢單次方案：官網建置（48k／88k 起）、單頁活動頁體驗（首次特價 12.8k），或客製專案" },
   { id: "tier_C", tag: "D", label: "目前預算低於上述門檻，僅想先了解案例或小額合作" },
 ] as const;
 
@@ -45,16 +45,14 @@ export type LeadLevel = "S" | "A" | "B" | "C" | "D";
 
 /**
  * 從定價頁哪個按鈕進入：形象官網（website）、進階官網（website_pro）、單頁活動頁體驗（pilot）或獨立專案（project）。
- * 另有活動頁案例合作價（pilot_case），名額控制在 lib/offer.ts。
  * pilot 沿用舊網址參數，避免已分享出去的 ?type=pilot 連結失效。
  */
-export const LEAD_SOURCES = ["website", "website_pro", "pilot", "pilot_case", "project"] as const;
+export const LEAD_SOURCES = ["website", "website_pro", "pilot", "project"] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
-/** 解析網址或送出內容裡的項目；案例合作價額滿後，pilot_case 一律當作一般體驗方案 */
+/** 解析網址或送出內容裡的項目；pilot_case 是短暫上線過的舊參數，視為活動頁體驗 */
 export function parseLeadSource(v: unknown): LeadSource | undefined {
-  const s = LEAD_SOURCES.find((x) => x === v);
-  return s === "pilot_case" && !CASE_OFFER_ON ? "pilot" : s;
+  return v === "pilot_case" ? "pilot" : LEAD_SOURCES.find((x) => x === v);
 }
 
 /** ?from= 參數：從哪個服務頁進入評估表單（首頁定價區不帶）。只寫進名單備註，不影響分級 */
@@ -66,8 +64,7 @@ export const LEAD_PAGE_LABELS: Record<LeadPage, string> = { "landing-page": "活
 export const ONE_TIME_OPTIONS: { id: LeadSource; label: string }[] = [
   { id: "website", label: "形象官網（NT$48,000 起，5 頁以內）" },
   { id: "website_pro", label: "進階官網（NT$88,000 起，10 頁以內＋自行上稿後台）" },
-  { id: "pilot", label: "單頁活動頁體驗（NT$18,800，每品牌限購一次）" },
-  ...(CASE_OFFER_ON ? [{ id: "pilot_case" as const, label: `單頁活動頁・案例合作價（${CASE_OFFER.price}，${CASE_OFFER_LIMIT}，願意公開作品與成效）` }] : []),
+  { id: "pilot", label: `單頁活動頁體驗（首次特價 ${PILOT_PRICE.first}，原價 ${PILOT_PRICE.list}）` },
   { id: "project", label: "客製系統、Web App 或其他專案（另行報價）" },
 ];
 
@@ -88,7 +85,7 @@ const SOON: readonly TimingId[] = ["time_1", "time_2"];
 /**
  * 分流規則（規格書 v2.0）：
  * - tier_D ＋ 項目選 website／website_pro → [官網建置詢價]，顯示預約
- * - tier_D ＋ 項目選 pilot／pilot_case → [活動頁體驗詢價]，顯示預約
+ * - tier_D ＋ 項目選 pilot → [活動頁體驗詢價]，顯示預約
  * - tier_D ＋ 項目選 project（或沒帶項目）→ [獨立專案詢價]，顯示預約
  * - tier_C → [低預算分流]，不顯示預約
  * - tier_A／B ＋ opt_1／opt_2 → [B級待評估名單]，仍顯示預約
@@ -97,7 +94,7 @@ const SOON: readonly TimingId[] = ["time_1", "time_2"];
  */
 export function routeLead(input: { tier: TierId; budget: BudgetId; timing: TimingId; source?: LeadSource }): LeadRoute {
   if (input.tier === "tier_D") {
-    const tag = input.source === "website" || input.source === "website_pro" ? "[官網建置詢價]" : input.source === "pilot" || input.source === "pilot_case" ? "[活動頁體驗詢價]" : "[獨立專案詢價]";
+    const tag = input.source === "website" || input.source === "website_pro" ? "[官網建置詢價]" : input.source === "pilot" ? "[活動頁體驗詢價]" : "[獨立專案詢價]";
     return { level: "D", tag, showCalendar: true, priority: false };
   }
   if (input.tier === "tier_C") return { level: "C", tag: "[低預算分流]", showCalendar: false, priority: false };

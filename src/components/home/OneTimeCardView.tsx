@@ -1,12 +1,9 @@
 import Link from "next/link";
 import { CheckIcon } from "@/components/site/ui";
-import { CASE_OFFER, CASE_OFFER_LIMIT, CASE_OFFER_ON } from "@/lib/offer";
 import type { OneTimeCard } from "./data";
 
 /** 單次方案卡片（首頁定價區、活動頁設計服務頁共用）。href：從服務頁進入時改帶來源參數，同時不顯示「詳細說明」連結 */
 export function OneTimeCardView({ card: c, href }: { card: OneTimeCard; href?: string }) {
-  // 案例合作價開放期間，首頁的活動頁卡片加一段說明，連到服務頁看條件
-  const offer = c.key === "pilot" && !href && CASE_OFFER_ON;
   return (
     <div className="flex flex-col gap-5 rounded-[22px] bg-brand-gray p-7">
       <div className="flex flex-col gap-2">
@@ -30,17 +27,6 @@ export function OneTimeCardView({ card: c, href }: { card: OneTimeCard; href?: s
         ))}
       </ul>
       {c.note && <p className="m-0 text-[13px] leading-[1.7] text-[#E7E5E4]">{c.note}</p>}
-      {offer && (
-        <div className="flex flex-col gap-0.5 rounded-xl bg-black/35 px-4 py-3">
-          <span className="text-[15px] font-bold">
-            案例合作價 {CASE_OFFER.price}（{CASE_OFFER_LIMIT}）
-          </span>
-          <span className="text-[13px] text-[#E7E5E4]">內容相同，條件是願意公開作品與成效。</span>
-          <Link href="/landing-page#case-offer" className="inline-flex min-h-11 items-center self-start text-[15px] font-bold underline underline-offset-4 hover:no-underline">
-            看合作條件
-          </Link>
-        </div>
-      )}
       {c.more && !href && (
         <Link href={c.more.href} className="mt-auto inline-flex min-h-11 items-center self-start text-[15px] font-bold underline underline-offset-4 hover:no-underline">
           {c.more.label}
