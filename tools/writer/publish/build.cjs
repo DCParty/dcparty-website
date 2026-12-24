@@ -3,12 +3,13 @@
 const fs = require('fs'), path = require('path'), W = path.resolve(process.argv[2] || '.');
 const lib = [__dirname + '/lib.js', __dirname + '/../lib.js'].find(fs.existsSync); if (!lib) throw Error('找不到 lib.js');
 const L = require(lib), J = f => JSON.parse(fs.readFileSync(W + '/' + f)), has = f => fs.existsSync(W + '/' + f), stop = m => { console.error('停止：' + m); process.exit(1); };
-let a = J('art.json'); a = a.data || a; const plan = J('plan.json'), M = has('media.json') ? J('media.json') : {}, s = a.seo;
+let a = J('art.json'); a = a.data || a; const plan = J('plan.json'), pub = has('pub.json') ? J('pub.json') : {}, kept = (pub.data || pub).media || [], s = a.seo;
+const M = has('media.json') ? J('media.json') : Object.fromEntries(kept.map(({ name, ...m }) => [name, m]));
 if (!s?.title || !s.slug || !s.desc || !s.cat) stop('標題、網址代稱、摘要、分類要先填好');
 if (a.oldId) stop('更新舊文不能一鍵上稿');
 const bare = m => String(m).replace(/^[#>\-|\s\d.]+/, '').replace(/[*_]/g, '').trim(), mds = a.blocks.map(b => b.md);
 const strip = m => m.replace(/。\*\* /g, '。**').replace(/\s*\[\d{1,2}\](?!\()/g, ''), all = [plan.cover, ...plan.images];
-for (const i of all) if (!/^[a-z0-9-]+$/.test(i.name) || !i.alt?.trim() || !has(i.file)) stop(`圖片資料不完整：${i.name}（檔名用英文小寫、要有替代文字和檔案）`);
+for (const i of all) if (!/^[a-z0-9-]+$/.test(i.name) || !i.alt?.trim() || !(i.keep ? M[i.name] : has(i.file))) stop(`圖片資料不完整：${i.name}（檔名用英文小寫、要有替代文字和檔案；keep 只能用在上次上傳過的圖）`);
 const spots = plan.images.map(i => { const hit = mds.flatMap((m, n) => bare(m).startsWith(bare(i.after)) ? [n] : []); if (!i.after || hit.length !== 1) stop(`「${i.after}」對到 ${hit.length} 段，請換成更完整的段落開頭`); return hit[0]; });
 const img = i => { const m = M[i.name] || { id: 0, url: 'local:' + i.name }; return `<!-- wp:image {"id":${m.id},"sizeSlug":"full","linkDestination":"none"} -->\n<figure class="wp-block-image size-full"><img src="${L.esc(m.url)}" alt="${L.esc(i.alt)}" class="wp-image-${m.id}"/>${i.caption ? `<figcaption class="wp-element-caption">${L.esc(i.caption)}</figcaption>` : ''}</figure>\n<!-- /wp:image -->`; };
 const out = mds.flatMap((m, n) => [L.blockHTML(strip(m), true), ...plan.images.filter((_, k) => spots[k] === n).map(img)]);
