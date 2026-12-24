@@ -29,7 +29,8 @@ function hostOf(url?: string) {
   }
 }
 
-function CaseCard({ work, featured }: { work: WorkItem; featured: boolean }) {
+/** 案例卡片（首頁、活動頁服務頁共用） */
+export function CaseCard({ work, featured }: { work: WorkItem; featured: boolean }) {
   const media = mediaOf(work);
   const [tab, setTab] = useState(0);
   const cur = media[Math.min(tab, media.length - 1)];

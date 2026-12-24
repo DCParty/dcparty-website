@@ -47,7 +47,6 @@ const ENTRY_LABELS: Record<LeadSource, string> = {
   website: "定價頁「預約官網建置評估」",
   website_pro: "定價頁「預約進階官網評估」",
   pilot: "定價頁「預約活動頁體驗」",
-  pilot_case: "「申請案例合作價」連結",
   project: "定價頁「預約獨立專案諮詢」",
 };
 
