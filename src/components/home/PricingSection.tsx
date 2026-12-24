@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ACCENT, ACCENT_TEXT, FONT_EN } from "@/lib/site-config";
 import { CheckIcon, SectionHead } from "@/components/site/ui";
+import { OneTimeCardView } from "./OneTimeCardView";
 import { FINDER, ONE_TIME, ONE_TIME_HEAD, PLANS, PRICING_NOTES, PRICING_SUB, PROJECT_BANNER } from "./data";
 
 type FinderKey = (typeof FINDER)[number]["key"];
@@ -149,37 +150,7 @@ export function PricingSection() {
           <h3 className="m-0 text-[clamp(20px,2vw,24px)] font-black">{ONE_TIME_HEAD}</h3>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {ONE_TIME.map((c) => (
-              <div key={c.key} className="flex flex-col gap-5 rounded-[22px] bg-brand-gray p-7">
-                <div className="flex flex-col gap-2">
-                  <span className={`self-start rounded-full px-2.5 py-1 text-[12px] font-bold text-white ${c.primary ? "bg-brand-red" : "bg-black/35"}`}>{c.badge}</span>
-                  <span className="text-xl font-black">{c.name}</span>
-                  <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                    <span className="text-[24px] font-black tracking-tight">{c.price}</span>
-                    {c.priceNote && <span className="text-[13px] text-[#E7E5E4]">{c.priceNote}</span>}
-                  </span>
-                  <p className="m-0 text-[15px] text-[#E7E5E4]">{c.lead}</p>
-                </div>
-                <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] leading-[1.65] text-white">
-                  {c.items.map((it) => (
-                    <li key={it.text} className="flex gap-2.5">
-                      <CheckIcon size={15} className="mt-[5px] flex-none text-white" />
-                      <span>
-                        {it.title && <b className="font-bold">{it.title}：</b>}
-                        {it.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                {c.note && <p className="m-0 text-[13px] leading-[1.7] text-[#E7E5E4]">{c.note}</p>}
-                <Link
-                  href={c.href}
-                  className={`mt-auto flex min-h-[52px] items-center justify-center rounded-full font-bold transition-colors ${
-                    c.primary ? "bg-brand-red text-white hover:bg-brand-red-hover" : "bg-white text-black hover:bg-[#E7E5E4]"
-                  }`}
-                >
-                  {c.cta}
-                </Link>
-              </div>
+              <OneTimeCardView key={c.key} card={c} />
             ))}
           </div>
         </div>

@@ -166,6 +166,8 @@ export type OneTimeCard = {
   note?: string;
   cta: string;
   href: string;
+  /** 有獨立服務頁的方案，卡片上多一個說明連結 */
+  more?: { label: string; href: string };
   primary: boolean;
 };
 
@@ -226,6 +228,7 @@ export const ONE_TIME: OneTimeCard[] = [
     note: "每品牌限購一次。含 3 個月主機代管與 SSL；之後轉簽月訂即持續包含，未轉簽可付費續用，每年 NT$6,000。",
     cta: "預約活動頁體驗",
     href: "/assess?type=pilot",
+    more: { label: "看活動頁的內容、時程與常見問題", href: "/landing-page" },
     primary: true,
   },
 ];
@@ -291,6 +294,10 @@ export type Industry = {
   lpPoints: [string, string, string];
   cta: string;
   done: string;
+  /** 完成畫面的說明；沒寫就顯示「會透過 LINE 跟你確認細節」 */
+  doneNote?: string;
+  /** 購物型活動頁：不放表單，改放商品圖，按鈕連到既有購物網站（方案不含購物車與金流） */
+  shop?: boolean;
   hooks: [string, string][];
 };
 
@@ -306,7 +313,9 @@ export const INDUSTRIES: Record<"ecom" | "clinic" | "beauty" | "space", Industry
     lpTitle: "一件襯衫，撐起整週通勤",
     lpPoints: ["日本亞麻，越洗越軟", "7 天鑑賞期", "滿額免運"],
     cta: "立即選購",
-    done: "訂單已成立",
+    done: "前往購物網站結帳",
+    doneNote: "按鈕會把客人帶到你現有的購物網站或賣場",
+    shop: true,
     hooks: [
       ["痛點型", "衣櫃滿了，還是沒衣服穿？"],
       ["數字型", "1 件襯衫，搭出 5 天通勤穿搭"],

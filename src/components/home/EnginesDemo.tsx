@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Play } from "lucide-react";
 import { ACCENT, ACCENT_TEXT, FONT_EN } from "@/lib/site-config";
-import { AnchorAlias, CheckIcon, SectionHead } from "@/components/site/ui";
+import { AnchorAlias, CheckIcon, Phrases, SectionHead } from "@/components/site/ui";
 import { INDUSTRIES, INDUSTRY_ORDER, type Industry } from "./data";
 
 type IndustryKey = (typeof INDUSTRY_ORDER)[number];
@@ -142,8 +143,13 @@ export function VisualScreen({ ind, brand, fmt, car }: { ind: Industry; brand: s
   );
 }
 
-export function LpScreen({ ind, brand, done, onBook, onReset }: { ind: Industry; brand: string; done: boolean; onBook?: () => void; onReset?: () => void }) {
+/** 活動頁示意畫面的五個區塊 */
+export type LpPart = "offer" | "points" | "form" | "cta" | "line";
+
+/** focus：只凸顯其中一區，其餘淡化 */
+export function LpScreen({ ind, brand, done, onBook, onReset, focus }: { ind: Industry; brand: string; done: boolean; onBook?: () => void; onReset?: () => void; focus?: LpPart }) {
   const initial = Array.from(brand)[0];
+  const dim = (part?: LpPart) => (focus ? `transition-opacity duration-300 ${focus === part ? "" : "opacity-20"}` : "");
   if (done) {
     return (
       <div className="dc-pop flex flex-1 flex-col items-center gap-3.5 px-5 pb-6 pt-[90px] text-center">
@@ -151,7 +157,7 @@ export function LpScreen({ ind, brand, done, onBook, onReset }: { ind: Industry;
           <CheckIcon size={36} />
         </span>
         <span className="text-[22px] font-black">{ind.done}</span>
-        <span className="text-sm text-[#52525B]">{brand} 會透過 LINE 跟你確認細節</span>
+        <span className="text-sm text-[#52525B]">{ind.doneNote ?? `${brand} 會透過 LINE 跟你確認細節`}</span>
         <span className="flex-1" />
         <button type="button" onClick={onReset} className="min-h-12 w-full rounded-xl border-2 bg-white text-[15px] font-bold" style={{ borderColor: ind.color, color: ind.color }}>
           再試一次
@@ -161,7 +167,7 @@ export function LpScreen({ ind, brand, done, onBook, onReset }: { ind: Industry;
   }
   return (
     <div className="dc-pop flex flex-1 flex-col overflow-hidden">
-      <div className="flex items-center justify-between px-4 pb-2.5 pt-[30px]">
+      <div className={`flex items-center justify-between px-4 pb-2.5 pt-[30px] ${dim()}`}>
         <span className="flex items-center gap-2 text-[13px] font-bold">
           <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] text-white" style={{ background: ind.color }}>
             {initial}
@@ -173,14 +179,16 @@ export function LpScreen({ ind, brand, done, onBook, onReset }: { ind: Industry;
           <span className="h-0.5 w-4 bg-[#141211]" />
         </span>
       </div>
-      <div className="relative mx-3 flex flex-col gap-2 overflow-hidden rounded-2xl p-4" style={{ background: ind.light }}>
-        <span className="absolute -right-[26px] -top-[26px] h-[110px] w-[110px] rounded-full opacity-90" style={{ background: ind.color }} />
+      <div className={`relative mx-3 flex flex-col gap-2 overflow-hidden rounded-2xl p-4 ${dim("offer")}`} style={{ background: ind.light }}>
+        <span className="absolute -right-6 -top-6 h-[84px] w-[84px] rounded-full opacity-90" style={{ background: ind.color }} />
         <span className="relative self-start rounded-full bg-white px-[9px] py-[3px] text-[11px] font-bold" style={{ color: ind.color }}>
           {ind.offer}
         </span>
-        <span className="relative max-w-[190px] text-[21px] font-black leading-[1.3]">{ind.lpTitle}</span>
+        <span className="relative max-w-[190px] text-[21px] font-black leading-[1.3]">
+          <Phrases text={ind.lpTitle} />
+        </span>
       </div>
-      <div className="flex flex-col gap-[5px] px-4 pt-3">
+      <div className={`flex flex-col gap-[5px] px-4 pt-3 ${dim("points")}`}>
         {ind.lpPoints.map((p) => (
           <span key={p} className="flex items-center gap-2 text-[13px]">
             <span className="flex h-4 w-4 flex-none items-center justify-center rounded-full text-[10px] font-black" style={{ background: ind.light, color: ind.color }}>
@@ -190,21 +198,31 @@ export function LpScreen({ ind, brand, done, onBook, onReset }: { ind: Industry;
           </span>
         ))}
       </div>
-      <div className="flex flex-col gap-1.5 px-4 pt-3">
-        <span className="flex h-9 items-center rounded-lg border border-[#D4D4D8] px-2.5 text-xs text-[#71717A]">姓名</span>
-        <span className="flex h-9 items-center rounded-lg border border-[#D4D4D8] px-2.5 text-xs text-[#71717A]">手機號碼</span>
-      </div>
+      {ind.shop ? (
+        <div className="grid grid-cols-2 gap-2 px-4 pt-3" aria-hidden>
+          {[ind.light, ind.deep].map((bg) => (
+            <span key={bg} className="flex h-[112px] items-end justify-center overflow-hidden rounded-xl" style={{ background: bg }}>
+              <span className="h-[84px] w-[54px] rounded-[14px_14px_0_0]" style={{ background: ind.color }} />
+            </span>
+          ))}
+        </div>
+      ) : (
+        <div className={`flex flex-col gap-1.5 px-4 pt-3 ${dim("form")}`}>
+          <span className="flex h-9 items-center rounded-lg border border-[#D4D4D8] px-2.5 text-xs text-[#71717A]">姓名</span>
+          <span className="flex h-9 items-center rounded-lg border border-[#D4D4D8] px-2.5 text-xs text-[#71717A]">手機號碼</span>
+        </div>
+      )}
       <div className="flex flex-col gap-1.5 px-4 pb-4 pt-2.5">
         {onBook ? (
           <button type="button" onClick={onBook} className="min-h-11 rounded-[10px] text-[15px] font-bold text-white" style={{ background: ind.color }}>
             {ind.cta}
           </button>
         ) : (
-          <span className="flex min-h-11 items-center justify-center rounded-[10px] text-[15px] font-bold text-white" style={{ background: ind.color }}>
+          <span className={`flex min-h-11 items-center justify-center rounded-[10px] text-[15px] font-bold text-white ${dim("cta")}`} style={{ background: ind.color }}>
             {ind.cta}
           </span>
         )}
-        <span className="flex min-h-9 items-center justify-center rounded-[10px] border border-[#D4D4D8] text-xs font-bold text-[#3F3F46]">或加入 LINE 官方帳號</span>
+        <span className={`flex min-h-9 items-center justify-center rounded-[10px] border border-[#D4D4D8] text-xs font-bold text-[#3F3F46] ${dim("line")}`}>或加入 LINE 官方帳號</span>
       </div>
     </div>
   );
@@ -212,7 +230,7 @@ export function LpScreen({ ind, brand, done, onBook, onReset }: { ind: Industry;
 
 export function Phone({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`h-[580px] w-[290px] flex-none rounded-[44px] border border-[#3E3A39] bg-[#050505] p-[11px] shadow-[0_30px_70px_rgba(0,0,0,0.5)] ${className}`}>
+    <div className={`h-[580px] w-[290px] max-w-full flex-none rounded-[44px] border border-[#3E3A39] bg-[#050505] p-[11px] shadow-[0_30px_70px_rgba(0,0,0,0.5)] ${className}`}>
       <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[34px] bg-white text-[#141211]">{children}</div>
     </div>
   );
@@ -404,6 +422,9 @@ export function EnginesSection() {
                     <span className="text-[13px] tracking-[0.08em] text-[#8E8E93]">試試看</span>
                     <span className="text-base">在手機裡按下「{ind.cta}」，走一次客人進到官網後的下一步。</span>
                     <span className="text-[13px] text-[#A1A1A6]">官網與活動頁直接串接預約表單或 LINE 官方帳號。</span>
+                    <Link href="/landing-page" className="inline-flex min-h-11 items-center self-start text-[15px] font-bold underline underline-offset-4 hover:no-underline">
+                      活動頁設計的內容與費用
+                    </Link>
                   </>
                 )}
                 {engine === 1 && (

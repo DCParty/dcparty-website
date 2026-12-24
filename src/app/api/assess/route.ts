@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { Client } from "@notionhq/client";
 import {
   BUDGETS,
+  LEAD_PAGES,
+  LEAD_PAGE_LABELS,
   LEAD_SOURCES,
   ONE_TIME_OPTIONS,
   PAINS,
@@ -15,6 +17,7 @@ import {
   isTimingId,
   labelOf,
   routeLead,
+  type LeadPage,
   type LeadRoute,
   type LeadSource,
   type PlanParam,
@@ -36,6 +39,8 @@ type Lead = {
   source?: LeadSource;
   /** 從定價頁哪個按鈕進來（只做備註） */
   entry?: LeadSource;
+  /** 從哪個服務頁進來（首頁定價區不帶） */
+  from?: LeadPage;
 };
 
 const ENTRY_LABELS: Record<LeadSource, string> = {
@@ -57,9 +62,9 @@ function summary(lead: Lead, route: LeadRoute): string {
     `Q3 行銷痛點：${lead.pains.map((p) => labelOf(PAINS, p)).join("；")}`,
     `Q4 預算門檻：${labelOf(TIERS, lead.tier)}（${lead.tier}）`,
     `Q5 啟動時間：${labelOf(TIMINGS, lead.timing)}（${lead.timing}）`,
-    lead.plan ? `從定價頁點選：${PLAN_LABELS[lead.plan]}` : "",
+    lead.plan ? `${lead.from ? "點選方案" : "從定價頁點選"}：${PLAN_LABELS[lead.plan]}` : "",
     lead.tier === "tier_D" && lead.source ? `單次方案項目：${labelOf(ONE_TIME_OPTIONS, lead.source)}` : "",
-    lead.entry ? `入口：${ENTRY_LABELS[lead.entry]}` : "",
+    lead.from ? `入口：${LEAD_PAGE_LABELS[lead.from]}` : lead.entry ? `入口：${ENTRY_LABELS[lead.entry]}` : "",
     `下一步：${route.showCalendar ? "已顯示 Calendly 預約" : "未顯示預約，存入名單庫培育"}`,
   ]
     .filter(Boolean)
@@ -160,6 +165,7 @@ export async function POST(request: Request) {
     plan,
     source: LEAD_SOURCES.find((s) => s === body.source),
     entry: LEAD_SOURCES.find((s) => s === body.entry),
+    from: LEAD_PAGES.find((p) => p === body.from),
   };
 
   if (!lead.name || !lead.company || !lead.contact || !lead.url) {

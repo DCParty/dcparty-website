@@ -2,20 +2,24 @@
 
 import { useState } from "react";
 import { ACCENT } from "@/lib/site-config";
-import { Eyebrow } from "@/components/site/ui";
+import { Eyebrow, Phrases } from "@/components/site/ui";
 import { FAQS } from "./data";
 
-export function FaqSection() {
+type Faq = { q: string; a: string };
+
+export function FaqSection({ faqs = FAQS, title = "合作前，你可能想先知道" }: { faqs?: readonly Faq[]; title?: string }) {
   const [open, setOpen] = useState(0);
   return (
     <section id="faq" className="scroll-mt-20 lg:scroll-mt-24">
       <div className="mx-auto flex max-w-[900px] flex-col gap-8 px-6 py-24 md:px-8">
         <div className="flex flex-col gap-3">
           <Eyebrow>常見問題</Eyebrow>
-          <h2 className="m-0 text-[clamp(30px,3.4vw,44px)] font-black leading-[1.25] tracking-[-0.02em]">合作前，你可能想先知道</h2>
+          <h2 className="m-0 text-[clamp(30px,3.4vw,44px)] font-black leading-[1.25] tracking-[-0.02em]">
+            <Phrases text={title} />
+          </h2>
         </div>
         <div className="flex flex-col">
-          {FAQS.map((f, i) => {
+          {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
               <div key={f.q} className="border-t border-[#2B2827] last:border-b">
