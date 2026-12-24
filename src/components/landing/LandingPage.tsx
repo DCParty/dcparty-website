@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CASE_OFFER, CASE_OFFER_LIMIT, CASE_OFFER_ON } from "@/lib/offer";
 import { ACCENT } from "@/lib/site-config";
 import { CheckIcon, CtaBanner, DarkShell, SectionHead } from "@/components/site/ui";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -10,7 +11,7 @@ import { ONE_TIME, PLANS } from "@/components/home/data";
 import { ClickDemo } from "./ClickDemo";
 import { PartsSection } from "./PartsSection";
 import { ScheduleSection } from "./ScheduleSection";
-import { LANDING_FAQS, LANDING_HERO, NOT_INCLUDED, PILOT_HREF, VS_ROWS, WHICH_FIRST, YOU_PREPARE, planHref } from "./data";
+import { CASE_HREF, CASE_TERMS, LANDING_FAQS, LANDING_HERO, NOT_INCLUDED, PILOT_HREF, VS_ROWS, WHICH_FIRST, YOU_PREPARE, planHref } from "./data";
 
 const PILOT = ONE_TIME.find((c) => c.key === "pilot")!;
 /** 含活動頁配額的月訂方案（配額文字直接取自首頁定價表） */
@@ -106,11 +107,41 @@ function VsSection() {
   );
 }
 
+/** 案例合作價：名額歸零後整塊不顯示 */
+function CaseOffer() {
+  return (
+    <div id="case-offer" className="grid scroll-mt-28 gap-x-14 gap-y-8 rounded-[22px] border-2 border-brand-red bg-black p-7 md:p-9 lg:grid-cols-[1fr_1.1fr]">
+      <div className="flex flex-col items-start gap-4">
+        <h3 className="m-0 text-xl font-black">案例合作價・{CASE_OFFER_LIMIT}</h3>
+        <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="text-[clamp(38px,4.4vw,54px)] font-black leading-none tracking-tight">{CASE_OFFER.price}</span>
+          <span className="text-base text-[#A1A1A6]">
+            未稅，原價 {CASE_OFFER.listPrice}
+          </span>
+        </p>
+        <p className="m-0 max-w-[440px] text-base text-[#C7C7CC]">製作內容、交期與修正次數都和體驗方案相同。價差換的是你同意我們公開這個案例。</p>
+        <Link href={CASE_HREF} className="mt-1 inline-flex min-h-[52px] items-center justify-center rounded-full bg-brand-red px-7 font-bold text-white transition-colors hover:bg-brand-red-hover">
+          申請案例合作價
+        </Link>
+      </div>
+      <dl className="m-0 flex flex-col">
+        {CASE_TERMS.map((t) => (
+          <div key={t.title} className="flex flex-col gap-0.5 border-t border-[#2B2827] py-3.5 first:border-t-0 first:pt-0 last:pb-0">
+            <dt className="text-base font-bold">{t.title}</dt>
+            <dd className="m-0 text-[15px] text-[#A1A1A6]">{t.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 function PriceSection() {
   return (
     <section id="price" className="scroll-mt-20 border-t border-[#221F1E] bg-ui-card lg:scroll-mt-24">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 py-24 md:px-8">
         <SectionHead eyebrow="費用與內容" title="先做一頁看品質，有固定檔期再簽月訂" />
+        {CASE_OFFER_ON && <CaseOffer />}
         <div className="grid items-start gap-x-14 gap-y-12 lg:grid-cols-2">
           <OneTimeCardView card={PILOT} href={PILOT_HREF} />
           <div className="flex flex-col gap-10">
