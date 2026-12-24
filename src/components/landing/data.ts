@@ -1,3 +1,4 @@
+import { CASE_OFFER, CASE_OFFER_LIMIT, CASE_OFFER_ON } from "@/lib/offer";
 import type { LpPart } from "@/components/home/EnginesDemo";
 
 /**
@@ -7,6 +8,7 @@ import type { LpPart } from "@/components/home/EnginesDemo";
 
 const FROM = "from=landing-page";
 export const PILOT_HREF = `/assess?type=pilot&${FROM}`;
+export const CASE_HREF = `/assess?type=pilot_case&${FROM}`;
 export const planHref = (plan: string) => `/assess?plan=${plan}&${FROM}`;
 
 export const LANDING_META = {
@@ -19,7 +21,7 @@ export const LANDING_META = {
 export const LANDING_HERO = {
   eyebrow: "活動頁・Landing Page・一頁式網站",
   sub: "廣告講的是檔期優惠，點進來卻是官網首頁，客人得自己找優惠在哪。活動頁只做一件事：把廣告講的內容接下去，帶客人預約、加 LINE，或前往你的購物網站下單。",
-  facts: ["首次體驗 NT$18,800（未稅）", "素材定案後 7 個工作天交初版", "含 2 輪修正"],
+  facts: ["首次體驗 NT$18,800（未稅）", ...(CASE_OFFER_ON ? [`案例合作價 ${CASE_OFFER.price}（${CASE_OFFER_LIMIT}）`] : []), "素材定案後 7 個工作天交初版", "含 2 輪修正"],
 } as const;
 
 export const VS_ROWS = [
@@ -53,11 +55,26 @@ export const NOT_INCLUDED = [
   { what: "結案後的改版", instead: "月訂方案從 Growth 起包含活動頁配額，換檔期可以再做新的一頁。" },
 ] as const;
 
-export const LANDING_FAQS = [
+/** 案例合作價條件（名額與價格在 lib/offer.ts） */
+export const CASE_TERMS = [
+  { title: "公開什麼", body: "頁面畫面、品牌名稱，以及上線後的瀏覽、按鈕點擊與表單送出數。不含你的客人個資。" },
+  { title: "用在哪裡", body: "DCParty 官網的案例介紹與提案簡報。公開前，內容會先給你確認。" },
+  { title: "不能併用", body: `不與轉簽季約折抵 NT$5,000 併用。名額額滿後恢復 ${CASE_OFFER.listPrice}。` },
+] as const;
+
+export const LANDING_FAQS: { q: string; a: string }[] = [
   {
     q: "活動頁設計費用大概多少？",
     a: "我們的「單頁活動頁體驗」是 NT$18,800（未稅，每品牌限購一次），含文案、設計、表單或 LINE 導流、追蹤碼與 3 個月主機代管。市場行情可以參考 PRO360 平台 2024–2026 年的報價統計：一頁式網頁約 NT$10,000–50,000，差別多半在客製程度與是否串接金流。比價時記得確認文案、追蹤碼、主機與修改次數有沒有包含在內。",
   },
+  ...(CASE_OFFER_ON
+    ? [
+        {
+          q: `案例合作價 ${CASE_OFFER.price} 和一般體驗方案差在哪？`,
+          a: `製作內容、交期與修正次數完全相同。差別是參加案例合作價的品牌，同意我們公開頁面畫面、品牌名稱與上線後的成效數據（不含客人個資），公開前會先給你確認。${CASE_OFFER_LIMIT}，不與轉簽季約折抵 NT$5,000 併用。不方便公開的話，選一般體驗方案即可。`,
+        },
+      ]
+    : []),
   {
     q: "活動頁、Landing Page、一頁式網站有什麼不同？",
     a: "活動頁和 Landing Page（到達頁）指的是同一種頁面：承接廣告或社群流量，讓人完成一個動作。一頁式網站泛指只有一頁的網站，有些商家會長期當作官網，有些則是含購物車的一頁式購物網站。這個服務做的是活動頁，不含購物車與金流。",
@@ -82,4 +99,4 @@ export const LANDING_FAQS = [
     q: "你們會幫忙投放廣告嗎？",
     a: "不含廣告投放操作，廣告預算也由你直接付給 Meta、Google 等平台。我們會把 GA4 與 Meta Pixel 埋好，讓你看得到有多少人按下按鈕、送出表單。需要廣告圖或短影音時，月訂方案有固定配額。",
   },
-] as const;
+];

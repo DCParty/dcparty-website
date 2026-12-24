@@ -3,7 +3,7 @@ import { AssessForm } from "@/components/assess/AssessForm";
 import { DarkShell } from "@/components/site/ui";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteNav } from "@/components/site/SiteNav";
-import { LEAD_PAGES, LEAD_SOURCES, PLAN_PARAMS } from "@/lib/assess";
+import { LEAD_PAGES, PLAN_PARAMS, parseLeadSource } from "@/lib/assess";
 import { pageMetadata } from "@/lib/page-metadata";
 import { DEFAULT_CALENDLY_URL } from "@/lib/site-config";
 
@@ -18,7 +18,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default async function AssessPage({ searchParams }: Props) {
   const sp = await searchParams;
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
-  const type = LEAD_SOURCES.find((s) => s === one(sp.type));
+  const type = parseLeadSource(one(sp.type));
   const plan = PLAN_PARAMS.find((p) => p === one(sp.plan));
   const from = LEAD_PAGES.find((p) => p === one(sp.from));
 

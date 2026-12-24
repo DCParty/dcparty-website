@@ -95,7 +95,7 @@ Q4 選項在畫面上依序顯示為 A、B、C、D，對應內部代碼 `tier_A`
 | Q4 為 `tier_A`／`tier_B`，Q2 選 opt_4～opt_6，且 Q5 選 time_1／time_2 | `[S級熱單]` | 顯示 Calendly＋優先通知 |
 | 其餘 `tier_A`／`tier_B` | `[A級合格名單]` | 顯示 Calendly |
 
-URL 預選：`?type=website`、`?type=website_pro`、`?type=pilot`、`?type=project` → `tier_D` 並預選對應的單次方案項目；`?plan=starter`、`?plan=growth`、`?plan=scale` → `tier_A`；`?plan=flagship` → `tier_B`。方案、單次方案項目與入口都會寫進名單備註。從活動頁設計服務頁（`/landing-page`）進來的連結另帶 `&from=landing-page`，備註的「入口」會寫明，方便比較哪個頁面帶來名單。
+URL 預選：`?type=website`、`?type=website_pro`、`?type=pilot`、`?type=project` → `tier_D` 並預選對應的單次方案項目；`?plan=starter`、`?plan=growth`、`?plan=scale` → `tier_A`；`?plan=flagship` → `tier_B`。方案、單次方案項目與入口都會寫進名單備註。`?type=pilot_case` 是活動頁案例合作價（分級同 `[活動頁體驗詢價]`，備註會寫明項目），名額在 `src/lib/offer.ts`：**每成交一家把 `slotsLeft` 減 1，改成 0 即全站下架並恢復 NT$18,800**。從活動頁設計服務頁（`/landing-page`）進來的連結另帶 `&from=landing-page`，備註的「入口」會寫明，方便比較哪個頁面帶來名單。
 
 ### 追蹤事件
 

@@ -4,7 +4,6 @@ import {
   BUDGETS,
   LEAD_PAGES,
   LEAD_PAGE_LABELS,
-  LEAD_SOURCES,
   ONE_TIME_OPTIONS,
   PAINS,
   PLAN_LABELS,
@@ -16,6 +15,7 @@ import {
   isTierId,
   isTimingId,
   labelOf,
+  parseLeadSource,
   routeLead,
   type LeadPage,
   type LeadRoute,
@@ -47,6 +47,7 @@ const ENTRY_LABELS: Record<LeadSource, string> = {
   website: "定價頁「預約官網建置評估」",
   website_pro: "定價頁「預約進階官網評估」",
   pilot: "定價頁「預約活動頁體驗」",
+  pilot_case: "「申請案例合作價」連結",
   project: "定價頁「預約獨立專案諮詢」",
 };
 
@@ -163,8 +164,8 @@ export async function POST(request: Request) {
     tier: String(body.tier ?? ""),
     timing: String(body.timing ?? ""),
     plan,
-    source: LEAD_SOURCES.find((s) => s === body.source),
-    entry: LEAD_SOURCES.find((s) => s === body.entry),
+    source: parseLeadSource(body.source),
+    entry: parseLeadSource(body.entry),
     from: LEAD_PAGES.find((p) => p === body.from),
   };
 
