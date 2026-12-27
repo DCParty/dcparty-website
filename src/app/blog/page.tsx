@@ -30,7 +30,11 @@ export default async function BlogPage() {
               觀點與洞察
             </h1>
             <p className="text-neutral-400 max-w-xl text-sm sm:text-base mt-1">
-              品牌官網設計、活動頁與每月行銷素材的實作分享與產業觀察。
+              品牌官網設計、活動頁與每月行銷素材的實作分享與產業觀察。若你想先對過自己的現況，也可以直接
+              <Link href="/assess" className="mx-1 text-brand-red-text underline underline-offset-4">
+                預約 15 分鐘免費評估
+              </Link>
+              。
             </p>
           </div>
         </div>

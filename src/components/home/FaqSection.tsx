@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ACCENT } from "@/lib/site-config";
 import { Eyebrow, Phrases } from "@/components/site/ui";
 import { FAQS } from "./data";
@@ -45,6 +46,13 @@ export function FaqSection({ faqs = FAQS, title = "合作前，你可能想先�
             );
           })}
         </div>
+        <p className="m-0 text-[15px] text-[#A1A1A6]">
+          還是想先對過自己的官網與素材？可以
+          <Link href="/assess" className="mx-1 font-bold text-white underline underline-offset-4">
+            預約 15 分鐘免費評估
+          </Link>
+          ，我們會依你的現況建議下一步。
+        </p>
       </div>
     </section>
   );

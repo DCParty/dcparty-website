@@ -113,6 +113,37 @@ export const isTimingId = (v: unknown): v is TimingId => TIMINGS.some((o) => o.i
 export const labelOf = <T extends { id: string; label: string }>(list: readonly T[], id: string) =>
   list.find((o) => o.id === id)?.label ?? id;
 
+/** /assess 頁給搜尋引擎與尚未填表的人看的說明。表單本身仍是轉換主體，這段補上可索引的獨特內容。 */
+export const ASSESS_META = {
+  title: "預約 15 分鐘免費評估",
+  description:
+    "填 5 題讓 DCParty 先看過你的官網與社群現況，再約 15 分鐘線上會議，建議適合的官網建置、活動頁或月訂行銷素材方案。評估免費，外縣市也可以線上進行。",
+  path: "/assess",
+} as const;
+
+export const ASSESS_FAQS = [
+  {
+    q: "15 分鐘評估要收費嗎？",
+    a: "不用。這是合作前的免費對談，用來確認你現在比較需要官網、活動頁，還是每月固定產出的行銷素材。",
+  },
+  {
+    q: "填完表單就一定要簽約嗎？",
+    a: "不用。會議裡我們會直接講觀察與建議；如果現階段還不適合月訂或單次方案，也會明白說，不會硬推。",
+  },
+  {
+    q: "會議會談哪些內容？",
+    a: "我們會先看過你提供的官網或社群連結，會議中說明目前畫面與轉換路徑的觀察，並建議較適合的做法、大概時程，以及你需要先準備的素材。",
+  },
+  {
+    q: "人不在台北可以預約嗎？",
+    a: "可以。評估以線上會議進行，網站與素材也都在線上交付，外縣市品牌一樣能合作。",
+  },
+  {
+    q: "填寫的資料會怎麼用？",
+    a: "只用在需求評估與後續聯繫。詳細蒐集目的與保存方式請見隱私權政策。",
+  },
+] as const;
+
 export const PLAN_PARAMS = ["starter", "growth", "scale", "flagship"] as const;
 export type PlanParam = (typeof PLAN_PARAMS)[number];
 export const PLAN_LABELS: Record<PlanParam, string> = {

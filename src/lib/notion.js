@@ -229,6 +229,7 @@ export async function getWorkById(pageId) {
       challenge: rt(p["客戶痛點"]),
       solution: rt(p["創意解法"]),
       result: rt(p["最終成效"]),
+      lastEdited: page.last_edited_time,
     };
   } catch (err) {
     if (isNotionNotFound(err)) return null;
@@ -527,7 +528,17 @@ export async function getWorkBySlug(slug) {
   const match = findBySlug(await getPublishedWorks(), slug);
   if (!match) return null;
   const work = await getWorkById(match.id);
-  return work ? { ...work, slug: match.slug } : null;
+  if (!work) return null;
+  // 列表查詢才有產業、交付套組等首頁欄位；詳情頁一併帶上，避免案例頁只剩一句簡介
+  return {
+    ...match,
+    ...work,
+    slug: match.slug,
+    image: work.image || match.image,
+    description: work.description || match.description,
+    url: work.url || match.url,
+    category: work.category || match.category,
+  };
 }
 
 export async function getBlogPostBySlug(slug) {
