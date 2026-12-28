@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BUDGETS, ONE_TIME_OPTIONS, PAINS, PLAN_LABELS, TIERS, TIMINGS, routeLead, type BudgetId, type LeadLevel, type LeadPage, type LeadSource, type PainId, type PlanParam, type TierId, type TimingId } from "@/lib/assess";
+import { useSearchParams } from "next/navigation";
+import { BUDGETS, LEAD_PAGES, ONE_TIME_OPTIONS, PAINS, PLAN_LABELS, PLAN_PARAMS, TIERS, TIMINGS, parseLeadSource, routeLead, type BudgetId, type LeadLevel, type LeadSource, type PainId, type TierId, type TimingId } from "@/lib/assess";
 import { trackLead, trackSchedule } from "@/lib/analytics";
 import { ACCENT, ACCENT_TEXT, CONTACT_EMAIL, LEGAL_ENTITY_NAME, LINE_URL } from "@/lib/site-config";
 import { PILOT_PRICE } from "@/lib/offer";
@@ -18,7 +19,7 @@ const SOURCE_BANNER: Record<LeadSource, string> = {
 const STEP_NAMES = ["基本資料", "品牌連結", "廣告預算", "行銷痛點", "預算門檻", "啟動時間"];
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-type Props = { source?: LeadSource; plan?: PlanParam; from?: LeadPage; calendlyUrl: string; calendlyProjectUrl: string };
+type Props = { calendlyUrl: string; calendlyProjectUrl: string };
 type Result = { level: LeadLevel; showCalendar: boolean };
 
 function Radio({ on, onClick, children, role = "radio" }: { on: boolean; onClick: () => void; children: React.ReactNode; role?: "radio" | "checkbox" }) {
@@ -102,7 +103,11 @@ function CalendlyEmbed({ url, name, email, level, onBooked }: { url: string; nam
   return <iframe title="選擇 15 分鐘會議時間" src={src} className="h-[720px] w-full rounded-xl border-0 bg-white" />;
 }
 
-export function AssessForm({ source, plan, from, calendlyUrl, calendlyProjectUrl }: Props) {
+export function AssessForm({ calendlyUrl, calendlyProjectUrl }: Props) {
+  const searchParams = useSearchParams();
+  const source = parseLeadSource(searchParams.get("type"));
+  const plan = PLAN_PARAMS.find((p) => p === searchParams.get("plan"));
+  const from = LEAD_PAGES.find((p) => p === searchParams.get("from"));
   /** URL 參數預選 Q4：type=website／website_pro／pilot／project → tier_D；plan=starter／growth／scale → tier_A；plan=flagship → tier_B */
   const preTier: TierId | null = source ? "tier_D" : plan === "flagship" ? "tier_B" : plan ? "tier_A" : null;
   const [step, setStep] = useState(0);

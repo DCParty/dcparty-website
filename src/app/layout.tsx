@@ -4,7 +4,7 @@ import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
 import { MetaPixel } from "@/components/MetaPixel";
 import { DEFAULT_OG_IMAGE } from "@/lib/page-metadata";
-import { CONTACT_EMAIL, LEGAL_ENTITY_NAME } from "@/lib/site-config";
+import { CONTACT_EMAIL, LEGAL_ENTITY_NAME, SITE_URL } from "@/lib/site-config";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-21SELK56GY";
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
@@ -13,12 +13,9 @@ const siteName = "DCParty";
 const siteTitle = `${siteName} — 品牌官網設計與每月行銷素材`;
 const siteDesc =
   "DCParty 台北品牌官網與行銷素材設計團隊：形象官網建置與維護、活動頁設計、社群視覺包月（含貼文文案與排程發布）、社群短影音。季約制固定月費，NT$15,800 起（未稅）。";
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
 
 export const metadata: Metadata = {
-  metadataBase: baseUrl ? new URL(baseUrl) : undefined,
+  metadataBase: new URL(SITE_URL),
   title: { default: siteTitle, template: `%s | ${siteName}` },
   description: siteDesc,
   keywords: [
@@ -39,7 +36,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "zh_TW",
     siteName,
-    url: baseUrl || "https://www.dcparty.co",
+    // "./" 會依目前頁面路徑解析。不要寫死首頁網址，否則沒自己寫 openGraph 的子頁會把 og:url 指回首頁。
+    url: "./",
     title: siteTitle,
     description: siteDesc,
     images: [
@@ -69,10 +67,10 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": `${baseUrl || "https://example.com"}/#organization`,
+      "@id": `${SITE_URL}/#organization`,
       name: siteName,
       legalName: LEGAL_ENTITY_NAME,
-      url: baseUrl || "https://example.com",
+      url: SITE_URL,
       email: CONTACT_EMAIL,
       description: siteDesc,
       address: {
@@ -86,12 +84,12 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": `${baseUrl || "https://example.com"}/#website`,
-      url: baseUrl || "https://example.com",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: siteName,
       description: siteDesc,
       inLanguage: "zh-Hant",
-      publisher: { "@id": `${baseUrl || "https://example.com"}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],
 };

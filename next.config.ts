@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
       { source: "/contact", destination: "/", statusCode: 301 },
       { source: "/projects/:path*", destination: "/", statusCode: 301 },
       // 2026-12 改版：舊的訂閱頁、服務頁、示範作品集頁導向新首頁對應區塊
+      // /services 與 /services/* 維持轉址，不恢復獨立服務頁；sitemap 也不再列出這些網址
       { source: "/subscribe", destination: "/#pricing", statusCode: 301 },
       { source: "/services", destination: "/#engines", statusCode: 301 },
       { source: "/services/:path*", destination: "/#engines", statusCode: 301 },
